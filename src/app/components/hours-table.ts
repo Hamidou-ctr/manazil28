@@ -59,6 +59,18 @@ import { TimeService } from '../services/time.service';
         }
       </div>
 
+      <div class="picker">
+        @for (name of visibleSections()[0].names; track $index) {
+          <button
+            type="button"
+            [attr.aria-pressed]="$index === weekday()"
+            (click)="chosenWeekday.set($index)"
+          >
+            {{ name.short }}
+          </button>
+        }
+      </div>
+
       <div class="scroll" tabindex="0">
         <table>
           @for (section of visibleSections(); track section.label) {
@@ -68,10 +80,7 @@ import { TimeService } from '../services/time.service';
                   {{ section.label }}
                 </th>
                 @for (name of section.names; track $index) {
-                  <th scope="col">
-                    <span class="long">{{ name.long }}</span>
-                    <span class="short">{{ name.short }}</span>
-                  </th>
+                  <th scope="col" [class.other]="$index !== weekday()">{{ name.long }}</th>
                 }
               </tr>
               @for (row of section.rows; track $index) {
@@ -84,7 +93,7 @@ import { TimeService } from '../services/time.service';
                     <span class="suffix">{{ texts().clockSuffix }}</span>
                   </th>
                   @for (cell of row.cells; track $index) {
-                    <td [class.current]="cell.isCurrent">
+                    <td [class.current]="cell.isCurrent" [class.other]="$index !== weekday()">
                       <i [class]="cell.rating">{{ signs[cell.rating] }}</i>{{
                         texts().planets[cell.planet]
                       }}
@@ -141,6 +150,9 @@ import { TimeService } from '../services/time.service';
       width: 150px;
       white-space: nowrap;
     }
+    .suffix {
+      margin-inline-start: 0.3em;
+    }
     bdi {
       font-variant-numeric: tabular-nums;
     }
@@ -148,7 +160,7 @@ import { TimeService } from '../services/time.service';
       padding-top: 9px;
       border-bottom-width: 3px;
     }
-    .short {
+    .picker {
       display: none;
     }
     i {
@@ -173,53 +185,36 @@ import { TimeService } from '../services/time.service';
     .current i {
       color: inherit;
     }
-    /* Handy: alle sieben Wochentage nebeneinander, ohne seitlich zu wischen. */
+    /* Handy: ein Wochentag in großer Schrift, gewechselt wird mit den Knöpfen. */
     @media (max-width: 640px) {
-      /* Die Tabelle nutzt fast die ganze Breite des Bildschirms. */
-      .scroll {
-        margin-inline: calc(2px - max(5vw, 16px));
+      .picker {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .picker button {
+        min-height: 52px;
+        padding: 4px 0;
+        border-radius: 12px;
+        font-size: 14px;
+        line-height: 1.3;
       }
       table {
         min-width: 0;
-        table-layout: fixed;
-        font-size: 11.5px;
-      }
-      /* „Mercurio“ braucht etwas mehr Platz. */
-      :host-context([lang='es']) table,
-      :host-context([lang='pt']) table {
-        font-size: 10.5px;
-      }
-      /* Adlam-Buchstaben sind breiter als lateinische. */
-      :host-context([lang='fuf-Adlm']) table {
-        font-size: 10px;
+        font-size: 18px;
       }
       th,
       td {
-        padding: 6px 0;
-        text-align: center;
+        padding: 12px 6px;
         white-space: normal;
-        overflow-wrap: anywhere;
       }
       .row-name {
         position: static;
-        width: 37px;
-        text-align: start;
+        width: 1%;
+        white-space: nowrap;
       }
-      bdi span {
-        display: block;
-      }
-      .dash,
-      .suffix,
-      .long,
-      bdi .dash {
+      .other {
         display: none;
-      }
-      .short {
-        display: inline;
-      }
-      i {
-        display: block;
-        margin: 0;
       }
     }
   `,
@@ -239,6 +234,13 @@ export class HoursTable {
     })),
   );
 
+  /** null bedeutet: dem heutigen Tag folgen. */
+  protected readonly chosenWeekday = signal<number | null>(null);
+  protected readonly weekday = computed(() => {
+    const today = this.timeService.now().getDay();
+    const current = this.view() === 'all' ? today : this.timeService.currentHour()?.weekday;
+    return this.chosenWeekday() ?? current ?? today;
+  });
   protected readonly view = signal<'all' | 'day' | 'night'>('all');
   protected readonly visibleSections = computed(() => {
     const view = this.view();
@@ -279,7 +281,10 @@ export class HoursTable {
       names: isNight
         ? WEEKDAYS.map((weekday) => ({
             long: this.languageService.nightName(weekday),
-            short: `${this.shortDayName(weekday)} ${this.shortDayName(weekday + 1)}`,
+            short:
+              this.languageService.language() === 'ar'
+                ? this.shortDayName(weekday + 1)
+                : `${this.shortDayName(weekday)} ${this.shortDayName(weekday + 1)}`,
           }))
         : this.dayNames(),
       rows: HOURS.map((hour) => {

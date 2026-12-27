@@ -68,13 +68,20 @@ import { TimeService } from '../services/time.service';
                   {{ section.label }}
                 </th>
                 @for (name of section.names; track $index) {
-                  <th scope="col">{{ name }}</th>
+                  <th scope="col">
+                    <span class="long">{{ name.long }}</span>
+                    <span class="short">{{ name.short }}</span>
+                  </th>
                 }
               </tr>
               @for (row of section.rows; track $index) {
                 <tr>
                   <th class="row-name" scope="row">
-                    <bdi dir="ltr">{{ row.timeRange }}</bdi> {{ texts().clockSuffix }}
+                    <bdi dir="ltr"
+                      ><span>{{ row.start }}</span
+                      ><span class="dash"> – </span><span>{{ row.end }}</span></bdi
+                    >
+                    <span class="suffix">{{ texts().clockSuffix }}</span>
                   </th>
                   @for (cell of row.cells; track $index) {
                     <td [class.current]="cell.isCurrent">
@@ -141,6 +148,9 @@ import { TimeService } from '../services/time.service';
       padding-top: 9px;
       border-bottom-width: 3px;
     }
+    .short {
+      display: none;
+    }
     i {
       font-style: normal;
       font-weight: 600;
@@ -163,6 +173,55 @@ import { TimeService } from '../services/time.service';
     .current i {
       color: inherit;
     }
+    /* Handy: alle sieben Wochentage nebeneinander, ohne seitlich zu wischen. */
+    @media (max-width: 640px) {
+      /* Die Tabelle nutzt fast die ganze Breite des Bildschirms. */
+      .scroll {
+        margin-inline: calc(2px - max(5vw, 16px));
+      }
+      table {
+        min-width: 0;
+        table-layout: fixed;
+        font-size: 11.5px;
+      }
+      /* „Mercurio“ braucht etwas mehr Platz. */
+      :host-context([lang='es']) table,
+      :host-context([lang='pt']) table {
+        font-size: 10.5px;
+      }
+      /* Adlam-Buchstaben sind breiter als lateinische. */
+      :host-context([lang='fuf-Adlm']) table {
+        font-size: 10px;
+      }
+      th,
+      td {
+        padding: 6px 0;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .row-name {
+        position: static;
+        width: 37px;
+        text-align: start;
+      }
+      bdi span {
+        display: block;
+      }
+      .dash,
+      .suffix,
+      .long,
+      bdi .dash {
+        display: none;
+      }
+      .short {
+        display: inline;
+      }
+      i {
+        display: block;
+        margin: 0;
+      }
+    }
   `,
   host: { class: 'band' },
 })
@@ -174,7 +233,10 @@ export class HoursTable {
   protected readonly ratings: Rating[] = ['favourable', 'unfavourable', 'ambivalent'];
 
   protected readonly dayNames = computed(() =>
-    WEEKDAYS.map((weekday) => this.languageService.weekdayName(weekday)),
+    WEEKDAYS.map((weekday) => ({
+      long: this.languageService.weekdayName(weekday),
+      short: this.shortDayName(weekday),
+    })),
   );
 
   protected readonly view = signal<'all' | 'day' | 'night'>('all');
@@ -197,7 +259,7 @@ export class HoursTable {
       label: this.texts().hour,
       names: this.dayNames(),
       rows: hours.map(({ hour, isNight, dayOffset, startMinute, endMinute }) => ({
-        timeRange: this.timeRange(startMinute, endMinute),
+        ...this.times(startMinute, endMinute),
         cells: WEEKDAYS.map((weekday) =>
           this.cell(
             (weekday + 7 + dayOffset) % 7,
@@ -215,12 +277,15 @@ export class HoursTable {
     return {
       label: isNight ? this.texts().night : this.texts().day,
       names: isNight
-        ? WEEKDAYS.map((weekday) => this.languageService.nightName(weekday))
+        ? WEEKDAYS.map((weekday) => ({
+            long: this.languageService.nightName(weekday),
+            short: `${this.shortDayName(weekday)} ${this.shortDayName(weekday + 1)}`,
+          }))
         : this.dayNames(),
       rows: HOURS.map((hour) => {
         const span = hourSpan(hour, isNight, this.timeService.sunrise(), this.timeService.sunset());
         return {
-          timeRange: span ? this.timeRange(span.startMinute, span.endMinute) : '–',
+          ...(span ? this.times(span.startMinute, span.endMinute) : { start: '–', end: '' }),
           cells: WEEKDAYS.map((weekday) =>
             this.cell(
               weekday,
@@ -239,7 +304,13 @@ export class HoursTable {
     return { planet, rating: PLANET_RATINGS[planet], isCurrent };
   }
 
-  private timeRange(startMinute: number, endMinute: number): string {
-    return `${formatTime(startMinute + 1440)} – ${formatTime(endMinute + 1440)}`;
+  private times(startMinute: number, endMinute: number) {
+    return { start: formatTime(startMinute + 1440), end: formatTime(endMinute + 1440) };
+  }
+
+  /** Für schmale Bildschirme. Vier Zeichen halten auch die Pular-Tage auseinander. */
+  private shortDayName(weekday: number): string {
+    const name = this.languageService.weekdayName(weekday, 'short');
+    return this.texts().weekdays ? Array.from(name).slice(0, 4).join('') : name;
   }
 }

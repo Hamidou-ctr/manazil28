@@ -8,22 +8,44 @@
 <main>
   <app-current-hour />
 
-  <section class="band">
+  <section class="band hero">
     <div class="content introduction">
       <div class="text">
         <h1>{{ texts().title }}</h1>
-        <p>{{ texts().introduction }}</p>
-        <div class="controls">
-          <label>
-            {{ texts().dateLabel }}
+        <p class="lead">{{ texts().introduction }}</p>
+
+        <div class="date-card">
+          <p class="weekday">{{ selected().weekday }}</p>
+          <p class="day" aria-live="polite">{{ selected().day }}</p>
+
+          <div class="controls">
+            <button
+              type="button"
+              class="step"
+              [attr.aria-label]="selected().previous"
+              (click)="timeService.shiftDate(-1)"
+            >
+              ‹
+            </button>
             <input
               #dateInput
               type="date"
+              [attr.aria-label]="texts().dateLabel"
               [value]="timeService.selectedDate()"
               (change)="timeService.selectDate(dateInput.value)"
             />
-          </label>
-          <button type="button" (click)="timeService.selectToday()">{{ texts().today }}</button>
+            <button
+              type="button"
+              class="step"
+              [attr.aria-label]="selected().next"
+              (click)="timeService.shiftDate(1)"
+            >
+              ›
+            </button>
+            <button type="button" class="now" (click)="timeService.selectToday()">
+              {{ texts().today }}
+            </button>
+          </div>
         </div>
       </div>
       <app-period-ring />

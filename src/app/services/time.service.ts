@@ -36,6 +36,12 @@ export class TimeService {
     this.chosenDate.set(date || null);
   }
 
+  /** Moves the chosen date forwards or backwards by whole days. */
+  shiftDate(days: number): void {
+    const [year, month, day] = this.selectedDate().split('-').map(Number);
+    this.chosenDate.set(toInputDate(new Date(year, month - 1, day + days)));
+  }
+
   selectToday(): void {
     this.chosenDate.set(null);
   }

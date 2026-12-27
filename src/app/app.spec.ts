@@ -4,6 +4,7 @@ import { toAdlam } from './logic/adlam';
 import { calendarDayHours, findCurrentHour, hourSpan, planetOfHour } from './logic/planetary-hours';
 import { PERIOD_RATINGS, findPeriodIndex } from './logic/star-calendar';
 import { LanguageService } from './services/language.service';
+import { TimeService } from './services/time.service';
 
 describe('Star calendar', () => {
   it('finds the periods, also across New Year', () => {
@@ -75,6 +76,15 @@ describe('Languages', () => {
     await fixture.whenStable();
     const first = fixture.nativeElement.querySelector('main').firstElementChild;
     expect(first.tagName).toBe('APP-CURRENT-HOUR');
+  });
+
+  it('steps through the days, also across New Year', () => {
+    const timeService = TestBed.inject(TimeService);
+    timeService.selectDate('2026-12-31');
+    timeService.shiftDate(1);
+    expect(timeService.selectedDate()).toBe('2027-01-01');
+    timeService.shiftDate(-1);
+    expect(timeService.selectedDate()).toBe('2026-12-31');
   });
 
   it('switches text and writing direction', async () => {

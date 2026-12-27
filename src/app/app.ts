@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CurrentHour } from './components/current-hour';
 import { HoursTable } from './components/hours-table';
 import { LanguageSwitcher } from './components/language-switcher';
@@ -14,6 +14,21 @@ import { TimeService } from './services/time.service';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly texts = inject(LanguageService).texts;
+  private readonly languageService = inject(LanguageService);
+  protected readonly texts = this.languageService.texts;
   protected readonly timeService = inject(TimeService);
+
+  /** The chosen date written out. The arrow buttons are labelled with the day they lead to. */
+  protected readonly selected = computed(() => {
+    const [year, month, day] = this.timeService.selectedDate().split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+    const label = (offset: number) =>
+      this.languageService.formatDayAndMonth(new Date(year, month - 1, day + offset));
+    return {
+      weekday: this.languageService.weekdayName(date.getDay()),
+      day: `${label(0)} ${year}`,
+      previous: label(-1),
+      next: label(1),
+    };
+  });
 }

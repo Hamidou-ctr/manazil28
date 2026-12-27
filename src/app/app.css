@@ -15,6 +15,18 @@ header .content {
 section {
   padding-top: clamp(20px, 3vw, 40px);
 }
+/* A few faint stars behind the title and the ring. */
+.hero {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #f6f0e1aa 50%, transparent 52%),
+    radial-gradient(1px 1px at 34% 72%, #f6f0e177 50%, transparent 52%),
+    radial-gradient(2px 2px at 47% 12%, #f6f0e188 50%, transparent 52%),
+    radial-gradient(1px 1px at 63% 88%, #f6f0e199 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 88% 24%, #f6f0e177 50%, transparent 52%),
+    radial-gradient(1px 1px at 93% 67%, #f6f0e1aa 50%, transparent 52%),
+    radial-gradient(1px 1px at 5% 84%, #f6f0e166 50%, transparent 52%),
+    radial-gradient(60% 70% at 75% 50%, #1b4d5c66, transparent 70%);
+}
 .introduction {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -25,11 +37,64 @@ section {
   display: grid;
   gap: 20px;
 }
+h1 {
+  font-size: clamp(34px, 4vw, 52px);
+}
+h1::after {
+  content: '';
+  display: block;
+  inline-size: 72px;
+  block-size: 5px;
+  margin-block-start: 18px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.lead {
+  font-size: 18px;
+  color: var(--soft);
+}
+.date-card {
+  display: grid;
+  gap: 2px;
+  padding: 20px;
+  border: 1px solid #5b808855;
+  border-radius: 24px;
+  background: #071b22b3;
+  box-shadow: 0 18px 40px -24px #000c;
+}
+.weekday {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.day {
+  font: 700 clamp(26px, 3.2vw, 38px) / 1.2 var(--title-font);
+}
 .controls {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  align-items: end;
+  align-items: center;
+  margin-block-start: 14px;
+}
+.step {
+  inline-size: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+}
+.controls input {
+  flex: 1 1 150px;
+}
+.now {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.now:hover {
+  background: #ff9a7b;
 }
 
 footer {
@@ -39,6 +104,12 @@ footer {
 }
 
 @media (max-width: 640px) {
+  .date-card {
+    padding: 16px;
+  }
+  .now {
+    flex: 1 1 100%;
+  }
   .introduction {
     grid-template-columns: minmax(0, 1fr);
   }

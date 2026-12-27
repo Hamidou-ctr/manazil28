@@ -60,6 +60,13 @@ describe('Sprachen', () => {
     expect(toAdlam('Siilo')).toBe('𞤅𞤭𞥅𞤤𞤮');
   });
 
+  it('zeigt die aktuelle Stunde zuerst', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const first = fixture.nativeElement.querySelector('main').firstElementChild;
+    expect(first.tagName).toBe('APP-CURRENT-HOUR');
+  });
+
   it('wechselt Text und Schreibrichtung', async () => {
     const fixture = TestBed.createComponent(App);
     const languageService = TestBed.inject(LanguageService);

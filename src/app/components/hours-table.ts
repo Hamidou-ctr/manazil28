@@ -5,6 +5,7 @@ import {
   PLANET_RATINGS,
   RATING_SIGNS,
   WEEKDAYS,
+  calendarDayHours,
   formatTime,
   hourSpan,
   planetOfHour,
@@ -60,11 +61,11 @@ import { TimeService } from '../services/time.service';
 
       <div class="scroll" tabindex="0">
         <table>
-          @for (section of visibleSections(); track section.isNight) {
+          @for (section of visibleSections(); track section.label) {
             <tbody>
               <tr class="section">
                 <th class="row-name" scope="row">
-                  {{ section.isNight ? texts().night : texts().day }}
+                  {{ section.label }}
                 </th>
                 @for (name of section.names; track $index) {
                   <th scope="col">{{ name }}</th>
@@ -179,38 +180,66 @@ export class HoursTable {
   protected readonly view = signal<'all' | 'day' | 'night'>('all');
   protected readonly visibleSections = computed(() => {
     const view = this.view();
-    return this.sections().filter(
-      (section) => view === 'all' || section.isNight === (view === 'night'),
-    );
+    if (view !== 'all') {
+      return [this.section(view === 'night')];
+    }
+    const allHours = this.allHours();
+    // Ohne gültige Sonnenzeiten gibt es keine Reihenfolge nach Uhrzeit.
+    return allHours.rows.length ? [allHours] : [this.section(false), this.section(true)];
   });
 
-  /** Jede Spalte zeigt 24 Stunden am Stück: erst den Tag, dann die Nacht danach. */
-  protected readonly sections = computed(() => {
+  /** Jede Spalte ist ein Kalendertag von 00:00 bis 24:00. */
+  private readonly allHours = computed(() => {
+    const now = this.timeService.now();
+    const minute = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+    const hours = calendarDayHours(this.timeService.sunrise(), this.timeService.sunset());
+    return {
+      label: this.texts().hour,
+      names: this.dayNames(),
+      rows: hours.map(({ hour, isNight, dayOffset, startMinute, endMinute }) => ({
+        timeRange: this.timeRange(startMinute, endMinute),
+        cells: WEEKDAYS.map((weekday) =>
+          this.cell(
+            (weekday + 7 + dayOffset) % 7,
+            hour,
+            isNight,
+            weekday === now.getDay() && minute >= startMinute && minute < endMinute,
+          ),
+        ),
+      })),
+    };
+  });
+
+  private section(isNight: boolean) {
     const current = this.timeService.currentHour();
-    const sunrise = this.timeService.sunrise();
-    const sunset = this.timeService.sunset();
-    return [false, true].map((isNight) => ({
-      isNight,
+    return {
+      label: isNight ? this.texts().night : this.texts().day,
       names: isNight
         ? WEEKDAYS.map((weekday) => this.languageService.nightName(weekday))
         : this.dayNames(),
       rows: HOURS.map((hour) => {
-        const span = hourSpan(hour, isNight, sunrise, sunset);
+        const span = hourSpan(hour, isNight, this.timeService.sunrise(), this.timeService.sunset());
         return {
-          timeRange: span ? `${formatTime(span.startMinute)} – ${formatTime(span.endMinute)}` : '–',
-          cells: WEEKDAYS.map((weekday) => {
-            const planet = planetOfHour(weekday, hour, isNight);
-            return {
-              planet,
-              rating: PLANET_RATINGS[planet],
-              isCurrent:
-                current?.isNight === isNight &&
-                current.weekday === weekday &&
-                current.hour === hour,
-            };
-          }),
+          timeRange: span ? this.timeRange(span.startMinute, span.endMinute) : '–',
+          cells: WEEKDAYS.map((weekday) =>
+            this.cell(
+              weekday,
+              hour,
+              isNight,
+              current?.isNight === isNight && current.weekday === weekday && current.hour === hour,
+            ),
+          ),
         };
       }),
-    }));
-  });
+    };
+  }
+
+  private cell(weekday: number, hour: number, isNight: boolean, isCurrent: boolean) {
+    const planet = planetOfHour(weekday, hour, isNight);
+    return { planet, rating: PLANET_RATINGS[planet], isCurrent };
+  }
+
+  private timeRange(startMinute: number, endMinute: number): string {
+    return `${formatTime(startMinute + 1440)} – ${formatTime(endMinute + 1440)}`;
+  }
 }

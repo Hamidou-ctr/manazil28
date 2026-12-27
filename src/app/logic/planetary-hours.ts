@@ -71,6 +71,33 @@ export function hourSpan(
   return { startMinute: start + hour * length, endMinute: start + (hour + 1) * length };
 }
 
+export interface CalendarHour {
+  hour: number;
+  isNight: boolean;
+  /** -1, wenn die Stunde zur Nacht gehört, die am Vorabend begonnen hat. */
+  dayOffset: -1 | 0;
+  /** Minuten ab 00:00 des Kalendertags, an den Rändern auch darunter oder über 1440. */
+  startMinute: number;
+  endMinute: number;
+}
+
+/** Alle Stunden eines Kalendertags von 00:00 bis 24:00 in zeitlicher Reihenfolge. */
+export function calendarDayHours(sunriseTime: string, sunsetTime: string): CalendarHour[] {
+  const hoursOf = (isNight: boolean, dayOffset: -1 | 0): CalendarHour[] =>
+    HOURS.flatMap((hour) => {
+      const span = hourSpan(hour, isNight, sunriseTime, sunsetTime);
+      if (!span) {
+        return [];
+      }
+      const startMinute = span.startMinute + dayOffset * 1440;
+      const endMinute = span.endMinute + dayOffset * 1440;
+      // Gerundet, damit Rechenreste an Mitternacht keine zusätzliche Zeile erzeugen.
+      const isToday = Math.round(endMinute) > 0 && Math.round(startMinute) < 1440;
+      return isToday ? [{ hour, isNight, dayOffset, startMinute, endMinute }] : [];
+    });
+  return [...hoursOf(true, -1), ...hoursOf(false, 0), ...hoursOf(true, 0)];
+}
+
 /** Liefert null, wenn die Sonnenzeiten fehlen oder der Aufgang nicht vor dem Untergang liegt. */
 export function findCurrentHour(
   now: Date,

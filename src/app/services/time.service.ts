@@ -13,7 +13,7 @@ function toInputDate(date: Date): string {
 /** Uhrzeit, gewähltes Datum und Sonnenzeiten für die ganze Seite. */
 @Injectable({ providedIn: 'root' })
 export class TimeService {
-  private readonly now = signal(new Date());
+  readonly now = signal(new Date());
   /** null bedeutet: dem heutigen Datum folgen. */
   private readonly chosenDate = signal<string | null>(null);
 

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { toAdlam } from './logic/adlam';
-import { findCurrentHour, hourSpan, planetOfHour } from './logic/planetary-hours';
+import { calendarDayHours, findCurrentHour, hourSpan, planetOfHour } from './logic/planetary-hours';
 import { findPeriodIndex } from './logic/star-calendar';
 import { LanguageService } from './services/language.service';
 
@@ -32,6 +32,20 @@ describe('Planetenstunden', () => {
     expect(hourSpan(11, false, '06:00', '18:00')?.endMinute).toBe(18 * 60);
     expect(hourSpan(0, true, '06:00', '18:00')?.startMinute).toBe(18 * 60);
     expect(hourSpan(11, true, '06:00', '18:00')?.endMinute).toBe(1440 + 6 * 60);
+  });
+
+  it('ordnet den Kalendertag von 00:00 bis 24:00', () => {
+    const hours = calendarDayHours('06:00', '18:00');
+    expect(hours.map((hour) => hour.startMinute / 60)).toEqual([...Array(24).keys()]);
+    expect(hours[0]).toMatchObject({ hour: 6, isNight: true, dayOffset: -1 });
+    expect(hours[6]).toMatchObject({ hour: 0, isNight: false, dayOffset: 0 });
+    expect(hours[18]).toMatchObject({ hour: 0, isNight: true, dayOffset: 0 });
+
+    const uneven = calendarDayHours('07:13', '16:47');
+    expect(uneven[0].startMinute).toBeLessThanOrEqual(0);
+    expect(uneven.at(-1)!.endMinute).toBeGreaterThanOrEqual(1440);
+    uneven.slice(1).forEach((hour, i) => expect(hour.startMinute).toBeCloseTo(uneven[i].endMinute));
+    expect(calendarDayHours('', '18:00')).toEqual([]);
   });
 
   it('meldet ungültige Sonnenzeiten', () => {

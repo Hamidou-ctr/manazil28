@@ -1,7 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { STAR_PERIODS } from '../data/star-periods';
 import { PeriodColor } from '../data/translations';
-import { PERIOD_RATINGS } from '../logic/star-calendar';
+import { RATING_SIGNS } from '../logic/planetary-hours';
+import { PERIOD_RATINGS, findPeriodIndex } from '../logic/star-calendar';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
@@ -18,6 +19,7 @@ import { TimeService } from '../services/time.service';
           (click)="colorFilter.set(null)"
         >
           {{ texts().allColors }}
+          <small>{{ total }}</small>
         </button>
         @for (color of colors; track color) {
           <button
@@ -25,7 +27,9 @@ import { TimeService } from '../services/time.service';
             [attr.aria-pressed]="colorFilter() === color"
             (click)="colorFilter.set(color)"
           >
+            <span class="moon" [class]="color"></span>
             {{ texts().colors[color] }}
+            <small>{{ counts[color] }}</small>
           </button>
         }
       </div>
@@ -35,14 +39,27 @@ import { TimeService } from '../services/time.service';
           <button
             type="button"
             class="period"
-            [attr.data-rating]="ratings[period.color]"
+            [class.today]="period.index === todayIndex()"
+            [attr.data-rating]="period.rating"
             [attr.aria-pressed]="period.index === timeService.selectedPeriod()"
             (click)="timeService.selectPeriod(period.index)"
           >
-            <span class="swatch" [class]="period.color"></span>
-            <span>{{ period.index + 1 }}</span>
-            <span>{{ languageService.formatPeriod(period.index) }}</span>
-            <span>{{ texts().colors[period.color] }}</span>
+            <span class="top">
+              <span class="moon" [class]="period.color"></span>
+              <span class="number">{{ period.index + 1 }}</span>
+              @if (period.index === todayIndex()) {
+                <span class="badge">{{ texts().today }}</span>
+              }
+            </span>
+            <span class="dates">{{ languageService.formatPeriod(period.index) }}</span>
+            <span class="bottom">
+              <span>{{ texts().colors[period.color] }}</span>
+              <span class="rating">
+                <i aria-hidden="true">{{ signs[period.rating] }}</i>{{
+                  texts().ratings[period.rating]
+                }}
+              </span>
+            </span>
           </button>
         }
       </div>
@@ -61,36 +78,77 @@ import { TimeService } from '../services/time.service';
       flex-wrap: wrap;
       gap: 8px;
     }
+    .filters button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .filters .moon {
+      inline-size: 16px;
+    }
+    small {
+      font-size: 12px;
+      opacity: 0.75;
+    }
     .list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
-      gap: 2px 28px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+      gap: 12px;
+    }
+    /* Same meaning as for the hours: green, red and blue. */
+    [data-rating='favourable'] {
+      --rating: #8fd6a2;
+    }
+    [data-rating='unfavourable'] {
+      --rating: #ff7a66;
+    }
+    [data-rating='ambivalent'] {
+      --rating: #9fcdf5;
     }
     .period {
       display: grid;
-      grid-template-columns: 28px 30px minmax(0, 1fr) auto;
+      align-content: space-between;
       gap: 10px;
-      align-items: center;
+      padding: 14px 16px;
       text-align: start;
-      border: 0;
-      border-radius: 8px;
-      padding: 8px;
+      border: 1px solid #1d4450;
+      border-inline-start: 5px solid var(--rating);
+      border-radius: 16px;
+      background: var(--deep);
+      transition:
+        transform 0.15s,
+        background-color 0.15s;
+    }
+    .period:hover {
+      transform: translateY(-2px);
+    }
+    .period.today {
+      border-color: var(--rating);
     }
     .period[aria-pressed='true'] {
-      color: var(--on-accent);
+      background: var(--rating);
+      border-color: var(--rating);
+      color: var(--deep);
+      box-shadow: 0 0 22px -6px var(--rating);
     }
-    .period[aria-pressed='true'][data-rating='favourable'] {
-      background: #8fd6a2;
+    .period[aria-pressed='true'] .moon {
+      border-color: var(--deep);
     }
-    .period[aria-pressed='true'][data-rating='unfavourable'] {
-      background: #ff7a66;
+    .top,
+    .bottom {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .period[aria-pressed='true'][data-rating='ambivalent'] {
-      background: #9fcdf5;
+    .bottom {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 14px;
     }
-    .swatch {
-      width: 26px;
-      height: 26px;
+    .moon {
+      flex: none;
+      inline-size: 26px;
+      aspect-ratio: 1;
       border-radius: 50%;
       border: 2px solid var(--ink);
     }
@@ -103,6 +161,35 @@ import { TimeService } from '../services/time.service';
     .mixed {
       background: linear-gradient(90deg, var(--ink) 50%, var(--deep) 50%);
     }
+    .number {
+      font: 700 24px / 1 var(--title-font);
+    }
+    .badge {
+      margin-inline-start: auto;
+      padding: 1px 10px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--deep);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dates {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .rating {
+      display: inline-flex;
+      gap: 6px;
+      padding: 1px 10px;
+      border-radius: 999px;
+      background: var(--deep);
+      color: var(--rating);
+      font-weight: 600;
+    }
+    i {
+      font-style: normal;
+    }
   `,
   host: { class: 'band' },
 })
@@ -110,14 +197,21 @@ export class PeriodList {
   protected readonly languageService = inject(LanguageService);
   protected readonly timeService = inject(TimeService);
   protected readonly texts = this.languageService.texts;
+  protected readonly signs = RATING_SIGNS;
 
-  protected readonly ratings = PERIOD_RATINGS;
   protected readonly colors: PeriodColor[] = ['white', 'black', 'mixed'];
+  protected readonly total = STAR_PERIODS.length;
+  protected readonly counts = Object.fromEntries(
+    this.colors.map((color) => [color, STAR_PERIODS.filter((p) => p.color === color).length]),
+  ) as Record<PeriodColor, number>;
   protected readonly colorFilter = signal<PeriodColor | null>(null);
+  protected readonly todayIndex = computed(() => findPeriodIndex(this.timeService.now()));
   protected readonly periods = computed(() => {
     const filter = this.colorFilter();
-    return STAR_PERIODS.map(({ color }, index) => ({ color, index })).filter(
-      (period) => filter === null || period.color === filter,
-    );
+    return STAR_PERIODS.map(({ color }, index) => ({
+      color,
+      index,
+      rating: PERIOD_RATINGS[color],
+    })).filter((period) => filter === null || period.color === filter);
   });
 }

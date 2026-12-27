@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { STAR_PERIODS } from '../data/star-periods';
+import { PERIOD_RATINGS } from '../logic/star-calendar';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
@@ -21,7 +22,7 @@ function segmentPath(outer: number, inner: number, from: number, to: number): st
 @Component({
   selector: 'app-period-ring',
   template: `
-    <svg viewBox="-300 -300 600 600" aria-hidden="true">
+    <svg viewBox="-300 -300 600 600" aria-hidden="true" [attr.data-rating]="rating()">
       @for (segment of segments(); track segment.index) {
         <g (click)="timeService.selectPeriod(segment.index)">
           <path
@@ -45,6 +46,7 @@ function segmentPath(outer: number, inner: number, from: number, to: number): st
     </svg>
     <div class="center" aria-live="polite">
       <strong>{{ languageService.texts().colors[color()] }}</strong>
+      <b>{{ languageService.texts().ratings[rating()] }}</b>
       <span>{{ languageService.formatPeriod(timeService.selectedPeriod()) }}</span>
       <span>{{ timeService.selectedPeriod() + 1 }} / {{ segments().length }}</span>
     </div>
@@ -70,19 +72,31 @@ function segmentPath(outer: number, inner: number, from: number, to: number): st
       stroke-width: 1.5;
     }
     path.white,
-    path.half,
-    .moon {
+    path.half {
       fill: var(--ink);
     }
+    /* Same meaning as for the hours: green, red and blue. */
+    svg[data-rating='favourable'] {
+      --rating: #8fd6a2;
+    }
+    svg[data-rating='unfavourable'] {
+      --rating: #ff7a66;
+    }
+    svg[data-rating='ambivalent'] {
+      --rating: #9fcdf5;
+    }
+    .moon {
+      fill: var(--rating);
+    }
     path.selected {
-      stroke: var(--accent);
+      stroke: var(--rating);
       stroke-width: 7;
     }
     path.half {
       stroke: none;
     }
     .crater {
-      fill: #e2dac5;
+      fill: #0000001a;
       cursor: default;
     }
     .center {
@@ -97,6 +111,10 @@ function segmentPath(outer: number, inner: number, from: number, to: number): st
     }
     strong {
       font: 700 clamp(24px, 4.4vw, 44px) / 1.1 var(--title-font);
+    }
+    b {
+      font-size: 17px;
+      font-weight: 600;
     }
     span {
       font-size: 14px;
@@ -120,6 +138,8 @@ export class PeriodRing {
   protected readonly timeService = inject(TimeService);
 
   protected readonly color = computed(() => STAR_PERIODS[this.timeService.selectedPeriod()].color);
+
+  protected readonly rating = computed(() => PERIOD_RATINGS[this.color()]);
 
   protected readonly segments = computed(() =>
     STAR_PERIODS.map((period, index) => {

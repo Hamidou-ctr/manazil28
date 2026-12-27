@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { toAdlam } from './logic/adlam';
 import { calendarDayHours, findCurrentHour, hourSpan, planetOfHour } from './logic/planetary-hours';
-import { findPeriodIndex } from './logic/star-calendar';
+import { PERIOD_RATINGS, findPeriodIndex } from './logic/star-calendar';
 import { LanguageService } from './services/language.service';
 
 describe('Star calendar', () => {
@@ -11,6 +11,16 @@ describe('Star calendar', () => {
     expect(findPeriodIndex(new Date(2026, 0, 4))).toBe(0);
     expect(findPeriodIndex(new Date(2026, 7, 13))).toBe(16);
     expect(findPeriodIndex(new Date(2026, 11, 22))).toBe(27);
+  });
+});
+
+describe('Period colours', () => {
+  it('treats white as favourable and black as unfavourable', () => {
+    expect(PERIOD_RATINGS).toEqual({
+      white: 'favourable',
+      black: 'unfavourable',
+      mixed: 'ambivalent',
+    });
   });
 });
 

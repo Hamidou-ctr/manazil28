@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { STAR_PERIODS } from '../data/star-periods';
 import { PeriodColor } from '../data/translations';
+import { PERIOD_RATINGS } from '../logic/star-calendar';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
@@ -34,6 +35,7 @@ import { TimeService } from '../services/time.service';
           <button
             type="button"
             class="period"
+            [attr.data-rating]="ratings[period.color]"
             [attr.aria-pressed]="period.index === timeService.selectedPeriod()"
             (click)="timeService.selectPeriod(period.index)"
           >
@@ -75,8 +77,16 @@ import { TimeService } from '../services/time.service';
       padding: 8px;
     }
     .period[aria-pressed='true'] {
-      background: var(--accent);
       color: var(--on-accent);
+    }
+    .period[aria-pressed='true'][data-rating='favourable'] {
+      background: #8fd6a2;
+    }
+    .period[aria-pressed='true'][data-rating='unfavourable'] {
+      background: #ff7a66;
+    }
+    .period[aria-pressed='true'][data-rating='ambivalent'] {
+      background: #9fcdf5;
     }
     .swatch {
       width: 26px;
@@ -101,6 +111,7 @@ export class PeriodList {
   protected readonly timeService = inject(TimeService);
   protected readonly texts = this.languageService.texts;
 
+  protected readonly ratings = PERIOD_RATINGS;
   protected readonly colors: PeriodColor[] = ['white', 'black', 'mixed'];
   protected readonly colorFilter = signal<PeriodColor | null>(null);
   protected readonly periods = computed(() => {

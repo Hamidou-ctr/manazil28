@@ -1,4 +1,11 @@
 import { STAR_PERIODS } from '../data/star-periods';
+import { PeriodColor, Rating } from '../data/translations';
+
+export const PERIOD_RATINGS: Record<PeriodColor, Rating> = {
+  white: 'favourable',
+  black: 'unfavourable',
+  mixed: 'ambivalent',
+};
 
 /** Returns the position (0 to 27) of the period that contains the date. */
 export function findPeriodIndex(date: Date): number {

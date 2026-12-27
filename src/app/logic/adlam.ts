@@ -1,6 +1,6 @@
 import { Translation } from '../data/translations';
 
-/** Reihenfolge wie im Unicode-Block Adlam ab U+1E900. */
+/** Same order as in the Unicode Adlam block from U+1E900. */
 const LATIN_LETTERS = [...'adlmbspɓrefioɗƴwnkyujchqgñtŋv'];
 const FIRST_CAPITAL_LETTER = 0x1e900;
 const DISTANCE_TO_SMALL_LETTERS = 34;
@@ -34,7 +34,7 @@ function transliterateWord(word: string): string {
   return result;
 }
 
-/** Schreibt Pular von der lateinischen in die Adlam-Schrift um. */
+/** Transliterates Pular from Latin into Adlam script. */
 export function toAdlam(text: string): string {
   return text.normalize('NFC').split(' ').map(transliterateWord).join(' ');
 }
@@ -45,9 +45,9 @@ function recordToAdlam<Key extends string>(record: Record<Key, string>): Record<
 }
 
 /**
- * Baut die Adlam-Version aus der lateinischen Pular-Version.
- * introduction, planetaryHoursText, allPeriodsTitle, footer und sunTimesError fehlen hier,
- * weil sie noch auf Französisch sind. Nach der Übersetzung ebenfalls mit toAdlam() ergänzen.
+ * Builds the Adlam version from the Latin Pular version.
+ * introduction, planetaryHoursText, allPeriodsTitle, footer and sunTimesError are missing here
+ * because they are still in French. Once translated, add them with toAdlam() too.
  */
 export function translationToAdlam(pular: Translation): Translation {
   return {

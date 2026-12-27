@@ -10,11 +10,11 @@ function toInputDate(date: Date): string {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-/** Uhrzeit, gewähltes Datum und Sonnenzeiten für die ganze Seite. */
+/** Clock time, selected date and sun times for the whole page. */
 @Injectable({ providedIn: 'root' })
 export class TimeService {
   readonly now = signal(new Date());
-  /** null bedeutet: dem heutigen Datum folgen. */
+  /** null means: follow the current date. */
   private readonly chosenDate = signal<string | null>(null);
 
   readonly sunrise = signal(readStored('manazil28.sunrise') ?? '06:00');

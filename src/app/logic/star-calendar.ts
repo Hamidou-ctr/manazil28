@@ -1,9 +1,9 @@
 import { STAR_PERIODS } from '../data/star-periods';
 
-/** Liefert die Position (0 bis 27) des Zeitraums, in dem das Datum liegt. */
+/** Returns the position (0 to 27) of the period that contains the date. */
 export function findPeriodIndex(date: Date): number {
   const wanted = (date.getMonth() + 1) * 100 + date.getDate();
-  // Der letzte Zeitraum reicht über Neujahr hinaus und gilt deshalb auch für den 1. bis 3. Januar.
+  // The last period runs past New Year, so it also covers 1 to 3 January.
   let found = STAR_PERIODS.length - 1;
   STAR_PERIODS.forEach((period, index) => {
     if (wanted >= period.startMonth * 100 + period.startDay) {
@@ -13,7 +13,7 @@ export function findPeriodIndex(date: Date): number {
   return found;
 }
 
-/** Erster und letzter Tag eines Zeitraums. Das Jahr ist nur ein Hilfswert ohne Schalttag. */
+/** First and last day of a period. The year is only a placeholder without a leap day. */
 export function periodRange(index: number): { start: Date; end: Date } {
   const period = STAR_PERIODS[index];
   const next = STAR_PERIODS[(index + 1) % STAR_PERIODS.length];

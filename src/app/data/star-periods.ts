@@ -6,7 +6,7 @@ export interface StarPeriod {
   color: PeriodColor;
 }
 
-/** Jeder Zeitraum endet am Tag vor dem Beginn des nächsten. */
+/** Each period ends the day before the next one starts. */
 export const STAR_PERIODS: StarPeriod[] = [
   { startMonth: 1, startDay: 4, color: 'mixed' },
   { startMonth: 1, startDay: 17, color: 'black' },

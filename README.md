@@ -1,36 +1,36 @@
 # Manazil28
 
-Mehrsprachiger Sternkalender mit Planetenstunden, gebaut mit Angular 22.
+Multilingual star calendar with planetary hours, built with Angular 22.
 
-## Starten
+## Getting started
 
 ```bash
 npm install
 npm start
 ```
 
-Danach http://localhost:4200 öffnen. Benötigt Node.js 22.22.3 oder neuer (Version 22), 24.15 oder neuer (Version 24) oder ab 26.
+Then open http://localhost:4200. Requires Node.js 22.22.3 or newer (version 22), 24.15 or newer (version 24), or 26 and up.
 
-| Befehl | Zweck |
+| Command | Purpose |
 |---|---|
-| `npm start` | Entwicklungsserver |
+| `npm start` | Development server |
 | `npm test` | Tests |
-| `npm run build` | Fertige Seite in `dist/manazil28/browser` |
+| `npm run build` | Production build in `dist/manazil28/browser` |
 
-## Wo ändere ich was?
+## Where do I change what?
 
-| Was | Datei |
+| What | File |
 |---|---|
-| Texte und Sprachen | `src/app/data/translations.ts` |
-| Die 28 Zeiträume und Farben | `src/app/data/star-periods.ts` |
-| Günstig, ungünstig, gemischt je Planet | `src/app/logic/planetary-hours.ts` |
-| Farben und Schriften der Seite | `src/styles.css` |
-| Bereiche der Seite | `src/app/components/` |
+| Texts and languages | `src/app/data/translations.ts` |
+| The 28 periods and colours | `src/app/data/star-periods.ts` |
+| Favourable, unfavourable, mixed per planet | `src/app/logic/planetary-hours.ts` |
+| Colours and fonts of the page | `src/styles.css` |
+| Sections of the page | `src/app/components/` |
 
-Die Adlam-Version entsteht automatisch aus dem Pular-Block (`fuf`). Korrekturen nur dort eintragen.
+The Adlam version is generated automatically from the Pular block (`fuf`). Make corrections only there.
 
-## Noch offen
+## Still open
 
-- Pular-Texte von Muttersprachlern prüfen lassen, lange Sätze sind noch auf Französisch
-- Bedeutung von Weiß, Schwarz und Gemischt ergänzen
-- Sonnenaufgang und Sonnenuntergang werden von Hand eingegeben
+- Have the Pular texts checked by native speakers; long sentences are still in French
+- Add the meaning of white, black and mixed
+- Sunrise and sunset are entered by hand

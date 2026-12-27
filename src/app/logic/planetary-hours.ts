@@ -1,10 +1,10 @@
 import { Planet, Rating } from '../data/translations';
 
 export const HOURS = Array.from({ length: 12 }, (_, index) => index);
-/** 0 = Sonntag, wie bei Date.getDay(). */
+/** 0 = Sunday, as in Date.getDay(). */
 export const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6];
 
-/** Klassische Reihenfolge: jede Stunde rückt einen Planeten weiter. */
+/** Classical order: each hour moves on by one planet. */
 const PLANET_ORDER: Planet[] = ['saturn', 'jupiter', 'mars', 'sun', 'venus', 'mercury', 'moon'];
 
 export const PLANET_RATINGS: Record<Planet, Rating> = {
@@ -24,7 +24,7 @@ export const RATING_SIGNS: Record<Rating, string> = {
 };
 
 export interface CurrentHour {
-  /** Bei Nachtstunden der Tag, an dessen Abend die Nacht begonnen hat. */
+  /** For night hours, the day on whose evening the night began. */
   weekday: number;
   hour: number;
   isNight: boolean;
@@ -34,12 +34,12 @@ export interface CurrentHour {
 }
 
 export function planetOfHour(weekday: number, hour: number, isNight: boolean): Planet {
-  // Der Sonntag beginnt mit der Sonne (Position 3), jeder weitere Tag drei Positionen später.
+  // Sunday starts with the Sun (position 3), each following day three positions later.
   const position = 3 + 3 * weekday + hour + (isNight ? 12 : 0);
   return PLANET_ORDER[position % PLANET_ORDER.length];
 }
 
-/** Wandelt "06:30" in Minuten seit Mitternacht um. */
+/** Converts "06:30" into minutes since midnight. */
 export function parseTime(time: string): number {
   const [hours, minutes] = time.split(':').map(Number);
   return hours * 60 + minutes;
@@ -52,8 +52,8 @@ export function formatTime(minuteOfDay: number): string {
 }
 
 /**
- * Beginn und Ende einer Stunde in Minuten ab Mitternacht (nachts auch über 1440).
- * Liefert null, wenn die Sonnenzeiten fehlen oder der Aufgang nicht vor dem Untergang liegt.
+ * Start and end of an hour in minutes from midnight (at night also above 1440).
+ * Returns null if the sun times are missing or sunrise is not before sunset.
  */
 export function hourSpan(
   hour: number,
@@ -74,14 +74,14 @@ export function hourSpan(
 export interface CalendarHour {
   hour: number;
   isNight: boolean;
-  /** -1, wenn die Stunde zur Nacht gehört, die am Vorabend begonnen hat. */
+  /** -1 if the hour belongs to the night that began the evening before. */
   dayOffset: -1 | 0;
-  /** Minuten ab 00:00 des Kalendertags, an den Rändern auch darunter oder über 1440. */
+  /** Minutes from 00:00 of the calendar day, at the edges also below 0 or above 1440. */
   startMinute: number;
   endMinute: number;
 }
 
-/** Alle Stunden eines Kalendertags von 00:00 bis 24:00 in zeitlicher Reihenfolge. */
+/** All hours of a calendar day from 00:00 to 24:00 in chronological order. */
 export function calendarDayHours(sunriseTime: string, sunsetTime: string): CalendarHour[] {
   const hoursOf = (isNight: boolean, dayOffset: -1 | 0): CalendarHour[] =>
     HOURS.flatMap((hour) => {
@@ -91,14 +91,14 @@ export function calendarDayHours(sunriseTime: string, sunsetTime: string): Calen
       }
       const startMinute = span.startMinute + dayOffset * 1440;
       const endMinute = span.endMinute + dayOffset * 1440;
-      // Gerundet, damit Rechenreste an Mitternacht keine zusätzliche Zeile erzeugen.
+      // Rounded so that floating-point remainders at midnight do not add an extra row.
       const isToday = Math.round(endMinute) > 0 && Math.round(startMinute) < 1440;
       return isToday ? [{ hour, isNight, dayOffset, startMinute, endMinute }] : [];
     });
   return [...hoursOf(true, -1), ...hoursOf(false, 0), ...hoursOf(true, 0)];
 }
 
-/** Liefert null, wenn die Sonnenzeiten fehlen oder der Aufgang nicht vor dem Untergang liegt. */
+/** Returns null if the sun times are missing or sunrise is not before sunset. */
 export function findCurrentHour(
   now: Date,
   sunriseTime: string,

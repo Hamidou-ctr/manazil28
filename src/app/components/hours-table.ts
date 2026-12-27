@@ -185,7 +185,7 @@ import { TimeService } from '../services/time.service';
     .current i {
       color: inherit;
     }
-    /* Handy: ein Wochentag in großer Schrift, gewechselt wird mit den Knöpfen. */
+    /* Phone: one weekday in large type, switched with the buttons. */
     @media (max-width: 640px) {
       .picker {
         display: grid;
@@ -234,7 +234,7 @@ export class HoursTable {
     })),
   );
 
-  /** null bedeutet: dem heutigen Tag folgen. */
+  /** null means: follow the current day. */
   protected readonly chosenWeekday = signal<number | null>(null);
   protected readonly weekday = computed(() => {
     const today = this.timeService.now().getDay();
@@ -248,11 +248,11 @@ export class HoursTable {
       return [this.section(view === 'night')];
     }
     const allHours = this.allHours();
-    // Ohne gültige Sonnenzeiten gibt es keine Reihenfolge nach Uhrzeit.
+    // Without valid sun times there is no order by clock time.
     return allHours.rows.length ? [allHours] : [this.section(false), this.section(true)];
   });
 
-  /** Jede Spalte ist ein Kalendertag von 00:00 bis 24:00. */
+  /** Each column is a calendar day from 00:00 to 24:00. */
   private readonly allHours = computed(() => {
     const now = this.timeService.now();
     const minute = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
@@ -313,7 +313,7 @@ export class HoursTable {
     return { start: formatTime(startMinute + 1440), end: formatTime(endMinute + 1440) };
   }
 
-  /** Für schmale Bildschirme. Vier Zeichen halten auch die Pular-Tage auseinander. */
+  /** For narrow screens. Four characters still tell the Pular days apart. */
   private shortDayName(weekday: number): string {
     const name = this.languageService.weekdayName(weekday, 'short');
     return this.texts().weekdays ? Array.from(name).slice(0, 4).join('') : name;

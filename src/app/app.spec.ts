@@ -5,8 +5,8 @@ import { calendarDayHours, findCurrentHour, hourSpan, planetOfHour } from './log
 import { findPeriodIndex } from './logic/star-calendar';
 import { LanguageService } from './services/language.service';
 
-describe('Sternkalender', () => {
-  it('findet die Zeiträume, auch über Neujahr', () => {
+describe('Star calendar', () => {
+  it('finds the periods, also across New Year', () => {
     expect(findPeriodIndex(new Date(2026, 0, 3))).toBe(27);
     expect(findPeriodIndex(new Date(2026, 0, 4))).toBe(0);
     expect(findPeriodIndex(new Date(2026, 7, 13))).toBe(16);
@@ -14,27 +14,27 @@ describe('Sternkalender', () => {
   });
 });
 
-describe('Planetenstunden', () => {
-  it('stimmt mit der ersten Zeile der arabischen Tabelle überein', () => {
+describe('Planetary hours', () => {
+  it('matches the first row of the Arabic table', () => {
     const days = [0, 1, 2, 3, 4, 5, 6].map((weekday) => planetOfHour(weekday, 0, false));
     expect(days).toEqual(['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn']);
-    // Die Nacht zum Donnerstag beginnt am Mittwochabend mit der Sonne.
+    // The night of Thursday starts on Wednesday evening with the Sun.
     expect(planetOfHour(3, 0, true)).toBe('sun');
   });
 
-  it('zählt die Zeit nach Mitternacht zur Nacht des Vortags', () => {
-    // Montag, 28. Dezember 2026, 01:30 Uhr
+  it("counts the time after midnight towards the previous day's night", () => {
+    // Monday, 28 December 2026, 01:30
     const current = findCurrentHour(new Date(2026, 11, 28, 1, 30), '06:00', '18:00');
     expect(current).toMatchObject({ weekday: 0, hour: 7, isNight: true });
   });
 
-  it('berechnet lückenlose Uhrzeiten über Tag und Nacht', () => {
+  it('calculates gapless times across day and night', () => {
     expect(hourSpan(11, false, '06:00', '18:00')?.endMinute).toBe(18 * 60);
     expect(hourSpan(0, true, '06:00', '18:00')?.startMinute).toBe(18 * 60);
     expect(hourSpan(11, true, '06:00', '18:00')?.endMinute).toBe(1440 + 6 * 60);
   });
 
-  it('ordnet den Kalendertag von 00:00 bis 24:00', () => {
+  it('orders the calendar day from 00:00 to 24:00', () => {
     const hours = calendarDayHours('06:00', '18:00');
     expect(hours.map((hour) => hour.startMinute / 60)).toEqual([...Array(24).keys()]);
     expect(hours[0]).toMatchObject({ hour: 6, isNight: true, dayOffset: -1 });
@@ -48,26 +48,26 @@ describe('Planetenstunden', () => {
     expect(calendarDayHours('', '18:00')).toEqual([]);
   });
 
-  it('meldet ungültige Sonnenzeiten', () => {
+  it('reports invalid sun times', () => {
     expect(findCurrentHour(new Date(), '18:00', '06:00')).toBeNull();
     expect(findCurrentHour(new Date(), '', '18:00')).toBeNull();
   });
 });
 
-describe('Sprachen', () => {
-  it('schreibt Pular in Adlam um', () => {
+describe('Languages', () => {
+  it('transliterates Pular into Adlam', () => {
     expect(toAdlam('Pular')).toBe('𞤆𞤵𞤤𞤢𞤪');
     expect(toAdlam('Siilo')).toBe('𞤅𞤭𞥅𞤤𞤮');
   });
 
-  it('zeigt die aktuelle Stunde zuerst', async () => {
+  it('shows the current hour first', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const first = fixture.nativeElement.querySelector('main').firstElementChild;
     expect(first.tagName).toBe('APP-CURRENT-HOUR');
   });
 
-  it('wechselt Text und Schreibrichtung', async () => {
+  it('switches text and writing direction', async () => {
     const fixture = TestBed.createComponent(App);
     const languageService = TestBed.inject(LanguageService);
     languageService.select('ar');

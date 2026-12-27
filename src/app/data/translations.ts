@@ -1,7 +1,7 @@
-/** Eine neue Sprache: Code hier ergänzen, unten einen Block übersetzen. Der Knopf entsteht automatisch. */
+/** A new language: add its code here and translate a block below. The button appears automatically. */
 export type TranslatedLanguage = 'ar' | 'en' | 'de' | 'fr' | 'es' | 'pt' | 'tr' | 'fuf';
 
-/** 'fuf-Adlm' wird automatisch aus 'fuf' umgeschrieben (siehe logic/adlam.ts). */
+/** 'fuf-Adlm' is transliterated automatically from 'fuf' (see logic/adlam.ts). */
 export type LanguageCode = TranslatedLanguage | 'fuf-Adlm';
 
 export type Planet = 'saturn' | 'jupiter' | 'mars' | 'sun' | 'venus' | 'mercury' | 'moon';
@@ -25,15 +25,15 @@ export interface Translation {
   allColors: string;
   currentHour: string;
   hour: string;
-  /** Wort nach einer Uhrzeit, wo die Sprache eines braucht. */
+  /** Word after a clock time, for languages that need one. */
   clockSuffix?: string;
   sunTimesError: string;
   colors: Record<PeriodColor, string>;
   ratings: Record<Rating, string>;
   planets: Record<Planet, string>;
-  /** Nur für Sprachen, die der Browser nicht kennt. Beginnt mit Sonntag. */
+  /** Only for languages the browser does not know. Starts with Sunday. */
   weekdays?: string[];
-  /** Nur für Sprachen, die der Browser nicht kennt. Beginnt mit Januar. */
+  /** Only for languages the browser does not know. Starts with January. */
   months?: string[];
 }
 
@@ -262,8 +262,8 @@ export const TRANSLATIONS: Record<TranslatedLanguage, Translation> = {
       moon: 'Ay',
     },
   },
-  // Pular (Fuuta Jaloo): Entwurf, von Muttersprachlern zu prüfen. Monate aus Unicode CLDR.
-  // Die langen Sätze sind noch auf Französisch.
+  // Pular (Fuuta Jaloo): draft, to be checked by native speakers. Months from Unicode CLDR.
+  // The long sentences are still in French.
   fuf: {
     languageName: 'Pular',
     title: 'Koode hitaande nden',

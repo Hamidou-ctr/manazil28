@@ -10,7 +10,7 @@ function point(radius: number, angle: number): string {
   return `${(radius * Math.sin(angle)).toFixed(1)} ${(-radius * Math.cos(angle)).toFixed(1)}`;
 }
 
-/** SVG-Pfad für ein Ringstück zwischen zwei Radien und zwei Winkeln. */
+/** SVG path for a ring segment between two radii and two angles. */
 function segmentPath(outer: number, inner: number, from: number, to: number): string {
   return (
     `M${point(outer, from)}A${outer} ${outer} 0 0 1 ${point(outer, to)}` +

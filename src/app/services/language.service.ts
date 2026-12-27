@@ -25,7 +25,7 @@ export class LanguageService {
   readonly language = signal<LanguageCode>(this.initialLanguage());
   readonly texts = computed(() => ALL_TRANSLATIONS[this.language()]);
 
-  /** Arabisch mit denselben Ziffern wie die übrigen Sprachen. */
+  /** Arabic with the same digits as the other languages. */
   private readonly locale = computed(() =>
     this.language() === 'ar' ? 'ar-u-nu-latn' : this.language(),
   );
@@ -61,12 +61,12 @@ export class LanguageService {
     if (weekdays) {
       return weekdays[weekday % 7];
     }
-    // Der 1. Februar 2026 ist ein Sonntag.
+    // 1 February 2026 is a Sunday.
     const date = new Date(2026, 1, 1 + (weekday % 7));
     return new Intl.DateTimeFormat(this.locale(), { weekday: width }).format(date);
   }
 
-  /** Im Arabischen heißt eine Nacht nach dem folgenden Tag, sonst zeigen wir beide Tage. */
+  /** In Arabic a night is named after the following day, otherwise we show both days. */
   nightName(eveningWeekday: number): string {
     if (this.language() === 'ar') {
       return `ليلة ${this.weekdayName(eveningWeekday + 1).replace(/^يوم /, '')}`;
@@ -80,6 +80,6 @@ export class LanguageService {
       return stored;
     }
     const preferred = (navigator.languages ?? []).map((language) => language.split('-')[0]);
-    return preferred.find(isLanguageCode) ?? 'de';
+    return preferred.find(isLanguageCode) ?? 'en';
   }
 }

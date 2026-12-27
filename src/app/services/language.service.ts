@@ -51,6 +51,16 @@ export class LanguageService {
     return new Intl.DateTimeFormat(this.locale(), { day: 'numeric', month: 'long' }).format(date);
   }
 
+  shortMonthName(month: number): string {
+    const months = this.texts().months;
+    if (months) {
+      return Array.from(months[month]).slice(0, 3).join('');
+    }
+    return new Intl.DateTimeFormat(this.locale(), { month: 'short' }).format(
+      new Date(2026, month, 1),
+    );
+  }
+
   formatPeriod(index: number): string {
     const { start, end } = periodRange(index);
     return `${this.formatDayAndMonth(start)} – ${this.formatDayAndMonth(end)}`;

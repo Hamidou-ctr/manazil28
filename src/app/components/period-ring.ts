@@ -1,11 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
 import { STAR_PERIODS } from '../data/star-periods';
-import { PERIOD_RATINGS } from '../logic/star-calendar';
+import { RATING_SIGNS } from '../logic/planetary-hours';
+import { PERIOD_RATINGS, findPeriodIndex, periodRange } from '../logic/star-calendar';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
 const STEP = (2 * Math.PI) / STAR_PERIODS.length;
-const GAP = 0.012;
+const GAP = 0.014;
+const DAY = 24 * 60 * 60 * 1000;
 
 function point(radius: number, angle: number): string {
   return `${(radius * Math.sin(angle)).toFixed(1)} ${(-radius * Math.cos(angle)).toFixed(1)}`;
@@ -19,36 +21,73 @@ function segmentPath(outer: number, inner: number, from: number, to: number): st
   );
 }
 
+/** Where a date sits on the ring. Every period has the same width, whatever its length in days. */
+function angleOf(date: Date): number {
+  const day = new Date(2026, date.getMonth(), date.getDate());
+  const index = findPeriodIndex(day);
+  const { start, end } = periodRange(index);
+  // The last period runs past New Year.
+  const passed = (day.getTime() - start.getTime()) / DAY;
+  const length = (end.getTime() - start.getTime()) / DAY + 1;
+  const year = 365;
+  const fraction = ((passed + year) % year) / ((length + year) % year);
+  return (index + fraction) * STEP;
+}
+
 @Component({
   selector: 'app-period-ring',
   template: `
-    <svg viewBox="-300 -300 600 600" aria-hidden="true" [attr.data-rating]="rating()">
+    <svg viewBox="-340 -340 680 680" aria-hidden="true" [attr.data-rating]="rating()">
+      <defs>
+        <radialGradient id="ring-moon" cx="38%" cy="32%" r="75%">
+          <stop class="light" offset="0" />
+          <stop class="middle" offset="0.6" />
+          <stop class="shade" offset="1" />
+        </radialGradient>
+      </defs>
+
+      <circle class="orbit" r="300" />
+
       @for (segment of segments(); track segment.index) {
-        <g (click)="timeService.selectPeriod(segment.index)">
-          <path
-            [attr.d]="segment.path"
-            [class]="segment.color"
-            [class.selected]="segment.selected"
-          />
+        <g
+          class="segment"
+          [class.selected]="segment.selected"
+          (click)="timeService.selectPeriod(segment.index)"
+        >
+          <path [attr.d]="segment.path" [class]="segment.color" />
           @if (segment.color === 'mixed') {
             <path class="half" [attr.d]="segment.halfPath" />
           }
         </g>
       }
-      <circle class="moon" r="188" />
+
+      @for (month of months(); track $index) {
+        <path class="tick" [attr.d]="month.tick" />
+        <text [attr.x]="month.x" [attr.y]="month.y">{{ month.name }}</text>
+      }
+
+      <circle class="today" r="7" [attr.cx]="today().x" [attr.cy]="today().y" />
+
+      <circle class="moon" r="186" fill="url(#ring-moon)" />
       <g class="crater">
         <circle cx="-98" cy="-112" r="26" />
         <circle cx="118" cy="-92" r="17" />
         <circle cx="-134" cy="64" r="15" />
-        <circle cx="88" cy="134" r="28" />
-        <circle cx="-54" cy="146" r="12" />
+        <circle cx="88" cy="128" r="28" />
+        <circle cx="-54" cy="142" r="12" />
       </g>
+      <circle class="inner-line" r="170" />
     </svg>
+
     <div class="center" aria-live="polite">
+      <span class="number"
+        ><bdi dir="ltr">{{ timeService.selectedPeriod() + 1 }} / {{ segments().length }}</bdi></span
+      >
       <strong>{{ languageService.texts().colors[color()] }}</strong>
-      <b>{{ languageService.texts().ratings[rating()] }}</b>
+      <b [attr.data-rating]="rating()">
+        <i aria-hidden="true">{{ sign() }}</i>{{ languageService.texts().ratings[rating()] }}
+      </b>
       <span>{{ languageService.formatPeriod(timeService.selectedPeriod()) }}</span>
-      <span>{{ timeService.selectedPeriod() + 1 }} / {{ segments().length }}</span>
     </div>
   `,
   styles: `
@@ -56,79 +95,165 @@ function segmentPath(outer: number, inner: number, from: number, to: number): st
       display: block;
       position: relative;
       width: 100%;
-      max-width: 580px;
+      max-width: 620px;
       margin-inline: auto;
     }
     svg {
       display: block;
       width: 100%;
-    }
-    g {
-      cursor: pointer;
-    }
-    path {
-      fill: var(--deep);
-      stroke: #7fa0a6;
-      stroke-width: 1.5;
-    }
-    path.white,
-    path.half {
-      fill: var(--ink);
+      overflow: visible;
     }
     /* Same meaning as for the hours: green, red and blue. */
     svg[data-rating='favourable'] {
+      --light: #d3f6dc;
       --rating: #8fd6a2;
+      --shade: #5fb47a;
     }
     svg[data-rating='unfavourable'] {
+      --light: #ffb9a6;
       --rating: #ff7a66;
+      --shade: #e05444;
     }
     svg[data-rating='ambivalent'] {
+      --light: #dcefff;
       --rating: #9fcdf5;
+      --shade: #6ea6dc;
     }
-    .moon {
-      fill: var(--rating);
+    .light {
+      stop-color: var(--light);
     }
-    path.selected {
+    .middle {
+      stop-color: var(--rating);
+    }
+    .shade {
+      stop-color: var(--shade);
+    }
+    .orbit,
+    .inner-line {
+      fill: none;
+      stroke: #7fa0a633;
+      stroke-width: 1.5;
+      stroke-dasharray: 2 7;
+    }
+    .inner-line {
+      stroke: #071b2240;
+    }
+    .segment {
+      cursor: pointer;
+    }
+    .segment path {
+      fill: var(--deep);
+      stroke: #7fa0a699;
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+      transition: filter 0.2s;
+    }
+    .segment:hover path {
+      filter: brightness(1.25);
+    }
+    .segment path.white,
+    .segment path.half {
+      fill: var(--ink);
+    }
+    .segment path.half {
+      stroke: none;
+    }
+    .segment.selected {
+      filter: drop-shadow(0 0 10px var(--rating));
+    }
+    .segment.selected path:first-child {
       stroke: var(--rating);
       stroke-width: 7;
     }
-    path.half {
-      stroke: none;
+    .tick {
+      stroke: #7fa0a6;
+      stroke-width: 2;
+    }
+    text {
+      fill: var(--soft);
+      font-size: 17px;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .today {
+      fill: var(--accent);
+      stroke: var(--ink);
+      stroke-width: 2.5;
+    }
+    .moon {
+      filter: drop-shadow(0 0 22px var(--rating));
     }
     .crater {
-      fill: #0000001a;
-      cursor: default;
+      fill: #00000014;
+      stroke: #ffffff30;
+      stroke-width: 1.5;
     }
     .center {
       position: absolute;
-      inset: 27%;
+      inset: 25%;
       display: grid;
-      place-content: center;
-      gap: 2px;
+      align-content: center;
+      justify-items: center;
+      gap: 4px;
       text-align: center;
       color: var(--deep);
       pointer-events: none;
     }
     strong {
-      font: 700 clamp(24px, 4.4vw, 44px) / 1.1 var(--title-font);
+      font: 700 clamp(30px, 5vw, 58px) / 1.05 var(--title-font);
     }
     b {
-      font-size: 17px;
+      display: inline-flex;
+      gap: 6px;
+      margin-block: 4px 6px;
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: var(--deep);
+      font-size: 15px;
       font-weight: 600;
+      line-height: 1.4;
+    }
+    b[data-rating='favourable'] {
+      color: #9ddcae;
+    }
+    b[data-rating='unfavourable'] {
+      color: #ff9c8a;
+    }
+    b[data-rating='ambivalent'] {
+      color: #9fcdf5;
+    }
+    i {
+      font-style: normal;
     }
     span {
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 600;
       line-height: 1.35;
+    }
+    .number {
+      font-size: 13px;
+      font-weight: 400;
     }
     :host-context(html[lang^='fuf']) strong {
       font-size: clamp(19px, 2.6vw, 32px);
     }
     @media (max-width: 640px) {
       :host {
-        max-width: 400px;
+        max-width: 420px;
+      }
+      text {
+        font-size: 24px;
       }
       strong {
-        font-size: 28px;
+        font-size: 30px;
+      }
+      b {
+        margin-block: 0;
+        padding: 1px 12px;
+        font-size: 13px;
+      }
+      span {
+        font-size: 12px;
       }
     }
   `,
@@ -138,22 +263,39 @@ export class PeriodRing {
   protected readonly timeService = inject(TimeService);
 
   protected readonly color = computed(() => STAR_PERIODS[this.timeService.selectedPeriod()].color);
-
   protected readonly rating = computed(() => PERIOD_RATINGS[this.color()]);
+  protected readonly sign = computed(() => RATING_SIGNS[this.rating()]);
 
   protected readonly segments = computed(() =>
     STAR_PERIODS.map((period, index) => {
       const selected = index === this.timeService.selectedPeriod();
-      const outer = selected ? 294 : 276;
+      const outer = selected ? 294 : 274;
       const from = index * STEP + GAP;
       const to = (index + 1) * STEP - GAP;
       return {
         index,
         selected,
         color: period.color,
-        path: segmentPath(outer, 206, from, to),
-        halfPath: segmentPath(outer - (selected ? 4 : 1), 207, from + 0.01, (from + to) / 2),
+        path: segmentPath(outer, 208, from, to),
+        halfPath: segmentPath(outer - (selected ? 4 : 1), 209, from + 0.01, (from + to) / 2),
       };
     }),
   );
+
+  protected readonly months = computed(() =>
+    Array.from({ length: 12 }, (_, month) => {
+      const angle = angleOf(new Date(2026, month, 1));
+      return {
+        name: this.languageService.shortMonthName(month),
+        tick: `M${point(295, angle)}L${point(305, angle)}`,
+        x: (322 * Math.sin(angle)).toFixed(1),
+        y: (-322 * Math.cos(angle)).toFixed(1),
+      };
+    }),
+  );
+
+  protected readonly today = computed(() => {
+    const angle = angleOf(this.timeService.now());
+    return { x: 300 * Math.sin(angle), y: -300 * Math.cos(angle) };
+  });
 }

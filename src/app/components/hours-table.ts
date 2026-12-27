@@ -93,7 +93,11 @@ import { TimeService } from '../services/time.service';
                     <span class="suffix">{{ texts().clockSuffix }}</span>
                   </th>
                   @for (cell of row.cells; track $index) {
-                    <td [class.current]="cell.isCurrent" [class.other]="$index !== weekday()">
+                    <td
+                      [class.current]="cell.isCurrent"
+                      [class.other]="$index !== weekday()"
+                      [attr.data-rating]="cell.rating"
+                    >
                       <i [class]="cell.rating">{{ signs[cell.rating] }}</i>{{
                         texts().planets[cell.planet]
                       }}
@@ -177,10 +181,19 @@ import { TimeService } from '../services/time.service';
     .ambivalent {
       color: #9fcdf5;
     }
+    /* Same colours as the card of the current hour. */
     .current {
-      background: var(--accent);
       color: var(--on-accent);
       font-weight: 600;
+    }
+    .current[data-rating='favourable'] {
+      background: #8fd6a2;
+    }
+    .current[data-rating='unfavourable'] {
+      background: #ff7a66;
+    }
+    .current[data-rating='ambivalent'] {
+      background: #9fcdf5;
     }
     .current i {
       color: inherit;

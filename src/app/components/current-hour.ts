@@ -20,7 +20,7 @@ const PLANET_SYMBOLS: Record<Planet, string> = {
   template: `
     <div class="content">
       @if (details(); as details) {
-        <div class="card">
+        <div class="card" [attr.data-rating]="details.rating">
           <span class="symbol" aria-hidden="true">{{ details.symbol }}</span>
 
           <div class="planet" aria-live="polite">
@@ -71,6 +71,16 @@ const PLANET_SYMBOLS: Record<Planet, string> = {
       background: linear-gradient(135deg, #ff9a7b, var(--accent) 55%, #f56f55);
       color: var(--on-accent);
       box-shadow: 0 18px 40px -20px #000a;
+    }
+    /* Same meaning as in the legend: green, red and blue. */
+    .card[data-rating='favourable'] {
+      background: linear-gradient(135deg, #b9ebc6, #8fd6a2 55%, #6fc487);
+    }
+    .card[data-rating='unfavourable'] {
+      background: linear-gradient(135deg, #ff9a86, #ff7a66 55%, #f2604f);
+    }
+    .card[data-rating='ambivalent'] {
+      background: linear-gradient(135deg, #c0e0fb, #9fcdf5 55%, #7fb6e8);
     }
     p.card {
       display: block;

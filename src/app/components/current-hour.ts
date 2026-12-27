@@ -12,8 +12,8 @@ import { TimeService } from '../services/time.service';
         <div>
           <p>{{ texts().currentHour }} · {{ details.rating }}</p>
           <p>
-            {{ details.dayName }} · {{ texts().hour }} {{ details.hour }} ·
-            <bdi dir="ltr">{{ details.timeRange }}</bdi>
+            {{ details.dayName }} · <bdi dir="ltr">{{ details.timeRange }}</bdi>
+            {{ texts().clockSuffix }}
           </p>
         </div>
       } @else {
@@ -67,7 +67,6 @@ export class CurrentHour {
       dayName: current.isNight
         ? `${this.languageService.nightName(current.weekday)} · ${texts.night}`
         : `${this.languageService.weekdayName(current.weekday)} · ${texts.day}`,
-      hour: current.hour + 1,
       timeRange: `${formatTime(current.startMinute)} – ${formatTime(current.endMinute)}`,
     };
   });

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { toAdlam } from './logic/adlam';
-import { findCurrentHour, planetOfHour } from './logic/planetary-hours';
+import { findCurrentHour, hourSpan, planetOfHour } from './logic/planetary-hours';
 import { findPeriodIndex } from './logic/star-calendar';
 import { LanguageService } from './services/language.service';
 
@@ -26,6 +26,12 @@ describe('Planetenstunden', () => {
     // Montag, 28. Dezember 2026, 01:30 Uhr
     const current = findCurrentHour(new Date(2026, 11, 28, 1, 30), '06:00', '18:00');
     expect(current).toMatchObject({ weekday: 0, hour: 7, isNight: true });
+  });
+
+  it('berechnet lückenlose Uhrzeiten über Tag und Nacht', () => {
+    expect(hourSpan(11, false, '06:00', '18:00')?.endMinute).toBe(18 * 60);
+    expect(hourSpan(0, true, '06:00', '18:00')?.startMinute).toBe(18 * 60);
+    expect(hourSpan(11, true, '06:00', '18:00')?.endMinute).toBe(1440 + 6 * 60);
   });
 
   it('meldet ungültige Sonnenzeiten', () => {

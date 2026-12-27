@@ -25,6 +25,8 @@ export interface Translation {
   allColors: string;
   currentHour: string;
   hour: string;
+  /** Wort nach einer Uhrzeit, wo die Sprache eines braucht. */
+  clockSuffix?: string;
   sunTimesError: string;
   colors: Record<PeriodColor, string>;
   ratings: Record<Rating, string>;
@@ -118,6 +120,7 @@ export const TRANSLATIONS: Record<TranslatedLanguage, Translation> = {
     allColors: 'Alle',
     currentHour: 'Aktuelle Stunde',
     hour: 'Stunde',
+    clockSuffix: 'Uhr',
     sunTimesError: 'Der Sonnenaufgang muss vor dem Sonnenuntergang liegen.',
     colors: { white: 'Weiß', black: 'Schwarz', mixed: 'Gemischt' },
     ratings: { favourable: 'Günstig', unfavourable: 'Ungünstig', ambivalent: 'Gemischt' },

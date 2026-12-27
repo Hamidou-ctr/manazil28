@@ -51,6 +51,26 @@ export function formatTime(minuteOfDay: number): string {
   return `${twoDigits(Math.floor(minutes / 60))}:${twoDigits(minutes % 60)}`;
 }
 
+/**
+ * Beginn und Ende einer Stunde in Minuten ab Mitternacht (nachts auch über 1440).
+ * Liefert null, wenn die Sonnenzeiten fehlen oder der Aufgang nicht vor dem Untergang liegt.
+ */
+export function hourSpan(
+  hour: number,
+  isNight: boolean,
+  sunriseTime: string,
+  sunsetTime: string,
+): { startMinute: number; endMinute: number } | null {
+  const sunrise = parseTime(sunriseTime);
+  const sunset = parseTime(sunsetTime);
+  if (!(sunrise < sunset)) {
+    return null;
+  }
+  const start = isNight ? sunset : sunrise;
+  const length = (isNight ? 1440 - sunset + sunrise : sunset - sunrise) / 12;
+  return { startMinute: start + hour * length, endMinute: start + (hour + 1) * length };
+}
+
 /** Liefert null, wenn die Sonnenzeiten fehlen oder der Aufgang nicht vor dem Untergang liegt. */
 export function findCurrentHour(
   now: Date,
@@ -77,8 +97,7 @@ export function findCurrentHour(
     weekday,
     hour,
     isNight,
-    startMinute: start + hour * hourLength,
-    endMinute: start + (hour + 1) * hourLength,
+    ...hourSpan(hour, isNight, sunriseTime, sunsetTime)!,
     planet: planetOfHour(weekday, hour, isNight),
   };
 }

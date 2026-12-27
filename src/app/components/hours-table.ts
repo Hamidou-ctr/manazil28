@@ -5,6 +5,8 @@ import {
   PLANET_RATINGS,
   RATING_SIGNS,
   WEEKDAYS,
+  formatTime,
+  hourSpan,
   planetOfHour,
 } from '../logic/planetary-hours';
 import { LanguageService } from '../services/language.service';
@@ -55,28 +57,32 @@ import { TimeService } from '../services/time.service';
 
       <div class="scroll" tabindex="0">
         <table>
-          <thead>
-            <tr>
-              <th class="row-name" scope="col">{{ texts().hour }}</th>
-              @for (name of columnNames(); track $index) {
-                <th scope="col">{{ name }}</th>
-              }
-            </tr>
-          </thead>
-          <tbody>
-            @for (row of rows(); track $index) {
-              <tr>
-                <th class="row-name" scope="row">{{ $index + 1 }}</th>
-                @for (cell of row; track $index) {
-                  <td [class.current]="cell.isCurrent">
-                    <i [class]="cell.rating">{{ signs[cell.rating] }}</i>{{
-                      texts().planets[cell.planet]
-                    }}
-                  </td>
+          @for (section of visibleSections(); track section.isNight) {
+            <tbody>
+              <tr class="section">
+                <th class="row-name" scope="row">
+                  {{ section.isNight ? texts().night : texts().day }}
+                </th>
+                @for (name of section.names; track $index) {
+                  <th scope="col">{{ name }}</th>
                 }
               </tr>
-            }
-          </tbody>
+              @for (row of section.rows; track $index) {
+                <tr>
+                  <th class="row-name" scope="row">
+                    <bdi dir="ltr">{{ row.timeRange }}</bdi> {{ texts().clockSuffix }}
+                  </th>
+                  @for (cell of row.cells; track $index) {
+                    <td [class.current]="cell.isCurrent">
+                      <i [class]="cell.rating">{{ signs[cell.rating] }}</i>{{
+                        texts().planets[cell.planet]
+                      }}
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          }
         </table>
       </div>
     </div>
@@ -121,7 +127,15 @@ import { TimeService } from '../services/time.service';
       position: sticky;
       inset-inline-start: 0;
       background: var(--deep);
-      width: 58px;
+      width: 150px;
+      white-space: nowrap;
+    }
+    bdi {
+      font-variant-numeric: tabular-nums;
+    }
+    .section th {
+      padding-top: 9px;
+      border-bottom-width: 3px;
     }
     i {
       font-style: normal;
@@ -155,34 +169,47 @@ export class HoursTable {
   protected readonly signs = RATING_SIGNS;
   protected readonly ratings: Rating[] = ['favourable', 'unfavourable', 'ambivalent'];
 
+  protected readonly dayNames = computed(() =>
+    WEEKDAYS.map((weekday) => this.languageService.weekdayName(weekday)),
+  );
+
   /** null bedeutet: Tag oder Nacht passend zur Uhrzeit zeigen. */
   protected readonly chosenView = signal<'day' | 'night' | null>(null);
   protected readonly showNight = computed(() => {
     const view = this.chosenView();
     return view ? view === 'night' : (this.timeService.currentHour()?.isNight ?? false);
   });
-
-  protected readonly columnNames = computed(() =>
-    WEEKDAYS.map((weekday) =>
-      this.showNight()
-        ? this.languageService.nightName(weekday)
-        : this.languageService.weekdayName(weekday),
-    ),
+  protected readonly visibleSections = computed(() =>
+    this.sections().filter((section) => section.isNight === this.showNight()),
   );
 
-  protected readonly rows = computed(() => {
-    const isNight = this.showNight();
+  /** Jede Spalte zeigt 24 Stunden am Stück: erst den Tag, dann die Nacht danach. */
+  protected readonly sections = computed(() => {
     const current = this.timeService.currentHour();
-    return HOURS.map((hour) =>
-      WEEKDAYS.map((weekday) => {
-        const planet = planetOfHour(weekday, hour, isNight);
+    const sunrise = this.timeService.sunrise();
+    const sunset = this.timeService.sunset();
+    return [false, true].map((isNight) => ({
+      isNight,
+      names: isNight
+        ? WEEKDAYS.map((weekday) => this.languageService.nightName(weekday))
+        : this.dayNames(),
+      rows: HOURS.map((hour) => {
+        const span = hourSpan(hour, isNight, sunrise, sunset);
         return {
-          planet,
-          rating: PLANET_RATINGS[planet],
-          isCurrent:
-            current?.isNight === isNight && current.weekday === weekday && current.hour === hour,
+          timeRange: span ? `${formatTime(span.startMinute)} – ${formatTime(span.endMinute)}` : '–',
+          cells: WEEKDAYS.map((weekday) => {
+            const planet = planetOfHour(weekday, hour, isNight);
+            return {
+              planet,
+              rating: PLANET_RATINGS[planet],
+              isCurrent:
+                current?.isNight === isNight &&
+                current.weekday === weekday &&
+                current.hour === hour,
+            };
+          }),
         };
       }),
-    );
+    }));
   });
 }

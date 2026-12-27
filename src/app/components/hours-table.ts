@@ -38,10 +38,13 @@ import { TimeService } from '../services/time.service';
             (change)="timeService.setSunset(sunsetInput.value)"
           />
         </label>
-        <button type="button" [attr.aria-pressed]="!showNight()" (click)="chosenView.set('day')">
+        <button type="button" [attr.aria-pressed]="view() === 'all'" (click)="view.set('all')">
+          {{ texts().allColors }}
+        </button>
+        <button type="button" [attr.aria-pressed]="view() === 'day'" (click)="view.set('day')">
           {{ texts().day }}
         </button>
-        <button type="button" [attr.aria-pressed]="showNight()" (click)="chosenView.set('night')">
+        <button type="button" [attr.aria-pressed]="view() === 'night'" (click)="view.set('night')">
           {{ texts().night }}
         </button>
       </div>
@@ -173,15 +176,13 @@ export class HoursTable {
     WEEKDAYS.map((weekday) => this.languageService.weekdayName(weekday)),
   );
 
-  /** null bedeutet: Tag oder Nacht passend zur Uhrzeit zeigen. */
-  protected readonly chosenView = signal<'day' | 'night' | null>(null);
-  protected readonly showNight = computed(() => {
-    const view = this.chosenView();
-    return view ? view === 'night' : (this.timeService.currentHour()?.isNight ?? false);
+  protected readonly view = signal<'all' | 'day' | 'night'>('all');
+  protected readonly visibleSections = computed(() => {
+    const view = this.view();
+    return this.sections().filter(
+      (section) => view === 'all' || section.isNight === (view === 'night'),
+    );
   });
-  protected readonly visibleSections = computed(() =>
-    this.sections().filter((section) => section.isNight === this.showNight()),
-  );
 
   /** Jede Spalte zeigt 24 Stunden am Stück: erst den Tag, dann die Nacht danach. */
   protected readonly sections = computed(() => {

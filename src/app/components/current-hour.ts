@@ -1,19 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
-import { Planet } from '../data/translations';
-import { PLANET_RATINGS, RATING_SIGNS, formatTime, planetOfHour } from '../logic/planetary-hours';
+import {
+  PLANET_RATINGS,
+  RATING_SIGNS,
+  formatTime,
+  planetOfHour,
+  PLANET_SYMBOLS,
+} from '../logic/planetary-hours';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
-
-/** U+FE0E keeps phones from drawing the symbols as coloured emoji. */
-const PLANET_SYMBOLS: Record<Planet, string> = {
-  saturn: '♄\uFE0E',
-  jupiter: '♃\uFE0E',
-  mars: '♂\uFE0E',
-  sun: '☉\uFE0E',
-  venus: '♀\uFE0E',
-  mercury: '☿\uFE0E',
-  moon: '☽\uFE0E',
-};
 
 @Component({
   selector: 'app-current-hour',

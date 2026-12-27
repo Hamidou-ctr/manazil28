@@ -17,6 +17,17 @@ export const PLANET_RATINGS: Record<Planet, Rating> = {
   moon: 'favourable',
 };
 
+/** U+FE0E keeps phones from drawing the symbols as coloured emoji. */
+export const PLANET_SYMBOLS: Record<Planet, string> = {
+  saturn: '♄\uFE0E',
+  jupiter: '♃\uFE0E',
+  mars: '♂\uFE0E',
+  sun: '☉\uFE0E',
+  venus: '♀\uFE0E',
+  mercury: '☿\uFE0E',
+  moon: '☽\uFE0E',
+};
+
 export const RATING_SIGNS: Record<Rating, string> = {
   favourable: '+',
   unfavourable: '−',

@@ -3,6 +3,7 @@ import { Rating } from '../data/translations';
 import {
   HOURS,
   PLANET_RATINGS,
+  PLANET_SYMBOLS,
   RATING_SIGNS,
   WEEKDAYS,
   calendarDayHours,
@@ -39,21 +40,27 @@ import { TimeService } from '../services/time.service';
             (change)="timeService.setSunset(sunsetInput.value)"
           />
         </label>
-        <button type="button" [attr.aria-pressed]="view() === 'all'" (click)="view.set('all')">
-          {{ texts().allColors }}
-        </button>
-        <button type="button" [attr.aria-pressed]="view() === 'day'" (click)="view.set('day')">
-          {{ texts().day }}
-        </button>
-        <button type="button" [attr.aria-pressed]="view() === 'night'" (click)="view.set('night')">
-          {{ texts().night }}
-        </button>
+        <div class="views">
+          <button type="button" [attr.aria-pressed]="view() === 'all'" (click)="view.set('all')">
+            {{ texts().allColors }}
+          </button>
+          <button type="button" [attr.aria-pressed]="view() === 'day'" (click)="view.set('day')">
+            {{ texts().day }}
+          </button>
+          <button
+            type="button"
+            [attr.aria-pressed]="view() === 'night'"
+            (click)="view.set('night')"
+          >
+            {{ texts().night }}
+          </button>
+        </div>
       </div>
 
       <div class="legend">
         @for (rating of ratings; track rating) {
-          <span
-            ><i [class]="rating">{{ signs[rating] }}</i
+          <span [attr.data-rating]="rating"
+            ><i aria-hidden="true">{{ signs[rating] }}</i
             >{{ texts().ratings[rating] }}</span
           >
         }
@@ -63,6 +70,7 @@ import { TimeService } from '../services/time.service';
         @for (name of visibleSections()[0].names; track $index) {
           <button
             type="button"
+            [class.today]="$index === today()"
             [attr.aria-pressed]="$index === weekday()"
             (click)="chosenWeekday.set($index)"
           >
@@ -80,7 +88,13 @@ import { TimeService } from '../services/time.service';
                   {{ section.label }}
                 </th>
                 @for (name of section.names; track $index) {
-                  <th scope="col" [class.other]="$index !== weekday()">{{ name.long }}</th>
+                  <th
+                    scope="col"
+                    [class.today]="$index === today()"
+                    [class.other]="$index !== weekday()"
+                  >
+                    {{ name.long }}
+                  </th>
                 }
               </tr>
               @for (row of section.rows; track $index) {
@@ -98,9 +112,12 @@ import { TimeService } from '../services/time.service';
                       [class.other]="$index !== weekday()"
                       [attr.data-rating]="cell.rating"
                     >
-                      <i [class]="cell.rating">{{ signs[cell.rating] }}</i>{{
-                        texts().planets[cell.planet]
-                      }}
+                      <span class="cell">
+                        <span class="symbol" aria-hidden="true">{{ symbols[cell.planet] }}</span>
+                        <span class="name">{{ texts().planets[cell.planet] }}</span>
+                        <i aria-hidden="true">{{ signs[cell.rating] }}</i>
+                        <span class="hidden">{{ texts().ratings[cell.rating] }}</span>
+                      </span>
                     </td>
                   }
                 </tr>
@@ -126,76 +143,136 @@ import { TimeService } from '../services/time.service';
       gap: 12px;
       align-items: end;
     }
+    .views {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--background);
+    }
+    .views button {
+      min-height: 36px;
+      padding-inline: 20px;
+      border: 0;
+    }
+    .views button[aria-pressed='false']:hover {
+      background: var(--lift);
+    }
+    /* Same meaning as for the card of the current hour: green, red and blue. */
+    [data-rating='favourable'] {
+      --rating: #8fd6a2;
+    }
+    [data-rating='unfavourable'] {
+      --rating: #ff7a66;
+    }
+    [data-rating='ambivalent'] {
+      --rating: #9fcdf5;
+    }
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 24px;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .legend span {
+      display: inline-flex;
+      gap: 8px;
+      padding: 3px 14px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--rating) 14%, transparent);
+    }
+    i {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--rating, inherit);
+    }
+    .legend i {
+      color: var(--rating);
     }
     .scroll {
       overflow-x: auto;
+      padding: 8px;
+      border: 1px solid #1d4450;
+      border-radius: 24px;
+      background: var(--background);
     }
     table {
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 4px;
       width: 100%;
       min-width: 760px;
       font-size: 15px;
     }
     th,
     td {
-      padding: 9px 10px;
+      padding: 8px 10px;
       text-align: start;
-      border-bottom: 1px solid #1d4450;
+      white-space: nowrap;
+      border-radius: 10px;
+    }
+    td {
+      background: color-mix(in srgb, var(--rating) 11%, transparent);
+    }
+    .cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .symbol {
+      inline-size: 1.1em;
+      text-align: center;
+      font-size: 1.15em;
+      line-height: 1;
+      color: var(--rating);
+    }
+    .cell i {
+      margin-inline-start: auto;
+    }
+    .hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
       white-space: nowrap;
     }
     .row-name {
       position: sticky;
       inset-inline-start: 0;
-      background: var(--deep);
+      z-index: 1;
+      background: var(--background);
       width: 150px;
-      white-space: nowrap;
     }
     .suffix {
       margin-inline-start: 0.3em;
+      font-size: 0.8em;
+      font-weight: 400;
+      color: var(--soft);
     }
     bdi {
       font-variant-numeric: tabular-nums;
     }
     .section th {
-      padding-top: 9px;
-      border-bottom-width: 3px;
+      font-weight: 600;
+      padding-block: 10px;
+      border-bottom: 2px solid #1d4450;
+      border-radius: 10px 10px 0 0;
+    }
+    .section th.today {
+      background: var(--ink);
+      color: var(--deep);
+      border-color: var(--ink);
     }
     .picker {
       display: none;
     }
-    i {
-      font-style: normal;
-      font-weight: 600;
-      margin-inline-end: 7px;
-    }
-    .favourable {
-      color: #9ddcae;
-    }
-    .unfavourable {
-      color: #ff9c8a;
-    }
-    .ambivalent {
-      color: #9fcdf5;
-    }
-    /* Same colours as the card of the current hour. */
-    .current {
+    td.current {
+      background: var(--rating);
       color: var(--on-accent);
       font-weight: 600;
+      box-shadow: 0 0 16px -2px var(--rating);
     }
-    .current[data-rating='favourable'] {
-      background: #8fd6a2;
-    }
-    .current[data-rating='unfavourable'] {
-      background: #ff7a66;
-    }
-    .current[data-rating='ambivalent'] {
-      background: #9fcdf5;
-    }
-    .current i {
+    td.current :is(.symbol, i) {
       color: inherit;
     }
     /* Phone: one weekday in large type, switched with the buttons. */
@@ -203,22 +280,29 @@ import { TimeService } from '../services/time.service';
       .picker {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 4px;
+        gap: 6px;
       }
       .picker button {
         min-height: 52px;
         padding: 4px 0;
-        border-radius: 12px;
+        border-radius: 14px;
         font-size: 14px;
         line-height: 1.3;
       }
+      .picker button.today {
+        border: 2px solid var(--accent);
+      }
+      .scroll {
+        padding: 2px;
+        border-radius: 18px;
+      }
       table {
         min-width: 0;
-        font-size: 18px;
+        font-size: 17px;
       }
       th,
       td {
-        padding: 12px 6px;
+        padding: 12px 8px;
         white-space: normal;
       }
       .row-name {
@@ -238,6 +322,7 @@ export class HoursTable {
   protected readonly timeService = inject(TimeService);
   protected readonly texts = this.languageService.texts;
   protected readonly signs = RATING_SIGNS;
+  protected readonly symbols = PLANET_SYMBOLS;
   protected readonly ratings: Rating[] = ['favourable', 'unfavourable', 'ambivalent'];
 
   protected readonly dayNames = computed(() =>
@@ -253,6 +338,11 @@ export class HoursTable {
     const today = this.timeService.now().getDay();
     const current = this.view() === 'all' ? today : this.timeService.currentHour()?.weekday;
     return this.chosenWeekday() ?? current ?? today;
+  });
+  /** Column to highlight: today, or in the night view the evening the night began. */
+  protected readonly today = computed(() => {
+    const now = this.timeService.now().getDay();
+    return this.view() === 'night' ? (this.timeService.currentHour()?.weekday ?? now) : now;
   });
   protected readonly view = signal<'all' | 'day' | 'night'>('all');
   protected readonly visibleSections = computed(() => {

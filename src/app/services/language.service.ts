@@ -1,0 +1,85 @@
+import { DOCUMENT, Injectable, computed, effect, inject, signal } from '@angular/core';
+import { LanguageCode, TRANSLATIONS, Translation } from '../data/translations';
+import { translationToAdlam } from '../logic/adlam';
+import { periodRange } from '../logic/star-calendar';
+import { readStored, writeStored } from './storage';
+
+const ALL_TRANSLATIONS: Record<LanguageCode, Translation> = {
+  ...TRANSLATIONS,
+  'fuf-Adlm': translationToAdlam(TRANSLATIONS.fuf),
+};
+const RIGHT_TO_LEFT: LanguageCode[] = ['ar', 'fuf-Adlm'];
+const STORAGE_KEY = 'manazil28.language';
+
+function isLanguageCode(value: string | null): value is LanguageCode {
+  return value !== null && Object.hasOwn(ALL_TRANSLATIONS, value);
+}
+
+@Injectable({ providedIn: 'root' })
+export class LanguageService {
+  readonly languages = (Object.keys(ALL_TRANSLATIONS) as LanguageCode[]).map((code) => ({
+    code,
+    name: ALL_TRANSLATIONS[code].languageName,
+  }));
+
+  readonly language = signal<LanguageCode>(this.initialLanguage());
+  readonly texts = computed(() => ALL_TRANSLATIONS[this.language()]);
+
+  /** Arabisch mit denselben Ziffern wie die übrigen Sprachen. */
+  private readonly locale = computed(() =>
+    this.language() === 'ar' ? 'ar-u-nu-latn' : this.language(),
+  );
+
+  constructor() {
+    const root = inject(DOCUMENT).documentElement;
+    effect(() => {
+      root.lang = this.language();
+      root.dir = RIGHT_TO_LEFT.includes(this.language()) ? 'rtl' : 'ltr';
+    });
+  }
+
+  select(language: LanguageCode): void {
+    this.language.set(language);
+    writeStored(STORAGE_KEY, language);
+  }
+
+  formatDayAndMonth(date: Date): string {
+    const months = this.texts().months;
+    if (months) {
+      return `${date.getDate()} ${months[date.getMonth()]}`;
+    }
+    return new Intl.DateTimeFormat(this.locale(), { day: 'numeric', month: 'long' }).format(date);
+  }
+
+  formatPeriod(index: number): string {
+    const { start, end } = periodRange(index);
+    return `${this.formatDayAndMonth(start)} – ${this.formatDayAndMonth(end)}`;
+  }
+
+  weekdayName(weekday: number, width: 'long' | 'short' = 'long'): string {
+    const weekdays = this.texts().weekdays;
+    if (weekdays) {
+      return weekdays[weekday % 7];
+    }
+    // Der 1. Februar 2026 ist ein Sonntag.
+    const date = new Date(2026, 1, 1 + (weekday % 7));
+    return new Intl.DateTimeFormat(this.locale(), { weekday: width }).format(date);
+  }
+
+  /** Im Arabischen heißt eine Nacht nach dem folgenden Tag, sonst zeigen wir beide Tage. */
+  nightName(eveningWeekday: number): string {
+    if (this.language() === 'ar') {
+      return `ليلة ${this.weekdayName(eveningWeekday + 1).replace(/^يوم /, '')}`;
+    }
+    return `${this.weekdayName(eveningWeekday, 'short')} / ${this.weekdayName(eveningWeekday + 1, 'short')}`;
+  }
+
+  private initialLanguage(): LanguageCode {
+    const stored = readStored(STORAGE_KEY);
+    if (isLanguageCode(stored)) {
+      return stored;
+    }
+    const preferred = (navigator.languages ?? []).map((language) => language.split('-')[0]);
+    return preferred.find(isLanguageCode) ?? 'de';
+  }
+}

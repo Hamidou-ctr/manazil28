@@ -1,0 +1,45 @@
+header {
+  padding-block: 16px;
+}
+header .content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font: 700 26px var(--title-font);
+}
+
+section {
+  padding-top: 12px;
+}
+.introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: center;
+}
+.text {
+  display: grid;
+  gap: 20px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+
+footer {
+  background: var(--deep);
+  color: var(--soft);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .introduction {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

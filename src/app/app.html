@@ -1,0 +1,40 @@
+<header class="band">
+  <div class="content">
+    <span class="logo">Manazil28</span>
+    <app-language-switcher />
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="content introduction">
+      <div class="text">
+        <h1>{{ texts().title }}</h1>
+        <p>{{ texts().introduction }}</p>
+        <div class="controls">
+          <label>
+            {{ texts().dateLabel }}
+            <input
+              #dateInput
+              type="date"
+              [value]="timeService.selectedDate()"
+              (change)="timeService.selectDate(dateInput.value)"
+            />
+          </label>
+          <button type="button" (click)="timeService.selectToday()">{{ texts().today }}</button>
+        </div>
+      </div>
+      <app-period-ring />
+    </div>
+  </section>
+
+  <app-current-hour />
+  <app-hours-table />
+  <app-period-list />
+</main>
+
+<footer class="band">
+  <div class="content">
+    <p>{{ texts().footer }}</p>
+  </div>
+</footer>

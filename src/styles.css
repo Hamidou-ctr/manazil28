@@ -16,6 +16,16 @@
   --soft: #b9cdd0;
   --accent: #ff8562;
   --on-accent: #2a0d05;
+  /* "Mixed" shows many colours at once, so it is not mistaken for a colour of its own. */
+  --mixed: linear-gradient(120deg, #8fd6a2, #f6d977 30%, #ff9a7a 55%, #d3a8ee 78%, #9fcdf5);
+  --mixed-soft: linear-gradient(
+    120deg,
+    #8fd6a273,
+    #f6d97773 30%,
+    #ff9a7a73 55%,
+    #d3a8ee73 78%,
+    #9fcdf573
+  );
   --body-font: 'Readex Pro', 'Noto Sans Adlam', system-ui, sans-serif;
   --title-font: 'Reem Kufi', 'Readex Pro', 'Noto Sans Adlam', sans-serif;
 }

@@ -190,6 +190,28 @@ import { TimeService } from '../services/time.service';
     i {
       font-style: normal;
     }
+    /* A coloured stripe instead of the single-colour border. */
+    .period[data-rating='ambivalent'] {
+      border-inline-start-color: transparent;
+      background:
+        var(--mixed) left / 5px 100% no-repeat border-box,
+        var(--deep);
+    }
+    :host-context([dir='rtl']) .period[data-rating='ambivalent'] {
+      background-position: right, left;
+    }
+    .period[data-rating='ambivalent'] .rating {
+      background: var(--mixed);
+      color: var(--deep);
+    }
+    .period[aria-pressed='true'][data-rating='ambivalent'] {
+      border-color: transparent;
+      background: var(--mixed) border-box;
+    }
+    .period[aria-pressed='true'][data-rating='ambivalent'] .rating {
+      background: var(--deep);
+      color: var(--ink);
+    }
   `,
   host: { class: 'band' },
 })

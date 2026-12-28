@@ -73,9 +73,6 @@ import { TimeService } from '../services/time.service';
     .card[data-rating='unfavourable'] {
       background: linear-gradient(135deg, #ff9a86, #ff7a66 55%, #f2604f);
     }
-    .card[data-rating='ambivalent'] {
-      background: linear-gradient(135deg, #c0e0fb, #9fcdf5 55%, #7fb6e8);
-    }
     p.card {
       display: block;
     }
@@ -176,6 +173,14 @@ import { TimeService } from '../services/time.service';
         grid-column: 1 / -1;
         text-align: start;
       }
+    }
+    .card[data-rating='ambivalent'] {
+      background: var(--mixed);
+    }
+    .rating.ambivalent {
+      background: var(--mixed);
+      color: var(--deep);
+      box-shadow: 0 0 0 2px var(--deep);
     }
   `,
   host: { class: 'band' },

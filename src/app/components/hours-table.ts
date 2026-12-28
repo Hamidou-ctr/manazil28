@@ -314,6 +314,23 @@ import { TimeService } from '../services/time.service';
         display: none;
       }
     }
+    td[data-rating='ambivalent'] {
+      background: var(--mixed-soft);
+    }
+    /* White reads better than blue on the colourful background. */
+    td[data-rating='ambivalent']:not(.current) :is(.symbol, i) {
+      color: var(--ink);
+    }
+    td.current[data-rating='ambivalent'] {
+      background: var(--mixed);
+    }
+    .legend span[data-rating='ambivalent'],
+    .legend span[data-rating='ambivalent'] i {
+      color: var(--deep);
+    }
+    .legend span[data-rating='ambivalent'] {
+      background: var(--mixed);
+    }
   `,
   host: { class: 'band' },
 })

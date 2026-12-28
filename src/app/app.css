@@ -85,7 +85,8 @@ h1::after {
   line-height: 1;
 }
 .controls input {
-  flex: 1 1 150px;
+  flex: 1 1 0;
+  min-width: 130px;
 }
 .now {
   border-color: var(--accent);
@@ -145,6 +146,10 @@ footer .logo {
   .now {
     flex: 1 1 100%;
   }
+}
+
+/* Below this width the two columns get too narrow for the title and the date card. */
+@media (max-width: 860px) {
   .introduction {
     grid-template-columns: minmax(0, 1fr);
   }

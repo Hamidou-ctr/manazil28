@@ -44,6 +44,13 @@ function angleOf(date: Date): number {
           <stop class="middle" offset="0.6" />
           <stop class="shade" offset="1" />
         </radialGradient>
+        <linearGradient id="ring-mixed" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8fd6a2" />
+          <stop offset="0.3" stop-color="#f6d977" />
+          <stop offset="0.55" stop-color="#ff9a7a" />
+          <stop offset="0.78" stop-color="#d3a8ee" />
+          <stop offset="1" stop-color="#9fcdf5" />
+        </linearGradient>
       </defs>
 
       <circle class="orbit" r="300" />
@@ -68,7 +75,11 @@ function angleOf(date: Date): number {
 
       <circle class="today" r="7" [attr.cx]="today().x" [attr.cy]="today().y" />
 
-      <circle class="moon" r="186" fill="url(#ring-moon)" />
+      <circle
+        class="moon"
+        r="186"
+        [attr.fill]="rating() === 'ambivalent' ? 'url(#ring-mixed)' : 'url(#ring-moon)'"
+      />
       <g class="crater">
         <circle cx="-98" cy="-112" r="26" />
         <circle cx="118" cy="-92" r="17" />
@@ -255,6 +266,14 @@ function angleOf(date: Date): number {
       span {
         font-size: 12px;
       }
+    }
+    svg[data-rating='ambivalent'] .segment.selected path:first-child {
+      stroke: url(#ring-mixed);
+    }
+    b[data-rating='ambivalent'] {
+      background: var(--mixed);
+      color: var(--deep);
+      box-shadow: 0 0 0 2px var(--deep);
     }
   `,
 })

@@ -131,7 +131,7 @@ import { TimeService } from '../services/time.service';
   styles: `
     :host {
       display: block;
-      background: var(--deep);
+      background: #071b22a6;
     }
     .content {
       display: grid;

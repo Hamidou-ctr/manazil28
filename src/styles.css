@@ -46,9 +46,153 @@ html[lang^='fuf'] {
   box-sizing: border-box;
   min-width: 0;
 }
+html {
+  background: linear-gradient(180deg, #06141d, var(--background) 45%, #081e29) fixed
+    var(--background);
+}
+
+/* Night sky: a faint Milky Way with many small stars, and a few larger ones that twinkle. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  background-image:
+    radial-gradient(1px 1px at 137px 562px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 139px 479px, #bfe0ffaa 50%, transparent 100%),
+    radial-gradient(1px 1px at 222px 151px, #bfe0ffaa 50%, transparent 100%),
+    radial-gradient(1px 1px at 138px 196px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 420px 249px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1px 1px at 434px 326px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 522px 536px, #f6f0e1aa 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 242px 463px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 17px 295px, #f6f0e1aa 50%, transparent 100%),
+    radial-gradient(1px 1px at 536px 550px, #f6f0e1aa 50%, transparent 100%),
+    radial-gradient(1px 1px at 593px 431px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 380px 74px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 503px 386px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 267px 399px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 180px 320px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 435px 35px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 66px 334px, #f6f0e1aa 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 112px 515px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 537px 214px, #bfe0ffaa 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 440px 167px, #bfe0ffaa 50%, transparent 100%),
+    radial-gradient(1px 1px at 480px 305px, #bfe0ffaa 50%, transparent 100%),
+    radial-gradient(1px 1px at 245px 38px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 420px 569px, #f6f0e1aa 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 144px 538px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 378px 372px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1px 1px at 417px 205px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 138px 125px, #f6f0e1aa 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 461px 77px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 178px 537px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 522px 331px, #bfe0ffaa 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 414px 413px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1px 1px at 251px 547px, #f6f0e1aa 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 593px 536px, #f6f0e1aa 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 94px 345px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 301px 405px, #bfe0ffaa 50%, transparent 100%),
+    radial-gradient(1px 1px at 97px 413px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 140px 315px, #bfe0ffaa 50%, transparent 100%),
+    radial-gradient(1px 1px at 26px 162px, #bfe0ffaa 50%, transparent 100%),
+    radial-gradient(1px 1px at 479px 21px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 129px 422px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1px 1px at 277px 499px, #f6f0e1aa 50%, transparent 100%),
+    radial-gradient(1px 1px at 406px 368px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 363px 593px, #f6f0e188 50%, transparent 100%),
+    radial-gradient(1px 1px at 342px 524px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1px 1px at 385px 80px, #f6f0e1cc 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 210px 586px, #f6f0e188 50%, transparent 100%),
+    linear-gradient(115deg, transparent 30%, #7fa6c41a 45%, #b7a4f714 55%, transparent 70%);
+  background-size:
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    620px 620px,
+    100% 100%;
+}
+body::after {
+  background-image:
+    radial-gradient(2.4px 2.4px at 266px 702px, #ffe2b0 50%, transparent 100%),
+    radial-gradient(2px 2px at 655px 512px, #cfe8ff 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 191px 230px, #ffe2b0 50%, transparent 100%),
+    radial-gradient(2px 2px at 602px 261px, #f6f0e1 50%, transparent 100%),
+    radial-gradient(2px 2px at 43px 284px, #ffe2b0 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 233px 385px, #ffe2b0 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 296px 287px, #cfe8ff 50%, transparent 100%),
+    radial-gradient(2px 2px at 531px 156px, #ffe2b0 50%, transparent 100%),
+    radial-gradient(2px 2px at 39px 567px, #ffe2b0 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 807px 229px, #cfe8ff 50%, transparent 100%),
+    radial-gradient(2px 2px at 603px 403px, #f6f0e1 50%, transparent 100%),
+    radial-gradient(2px 2px at 552px 168px, #ffe2b0 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 510px 7px, #cfe8ff 50%, transparent 100%),
+    radial-gradient(2px 2px at 9px 39px, #cfe8ff 50%, transparent 100%);
+  background-size: 830px 830px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+}
+
 body {
   margin: 0;
-  background: var(--background);
   color: var(--ink);
   font: 16px / 1.6 var(--body-font);
   overflow-x: clip;

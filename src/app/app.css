@@ -15,17 +15,9 @@ header .content {
 section {
   padding-top: clamp(20px, 3vw, 40px);
 }
-/* A few faint stars behind the title and the ring. */
+/* A soft glow behind the ring. */
 .hero {
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, #f6f0e1aa 50%, transparent 52%),
-    radial-gradient(1px 1px at 34% 72%, #f6f0e177 50%, transparent 52%),
-    radial-gradient(2px 2px at 47% 12%, #f6f0e188 50%, transparent 52%),
-    radial-gradient(1px 1px at 63% 88%, #f6f0e199 50%, transparent 52%),
-    radial-gradient(1.5px 1.5px at 88% 24%, #f6f0e177 50%, transparent 52%),
-    radial-gradient(1px 1px at 93% 67%, #f6f0e1aa 50%, transparent 52%),
-    radial-gradient(1px 1px at 5% 84%, #f6f0e166 50%, transparent 52%),
-    radial-gradient(60% 70% at 75% 50%, #1b4d5c66, transparent 70%);
+  background-image: radial-gradient(60% 70% at 75% 50%, #1b4d5c66, transparent 70%);
 }
 .introduction {
   display: grid;
@@ -100,7 +92,7 @@ h1::after {
 
 footer {
   border-block-start: 1px solid #1d4450;
-  background: radial-gradient(60% 100% at 50% 0%, #1b4d5c55, transparent 70%), var(--deep);
+  background: radial-gradient(60% 100% at 50% 0%, #1b4d5c55, transparent 70%), #071b22a6;
   color: var(--soft);
   font-size: 14px;
 }

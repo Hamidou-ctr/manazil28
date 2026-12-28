@@ -71,7 +71,7 @@ import { TimeService } from '../services/time.service';
       background: linear-gradient(135deg, #b9ebc6, #8fd6a2 55%, #6fc487);
     }
     .card[data-rating='unfavourable'] {
-      background: linear-gradient(135deg, #ff9a86, #ff7a66 55%, #f2604f);
+      background: linear-gradient(135deg, var(--bad-light), var(--bad) 55%, var(--bad-shade));
     }
     p.card {
       display: block;
@@ -116,7 +116,7 @@ import { TimeService } from '../services/time.service';
       color: #9ddcae;
     }
     .unfavourable {
-      color: #ff9c8a;
+      color: var(--bad);
     }
     .ambivalent {
       color: #9fcdf5;

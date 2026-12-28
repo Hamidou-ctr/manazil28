@@ -163,7 +163,7 @@ import { TimeService } from '../services/time.service';
       --rating: #8fd6a2;
     }
     [data-rating='unfavourable'] {
-      --rating: #ff7a66;
+      --rating: var(--bad);
     }
     [data-rating='ambivalent'] {
       --rating: #9fcdf5;

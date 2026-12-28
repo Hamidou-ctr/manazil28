@@ -45,11 +45,9 @@ function angleOf(date: Date): number {
           <stop class="shade" offset="1" />
         </radialGradient>
         <linearGradient id="ring-mixed" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#8fd6a2" />
-          <stop offset="0.3" stop-color="#f6d977" />
-          <stop offset="0.55" stop-color="#ff9a7a" />
-          <stop offset="0.78" stop-color="#d3a8ee" />
-          <stop offset="1" stop-color="#9fcdf5" />
+          <stop class="mixed-1" offset="0" />
+          <stop class="mixed-2" offset="0.5" />
+          <stop class="mixed-3" offset="1" />
         </linearGradient>
       </defs>
 
@@ -121,14 +119,23 @@ function angleOf(date: Date): number {
       --shade: #5fb47a;
     }
     svg[data-rating='unfavourable'] {
-      --light: #ffb9a6;
-      --rating: #ff7a66;
-      --shade: #e05444;
+      --light: var(--bad-light);
+      --rating: var(--bad);
+      --shade: var(--bad-shade);
     }
     svg[data-rating='ambivalent'] {
       --light: #dcefff;
       --rating: #9fcdf5;
       --shade: #6ea6dc;
+    }
+    .mixed-1 {
+      stop-color: var(--mixed-1);
+    }
+    .mixed-2 {
+      stop-color: var(--mixed-2);
+    }
+    .mixed-3 {
+      stop-color: var(--mixed-3);
     }
     .light {
       stop-color: var(--light);
@@ -228,7 +235,7 @@ function angleOf(date: Date): number {
       color: #9ddcae;
     }
     b[data-rating='unfavourable'] {
-      color: #ff9c8a;
+      color: var(--bad);
     }
     b[data-rating='ambivalent'] {
       color: #9fcdf5;

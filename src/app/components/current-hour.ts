@@ -182,6 +182,18 @@ import { TimeService } from '../services/time.service';
       color: var(--deep);
       box-shadow: 0 0 0 2px var(--deep);
     }
+    .card[data-rating='unfavourable'] {
+      color: var(--on-bad);
+    }
+    .card[data-rating='unfavourable'] .bar {
+      background: #ffffff40;
+    }
+    .card[data-rating='unfavourable'] .bar span {
+      background: var(--on-bad);
+    }
+    .rating.unfavourable {
+      color: var(--on-bad);
+    }
   `,
   host: { class: 'band' },
 })

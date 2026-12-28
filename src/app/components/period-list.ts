@@ -212,6 +212,19 @@ import { TimeService } from '../services/time.service';
       background: var(--deep);
       color: var(--ink);
     }
+    .period[data-rating='unfavourable'] .rating {
+      background: var(--bad);
+      color: var(--on-bad);
+    }
+    .period[aria-pressed='true'][data-rating='unfavourable'] {
+      color: var(--on-bad);
+    }
+    .period[aria-pressed='true'][data-rating='unfavourable'] .moon {
+      border-color: var(--on-bad);
+    }
+    .period[aria-pressed='true'][data-rating='unfavourable'] .rating {
+      background: var(--deep);
+    }
   `,
   host: { class: 'band' },
 })

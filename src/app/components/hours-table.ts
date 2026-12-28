@@ -331,6 +331,22 @@ import { TimeService } from '../services/time.service';
     .legend span[data-rating='ambivalent'] {
       background: var(--mixed);
     }
+    td.current[data-rating='unfavourable'] {
+      color: var(--on-bad);
+    }
+    td[data-rating='unfavourable'] :is(.symbol, i) {
+      color: var(--on-bad);
+    }
+    td[data-rating='unfavourable']:not(.current) {
+      background: color-mix(in srgb, var(--bad) 45%, transparent);
+    }
+    .legend span[data-rating='unfavourable'],
+    .legend span[data-rating='unfavourable'] i {
+      color: var(--on-bad);
+    }
+    .legend span[data-rating='unfavourable'] {
+      background: var(--bad);
+    }
   `,
   host: { class: 'band' },
 })

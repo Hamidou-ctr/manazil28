@@ -282,6 +282,12 @@ function angleOf(date: Date): number {
       color: var(--deep);
       box-shadow: 0 0 0 2px var(--deep);
     }
+    svg[data-rating='unfavourable'] + .center {
+      color: var(--on-bad);
+    }
+    b[data-rating='unfavourable'] {
+      color: var(--on-bad);
+    }
   `,
 })
 export class PeriodRing {

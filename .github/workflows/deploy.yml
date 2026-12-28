@@ -1,0 +1,68 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm test -- --watch=false
+      - run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: dist/manazil28/browser
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency: production
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: website
+          path: website
+
+      - name: SSH vorbereiten
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+
+      - name: Auf den Server kopieren
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          # --delete löscht alles im Ziel, was nicht im Build ist:
+          # deshalb nur ein Ordner direkt unter htdocs erlaubt.
+          if [[ ! "$DEPLOY_PATH" =~ ^/home/manazil28/htdocs/[^/.][^/]*/?$ ]]; then
+            echo "DEPLOY_PATH muss /home/manazil28/htdocs/<domain> sein" >&2
+            exit 1
+          fi
+          rsync -rlptz --delete --exclude='.well-known' --chmod=D770,F660 \
+            -e "ssh -i ~/.ssh/deploy_key" \
+            website/ "manazil28@$SSH_HOST:${DEPLOY_PATH%/}/"

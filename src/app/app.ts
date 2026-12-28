@@ -18,6 +18,10 @@ export class App {
   protected readonly texts = this.languageService.texts;
   protected readonly timeService = inject(TimeService);
 
+  protected scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   /** The chosen date written out. The arrow buttons are labelled with the day they lead to. */
   protected readonly selected = computed(() => {
     const [year, month, day] = this.timeService.selectedDate().split('-').map(Number);

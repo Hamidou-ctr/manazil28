@@ -58,6 +58,15 @@
 
 <footer class="band">
   <div class="content">
+    <div class="moons" aria-hidden="true">
+      <span class="white"></span>
+      <span class="mixed"></span>
+      <span class="black"></span>
+    </div>
+    <span class="logo">Manazil28</span>
     <p>{{ texts().footer }}</p>
+    <button type="button" class="up" [attr.aria-label]="texts().title" (click)="scrollToTop()">
+      ↑
+    </button>
   </div>
 </footer>

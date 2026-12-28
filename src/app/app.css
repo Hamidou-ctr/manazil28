@@ -98,9 +98,44 @@ h1::after {
 }
 
 footer {
-  background: var(--deep);
+  border-block-start: 1px solid #1d4450;
+  background: radial-gradient(60% 100% at 50% 0%, #1b4d5c55, transparent 70%), var(--deep);
   color: var(--soft);
   font-size: 14px;
+}
+footer .content {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+footer .logo {
+  color: var(--ink);
+}
+.moons {
+  display: flex;
+  gap: 14px;
+}
+.moons span {
+  inline-size: 18px;
+  block-size: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.moons .white {
+  background: var(--ink);
+}
+.moons .mixed {
+  background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+}
+.up {
+  inline-size: 48px;
+  block-size: 48px;
+  margin-block-start: 8px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 22px;
+  color: var(--ink);
 }
 
 @media (max-width: 640px) {

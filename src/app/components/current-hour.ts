@@ -27,6 +27,8 @@ import { TimeService } from '../services/time.service';
           </p>
           <div class="gauge" [style.--passed]="details.percent">
             <span class="disc"><img [src]="details.image" alt="" /></span>
+            <!-- A spark at the end of the filled part of the ring. -->
+            <span class="spark"></span>
           </div>
           <p class="time to">
             <bdi dir="ltr">{{ details.end }}</bdi>
@@ -63,7 +65,7 @@ import { TimeService } from '../services/time.service';
       }
     </div>
   `,
-  styleUrl: './current-hour-effects.css',
+  styleUrls: ['./current-hour-effects.css', './current-hour-look.css'],
   host: { class: 'band' },
 })
 export class CurrentHour {

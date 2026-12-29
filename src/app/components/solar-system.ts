@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Planet, SpaceBody, Translation } from '../data/translations';
-import { dayAfter, daysOfYear, passedPartOfYear } from '../logic/earth-day';
+import { dayAfter, daysOfYear, passedPartOfYear, pointOnOrbit } from '../logic/earth-day';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
@@ -139,6 +139,10 @@ function media(query: string): boolean {
             />
           </path>
         }
+        <!-- The months, each at the place where the earth is on its first day. -->
+        @for (month of months(); track $index) {
+          <text class="month" [attr.x]="month.x" [attr.y]="month.y">{{ month.name }}</text>
+        }
         <image
           href="planets/hd/sun.svg"
           [attr.x]="view().x - 100"
@@ -167,7 +171,7 @@ function media(query: string): boolean {
             <text [attr.y]="body.size / 2 + view().font * 0.8">{{ name(texts(), body.id) }}</text>
             @if (body.id === 'earth') {
               <text class="day" [attr.y]="body.size / 2 + view().font * 1.9">
-                {{ earthDay().day }} · {{ earthDay().date }}
+                {{ earthDay() }}
               </text>
               @if (current() === 'moon') {
                 <circle class="now" r="20">
@@ -216,6 +220,12 @@ function media(query: string): boolean {
     .day {
       font-size: 0.85em;
       font-weight: 700;
+      fill: #9fdcff;
+    }
+    .month {
+      font-size: 0.65em;
+      font-weight: 600;
+      dominant-baseline: central;
       fill: #9fdcff;
     }
     .small {
@@ -269,12 +279,19 @@ export class SolarSystem {
   });
 
   private readonly year = computed(() => this.timeService.now().getFullYear());
-  private readonly dayNumber = signal(1);
   /** The day that belongs to the place where the earth is right now. */
-  protected readonly earthDay = computed(() => {
-    const day = this.dayNumber();
-    const date = new Date(this.year(), 0, day);
-    return { day, date: this.languageService.formatDayAndMonth(date) };
+  protected readonly earthDay = signal(1);
+
+  protected readonly months = computed(() => {
+    const narrow = this.narrow();
+    const { x, y, orbits } = this.view();
+    const { long, short } = orbits.find((orbit) => orbit.id === 'earth')!;
+    const [rx, ry] = narrow ? [short, long * 1.07] : [long, short * 1.14];
+    const year = this.year();
+    return Array.from({ length: 12 }, (_, month) => {
+      const point = pointOnOrbit(passedPartOfYear(new Date(year, month, 1)), rx, ry);
+      return { name: this.languageService.shortMonthName(month), x: x + point.x, y: y + point.y };
+    });
   });
 
   constructor() {
@@ -285,7 +302,7 @@ export class SolarSystem {
       // The earth sets off from where it is today.
       sky.setCurrentTime?.(passedPartOfYear(this.timeService.now()) * seconds);
       const follow = () =>
-        this.dayNumber.set(dayAfter(sky.getCurrentTime?.() ?? 0, seconds, daysOfYear(this.year())));
+        this.earthDay.set(dayAfter(sky.getCurrentTime?.() ?? 0, seconds, daysOfYear(this.year())));
       follow();
       const timer = setInterval(follow, 50);
       destroyRef.onDestroy(() => clearInterval(timer));

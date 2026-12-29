@@ -115,6 +115,10 @@ import { TimeService } from '../services/time.service';
                       [attr.data-rating]="cell.rating"
                     >
                       <span class="cell">
+                        <span class="when">
+                          <img [src]="row.isNight ? images.moon : images.sun" alt="" />
+                          <bdi dir="ltr">{{ row.start }}–{{ row.end }}</bdi>
+                        </span>
                         <img class="symbol" [src]="images[cell.planet]" alt="" />
                         <span class="name">{{ texts().planets[cell.planet] }}</span>
                         <i aria-hidden="true">{{ signs[cell.rating] }}</i>

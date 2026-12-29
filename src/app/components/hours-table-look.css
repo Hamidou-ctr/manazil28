@@ -18,39 +18,31 @@
   background: linear-gradient(#2a3d7a, #131d42);
 }
 
-/* The time: beginning large, end below it. Golden by day, violet by night. */
-.content .scroll tbody th.row-name {
-  border-radius: 24px;
-  text-align: center;
+/* Every hour carries its own time, so the time column is not needed. */
+.content .scroll .row-name {
+  display: none;
+}
+/* The time of an hour, with the sun by day and the moon by night. */
+.when {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #071022d9;
+  color: #fff;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.content .scroll tbody th.row-name:not(.night) {
-  background: linear-gradient(#4a3a14, #1d1a2c);
-  box-shadow: inset 0 3px 0 #f6c56b;
+.when img {
+  inline-size: 14px;
+  block-size: 14px;
 }
-.content .scroll tbody th.row-name.night {
-  background: linear-gradient(#2e2466, #0d1433);
-  box-shadow: inset 0 3px 0 #b7a4f7;
-}
-.content .scroll .section th.row-name {
-  box-shadow: none;
-}
-.daytime {
-  display: block;
-  inline-size: 26px;
-  block-size: 26px;
-  margin: 0 auto;
-}
-.row-name bdi span {
-  display: block;
-}
-.row-name bdi span:last-child {
-  font-weight: 400;
-  opacity: 0.75;
-}
-.row-name bdi .dash,
-.row-name .suffix {
-  display: none;
+.content .scroll td.current .when {
+  background: var(--hour, #fff);
+  color: var(--on-hour, #071022);
+  box-shadow: 0 0 0 2px #071022;
 }
 
 /* The hours: a planet in a night window on the colour of its meaning. */
@@ -90,8 +82,8 @@
 }
 .content .scroll td[data-rating] .cell i {
   position: absolute;
-  inset-block-start: 4px;
-  inset-inline-end: 4px;
+  inset-block-start: 38px;
+  inset-inline-end: 8px;
   display: grid;
   place-items: center;
   inline-size: 22px;
@@ -116,27 +108,28 @@
 @media (min-width: 641px) {
   .content .scroll table {
     table-layout: fixed;
-    min-width: 940px;
-  }
-  .content .scroll .row-name {
-    width: 116px;
+    min-width: 900px;
   }
 }
 
-/* Phone: one day, with the planet beside its name. */
+/* Phone: one day, the time above the planet and its name. */
 @media (max-width: 640px) {
   .content .scroll {
     padding: 4px 2px;
     border-radius: 26px;
   }
   .content .scroll td .cell {
-    flex-direction: row;
-    gap: 10px;
-    padding-inline: 4px 26px;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 6px 12px;
+  }
+  .when {
+    flex-basis: 100%;
+    justify-content: center;
+    font-size: 19px;
   }
   .content .scroll td[data-rating] .cell i {
-    inset-block: 0;
-    inset-inline-end: 8px;
-    margin-block: auto;
+    inset-block: auto 22px;
+    inset-inline-end: 14px;
   }
 }

@@ -1,114 +1,119 @@
-/* Effects for the footer. */
+/* The end of the page: a small solar system around the name. */
 footer {
   position: relative;
   overflow: hidden;
-  border-block-start: 0;
-}
-/* The glowing edge of a planet on the horizon. */
-footer::before {
-  content: '';
-  position: absolute;
-  inset-inline: -15%;
-  inset-block-start: 0;
-  block-size: 220px;
-  border-block-start: 2px solid var(--accent);
-  border-radius: 50% 50% 0 0;
-  box-shadow:
-    0 -10px 40px -8px var(--accent),
-    inset 0 30px 60px -30px var(--accent);
-  /* Fades out downwards, so that no edge shows where the element ends. */
-  mask-image: linear-gradient(#000 25%, transparent 75%);
-  pointer-events: none;
+  background:
+    radial-gradient(circle 1.5px at 8% 30%, #fff 90%, transparent),
+    radial-gradient(circle 1px at 18% 72%, #fff 90%, transparent),
+    radial-gradient(circle 2px at 30% 18%, #fff 90%, transparent),
+    radial-gradient(circle 1.5px at 72% 26%, #fff 90%, transparent),
+    radial-gradient(circle 1px at 84% 66%, #fff 90%, transparent),
+    radial-gradient(circle 2px at 93% 40%, #fff 90%, transparent),
+    radial-gradient(ellipse 45% 55% at 50% 40%, #1479b055, transparent 70%),
+    radial-gradient(ellipse 35% 45% at 12% 80%, #6a2fb055, transparent 70%),
+    radial-gradient(ellipse 35% 45% at 90% 75%, #b0307a40, transparent 70%),
+    linear-gradient(transparent, #050816 60%);
+  color: var(--soft);
+  font-size: 14px;
+  text-align: center;
 }
 footer .content {
-  position: relative;
-  padding-block-start: 14px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
 }
 
-/* Stars and two coloured clouds above the horizon. */
-footer::after {
+.system {
+  --radius: clamp(120px, 34vw, 180px);
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--radius) * 2 + 64px);
+  aspect-ratio: 1;
+  max-inline-size: 100%;
+}
+.system > * {
+  grid-area: 1 / 1;
+}
+/* The path the planets follow, and a second, dotted one inside it. */
+.system::before,
+.system::after {
   content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle 1.5px at 6% 40%, #fff 90%, transparent),
-    radial-gradient(circle 1px at 17% 75%, #fff 90%, transparent),
-    radial-gradient(circle 2px at 29% 28%, #fff 90%, transparent),
-    radial-gradient(circle 1px at 38% 90%, #fff 90%, transparent),
-    radial-gradient(circle 1.5px at 66% 22%, #fff 90%, transparent),
-    radial-gradient(circle 1px at 74% 68%, #fff 90%, transparent),
-    radial-gradient(circle 2px at 87% 45%, #fff 90%, transparent),
-    radial-gradient(circle 1px at 95% 82%, #fff 90%, transparent),
-    radial-gradient(ellipse 40% 60% at 15% 90%, #6a2fb04d, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 85% 80%, #1479b059, transparent 70%);
-  pointer-events: none;
-  animation: twinkle 3s ease-in-out infinite alternate;
+  grid-area: 1 / 1;
+  inline-size: calc(var(--radius) * 2);
+  aspect-ratio: 1;
+  border: 1px solid #9fcdf555;
+  border-radius: 50%;
+  box-shadow: 0 0 40px -12px var(--accent) inset;
+}
+.system::after {
+  inline-size: calc(var(--radius) * 1.45);
+  border: 2px dashed #9fcdf533;
+  box-shadow: none;
+  animation: turn 60s linear infinite reverse;
 }
 
-/* The seven planets of the hours in a row, bobbing one after another. */
-.parade {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(2px, 2vw, 22px);
+/* Each arm points from the middle to one planet and turns around the name. */
+.arm {
+  --angle: calc(var(--i) * 360deg / 7);
+  display: grid;
+  place-items: center;
+  rotate: var(--angle);
+  animation: orbit 40s linear infinite;
 }
-.parade img {
-  inline-size: clamp(36px, 6vw, 58px);
-  animation: float 3s ease-in-out infinite;
-}
-.parade img:nth-child(even) {
-  animation-delay: -1.5s;
-}
-
-/* The three moons float one after another. */
-.moons span {
-  box-shadow: 0 0 14px #f6f0e199;
-  animation: float 3s ease-in-out infinite;
-}
-.moons .mixed {
-  animation-delay: 0.4s;
-}
-.moons .black {
-  animation-delay: 0.8s;
+/* The picture turns the other way round, so it stays upright. */
+.arm img {
+  display: block;
+  inline-size: 50px;
+  translate: 0 calc(var(--radius) * -1);
+  rotate: calc(var(--angle) * -1);
+  animation: upright 40s linear infinite;
 }
 
 footer .logo {
-  font-size: clamp(38px, 6vw, 56px);
+  font-size: clamp(32px, 7vw, 48px);
   background: linear-gradient(100deg, var(--ink), var(--accent), #b7a4f7, #f6c56b, var(--ink));
   background-size: 250% 100%;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 18px #48bed180);
+  filter: drop-shadow(0 0 20px #48bed1b3);
   animation: wander 10s linear infinite;
 }
 
 .up {
-  position: relative;
-  border-color: var(--accent);
-  box-shadow: 0 0 22px -6px var(--accent);
-  animation: float 2.4s ease-in-out infinite;
+  inline-size: 56px;
+  block-size: 84px;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50% 50% 16px 16px;
+  background: linear-gradient(#48bed140, transparent);
+  color: var(--ink);
+  font-size: 26px;
+  transition:
+    translate 0.3s,
+    box-shadow 0.3s;
 }
 .up:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-  box-shadow: 0 0 30px -2px var(--accent);
+  translate: 0 -10px;
+  box-shadow: 0 18px 30px -8px #f6c56b;
+}
+.up span {
+  display: block;
+  animation: lift 1.4s ease-in-out infinite;
 }
 
-/* A ring spreads from the up button. */
-.up::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: ripple 2s ease-out infinite;
-}
-
-@keyframes ripple {
+@keyframes orbit {
   to {
-    scale: 1.8;
-    opacity: 0;
+    rotate: calc(var(--angle) + 360deg);
+  }
+}
+@keyframes upright {
+  to {
+    rotate: calc(var(--angle) * -1 - 360deg);
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
   }
 }
 @keyframes wander {
@@ -116,13 +121,8 @@ footer .logo {
     background-position: -250% 0;
   }
 }
-@keyframes twinkle {
-  from {
-    opacity: 0.45;
-  }
-}
-@keyframes float {
+@keyframes lift {
   50% {
-    translate: 0 -6px;
+    translate: 0 -8px;
   }
 }

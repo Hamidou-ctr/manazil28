@@ -84,20 +84,18 @@
 
 <footer class="band">
   <div class="content">
-    <div class="moons" aria-hidden="true">
-      <span class="white"></span>
-      <span class="mixed"></span>
-      <span class="black"></span>
-    </div>
-    <div class="parade" aria-hidden="true">
-      @for (planet of planets; track planet) {
-        <img [src]="'planets/hd/' + planet + '.svg'" alt="" />
+    <!-- The seven planets of the hours circle around the name. -->
+    <div class="system">
+      @for (planet of planets; track planet; let i = $index) {
+        <span class="arm" [style.--i]="i" aria-hidden="true">
+          <img [src]="'planets/hd/' + planet + '.svg'" alt="" />
+        </span>
       }
+      <span class="logo">Manazil28</span>
     </div>
-    <span class="logo">Manazil28</span>
     <p>{{ texts().footer }}</p>
     <button type="button" class="up" [attr.aria-label]="texts().title" (click)="scrollToTop()">
-      ↑
+      <span aria-hidden="true">↑</span>
     </button>
   </div>
 </footer>

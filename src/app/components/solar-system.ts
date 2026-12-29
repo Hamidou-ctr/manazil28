@@ -138,22 +138,22 @@ function media(query: string): boolean {
           </path>
         }
         <image
-          href="planets/sun.svg"
-          [attr.x]="view().x - 75"
-          [attr.y]="view().y - 75"
-          width="150"
-          height="150"
+          href="planets/hd/sun.svg"
+          [attr.x]="view().x - 100"
+          [attr.y]="view().y - 100"
+          width="200"
+          height="200"
         />
-        <text [attr.x]="view().x" [attr.y]="view().y + 62 + view().font * 0.6">
+        <text [attr.x]="view().x" [attr.y]="view().y + 80 + view().font * 0.6">
           {{ texts().planets.sun }}
         </text>
         @if (current() === 'sun') {
-          <circle class="now" [attr.cx]="view().x" [attr.cy]="view().y" r="62" />
+          <circle class="now" [attr.cx]="view().x" [attr.cy]="view().y" r="82" />
         }
         @for (body of view().orbits; track body.id) {
           <g>
             <image
-              [attr.href]="'planets/' + body.id + '.svg'"
+              [attr.href]="'planets/hd/' + body.id + '.svg'"
               [attr.x]="-body.size / 2"
               [attr.y]="-body.size / 2"
               [attr.width]="body.size"
@@ -165,13 +165,13 @@ function media(query: string): boolean {
             <text [attr.y]="body.size / 2 + view().font * 0.8">{{ name(texts(), body.id) }}</text>
             @if (body.id === 'earth') {
               @if (current() === 'moon') {
-                <circle class="now" r="14">
+                <circle class="now" r="20">
                   <animateMotion dur="9s" repeatCount="indefinite" [attr.path]="moonPath" />
                 </circle>
               }
               <g>
-                <image href="planets/moon.svg" x="-10" y="-10" width="20" height="20" />
-                <text class="small" [attr.y]="10 + view().font * 0.7">
+                <image href="planets/hd/moon.svg" x="-14" y="-14" width="28" height="28" />
+                <text class="small" [attr.y]="14 + view().font * 0.7">
                   {{ texts().planets.moon }}
                 </text>
                 <animateMotion dur="9s" repeatCount="indefinite" [attr.path]="moonPath" />
@@ -191,10 +191,15 @@ function media(query: string): boolean {
   styles: `
     :host {
       display: block;
+      padding-inline: 8px;
+    }
+    .content {
+      max-width: 1700px;
     }
     svg {
       display: block;
       inline-size: 100%;
+      max-block-size: max(94vh, 480px);
       border: 1px solid #1d4450;
       border-radius: 28px;
     }
@@ -221,23 +226,24 @@ export class SolarSystem {
   private readonly timeService = inject(TimeService);
   protected readonly current = computed(() => this.timeService.currentHour()?.planet);
   protected readonly name = nameOf;
-  protected readonly moonPath = 'M46 0A46 46 0 1 1 -46 0A46 46 0 1 1 46 0';
+  protected readonly moonPath = 'M58 0A58 58 0 1 1 -58 0A58 58 0 1 1 58 0';
   private readonly sky = viewChild.required<ElementRef<SVGSVGElement>>('sky');
   /** On narrow screens the orbits stand upright, so the planets stay large enough. */
   private readonly narrow = signal(media('(max-width: 640px)'));
 
   protected readonly view = computed(() => {
     const narrow = this.narrow();
-    const [width, height, font] = narrow ? [700, 1120, 28] : [1120, 700, 19];
+    const [width, height, font] = narrow ? [680, 1224, 30] : [1120, 800, 21];
     const [x, y] = [width / 2, height / 2];
     const orbits = BODIES.map((body) => {
-      const [rx, ry] = narrow ? [body.short, body.long] : [body.long, body.short];
+      // Stretched a little, to make room for the large bodies.
+      const [rx, ry] = narrow ? [body.short, body.long * 1.07] : [body.long, body.short * 1.14];
       // The path begins where the body starts, which spreads the bodies around the sun.
       const angle = body.start * 2 * Math.PI;
       const [dx, dy] = [rx * Math.cos(angle), ry * Math.sin(angle)];
       const half = `A${rx} ${ry} 0 1 1`;
       const path = `M${x + dx} ${y + dy}${half} ${x - dx} ${y - dy}${half} ${x + dx} ${y + dy}`;
-      return { ...body, size: narrow ? body.size * 1.2 : body.size, path };
+      return { ...body, size: body.size * 1.4, path };
     });
     // Scattered evenly, but the same on every visit.
     const stars = Array.from({ length: 110 }, (_, i) => ({
@@ -247,7 +253,7 @@ export class SolarSystem {
       delay: -(i % 13) / 3,
     }));
     const comets = [`M${width * 0.04} ${height * 0.06}`, `M${width * 0.45} ${height * 0.62}`];
-    const belt = narrow ? [184, 288] : [288, 184];
+    const belt = narrow ? [184, 308] : [288, 210];
     return { box: `0 0 ${width} ${height}`, font, x, y, orbits, stars, comets, belt };
   });
 

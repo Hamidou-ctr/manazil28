@@ -10,7 +10,7 @@ import { TimeService } from './services/time.service';
 @Component({
   imports: [LanguageSwitcher, PeriodRing, CurrentHour, HoursTable, PeriodList],
   selector: 'app-root',
-  styleUrl: './app.css',
+  styleUrls: ['./app.css', './app-footer-effects.css'],
   templateUrl: './app.html',
 })
 export class App {

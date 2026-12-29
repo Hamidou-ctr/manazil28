@@ -52,6 +52,7 @@ import { LanguageService } from '../services/language.service';
       }
     }
   `,
+  styleUrl: './language-switcher-effects.css',
 })
 export class LanguageSwitcher {
   protected readonly languageService = inject(LanguageService);

@@ -1,0 +1,62 @@
+/* Effects for the footer. */
+footer {
+  position: relative;
+  overflow: hidden;
+  border-block-start: 0;
+}
+/* The glowing edge of a planet on the horizon. */
+footer::before {
+  content: '';
+  position: absolute;
+  inset-inline: -15%;
+  inset-block-start: 0;
+  block-size: 220px;
+  border-block-start: 2px solid var(--accent);
+  border-radius: 50% 50% 0 0;
+  box-shadow:
+    0 -10px 40px -8px var(--accent),
+    inset 0 30px 60px -30px var(--accent);
+  /* Fades out downwards, so that no edge shows where the element ends. */
+  mask-image: linear-gradient(#000 25%, transparent 75%);
+  pointer-events: none;
+}
+footer .content {
+  position: relative;
+  padding-block-start: 14px;
+}
+
+/* The three moons float one after another. */
+.moons span {
+  box-shadow: 0 0 14px #f6f0e199;
+  animation: float 3s ease-in-out infinite;
+}
+.moons .mixed {
+  animation-delay: 0.4s;
+}
+.moons .black {
+  animation-delay: 0.8s;
+}
+
+footer .logo {
+  font-size: 34px;
+  background: linear-gradient(100deg, var(--ink) 30%, var(--accent) 65%, #b7a4f7);
+  background-clip: text;
+  color: transparent;
+}
+
+.up {
+  border-color: var(--accent);
+  box-shadow: 0 0 22px -6px var(--accent);
+  animation: float 2.4s ease-in-out infinite;
+}
+.up:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 30px -2px var(--accent);
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -6px;
+  }
+}

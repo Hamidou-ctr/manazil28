@@ -3,6 +3,7 @@ import { App } from './app';
 import { toAdlam } from './logic/adlam';
 import { calendarDayHours, findCurrentHour, hourSpan, planetOfHour } from './logic/planetary-hours';
 import { PERIOD_RATINGS, findPeriodIndex, periodProgress } from './logic/star-calendar';
+import { dayAfter, daysOfYear, passedPartOfYear } from './logic/earth-day';
 import { LanguageService } from './services/language.service';
 import { TimeService } from './services/time.service';
 
@@ -12,6 +13,19 @@ describe('Star calendar', () => {
     expect(findPeriodIndex(new Date(2026, 0, 4))).toBe(0);
     expect(findPeriodIndex(new Date(2026, 7, 13))).toBe(16);
     expect(findPeriodIndex(new Date(2026, 11, 22))).toBe(27);
+  });
+});
+
+describe('Day shown by the earth', () => {
+  it('counts from the first to the last day during one turn', () => {
+    expect(daysOfYear(2026)).toBe(365);
+    expect(daysOfYear(2028)).toBe(366);
+    expect(dayAfter(0, 26, 365)).toBe(1);
+    expect(dayAfter(13, 26, 365)).toBe(183);
+    expect(dayAfter(25.99, 26, 365)).toBe(365);
+    expect(dayAfter(26, 26, 365)).toBe(1);
+    expect(passedPartOfYear(new Date(2026, 0, 1))).toBe(0);
+    expect(passedPartOfYear(new Date(2026, 11, 31))).toBe(364 / 365);
   });
 });
 

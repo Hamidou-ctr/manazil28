@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   ElementRef,
   afterNextRender,
   computed,
@@ -8,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Planet, SpaceBody, Translation } from '../data/translations';
+import { dayAfter, daysOfYear, passedPartOfYear } from '../logic/earth-day';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
@@ -45,7 +47,7 @@ const BODIES: Body[] = [
     start: 0.55,
     color: '#f6c56b',
   },
-  { id: 'earth', long: 205, short: 137, size: 40, seconds: 26, start: 0.82, color: '#6ec1ff' },
+  { id: 'earth', long: 205, short: 137, size: 40, seconds: 26, start: 0.75, color: '#6ec1ff' },
   {
     id: 'mars',
 
@@ -164,6 +166,9 @@ function media(query: string): boolean {
             }
             <text [attr.y]="body.size / 2 + view().font * 0.8">{{ name(texts(), body.id) }}</text>
             @if (body.id === 'earth') {
+              <text class="day" [attr.y]="body.size / 2 + view().font * 1.9">
+                {{ earthDay().day }} · {{ earthDay().date }}
+              </text>
               @if (current() === 'moon') {
                 <circle class="now" r="20">
                   <animateMotion dur="9s" repeatCount="indefinite" [attr.path]="moonPath" />
@@ -208,6 +213,11 @@ function media(query: string): boolean {
       stroke: #9fcdf5;
       stroke-opacity: 0.22;
     }
+    .day {
+      font-size: 0.85em;
+      font-weight: 700;
+      fill: #9fdcff;
+    }
     .small {
       font-size: 0.8em;
     }
@@ -224,6 +234,7 @@ function media(query: string): boolean {
 export class SolarSystem {
   protected readonly texts = inject(LanguageService).texts;
   private readonly timeService = inject(TimeService);
+  private readonly languageService = inject(LanguageService);
   protected readonly current = computed(() => this.timeService.currentHour()?.planet);
   protected readonly name = nameOf;
   protected readonly moonPath = 'M58 0A58 58 0 1 1 -58 0A58 58 0 1 1 58 0';
@@ -257,13 +268,33 @@ export class SolarSystem {
     return { box: `0 0 ${width} ${height}`, font, x, y, orbits, stars, comets, belt };
   });
 
+  private readonly year = computed(() => this.timeService.now().getFullYear());
+  private readonly dayNumber = signal(1);
+  /** The day that belongs to the place where the earth is right now. */
+  protected readonly earthDay = computed(() => {
+    const day = this.dayNumber();
+    const date = new Date(this.year(), 0, day);
+    return { day, date: this.languageService.formatDayAndMonth(date) };
+  });
+
   constructor() {
+    const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
+      const sky = this.sky().nativeElement;
+      const { seconds } = BODIES.find((body) => body.id === 'earth')!;
+      // The earth sets off from where it is today.
+      sky.setCurrentTime?.(passedPartOfYear(this.timeService.now()) * seconds);
+      const follow = () =>
+        this.dayNumber.set(dayAfter(sky.getCurrentTime?.() ?? 0, seconds, daysOfYear(this.year())));
+      follow();
+      const timer = setInterval(follow, 50);
+      destroyRef.onDestroy(() => clearInterval(timer));
+
       globalThis
         .matchMedia?.('(max-width: 640px)')
         .addEventListener('change', (event) => this.narrow.set(event.matches));
       if (media('(prefers-reduced-motion: reduce)')) {
-        this.sky().nativeElement.pauseAnimations();
+        sky.pauseAnimations();
       }
     });
   }

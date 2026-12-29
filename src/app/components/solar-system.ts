@@ -7,14 +7,12 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Planet } from '../data/translations';
+import { Planet, SpaceBody, Translation } from '../data/translations';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
 interface Body {
-  id: string;
-  /** Set for the bodies that have a name in every language. */
-  name?: Planet;
+  id: Planet | SpaceBody;
   /** Long and short radius of the orbit. */
   long: number;
   short: number;
@@ -29,7 +27,7 @@ interface Body {
 const BODIES: Body[] = [
   {
     id: 'mercury',
-    name: 'mercury',
+
     long: 110,
     short: 78,
     size: 26,
@@ -39,7 +37,7 @@ const BODIES: Body[] = [
   },
   {
     id: 'venus',
-    name: 'venus',
+
     long: 155,
     short: 107,
     size: 36,
@@ -50,7 +48,7 @@ const BODIES: Body[] = [
   { id: 'earth', long: 205, short: 137, size: 40, seconds: 26, start: 0.82, color: '#6ec1ff' },
   {
     id: 'mars',
-    name: 'mars',
+
     long: 255,
     short: 166,
     size: 30,
@@ -60,7 +58,7 @@ const BODIES: Body[] = [
   },
   {
     id: 'jupiter',
-    name: 'jupiter',
+
     long: 320,
     short: 200,
     size: 70,
@@ -70,7 +68,7 @@ const BODIES: Body[] = [
   },
   {
     id: 'saturn',
-    name: 'saturn',
+
     long: 390,
     short: 234,
     size: 86,
@@ -80,7 +78,12 @@ const BODIES: Body[] = [
   },
   { id: 'uranus', long: 440, short: 262, size: 48, seconds: 110, start: 0.45, color: '#a8eef2' },
   { id: 'neptune', long: 478, short: 284, size: 46, seconds: 140, start: 0.9, color: '#6f9dff' },
+  { id: 'pluto', long: 520, short: 316, size: 22, seconds: 170, start: 0.2, color: '#d9c3ae' },
 ];
+
+function nameOf(texts: Translation, id: Planet | SpaceBody): string {
+  return { ...texts.planets, ...texts.spaceNames }[id];
+}
 
 function media(query: string): boolean {
   return globalThis.matchMedia?.(query).matches ?? false;
@@ -141,6 +144,9 @@ function media(query: string): boolean {
           width="150"
           height="150"
         />
+        <text [attr.x]="view().x" [attr.y]="view().y + 62 + view().font * 0.6">
+          {{ texts().planets.sun }}
+        </text>
         @if (current() === 'sun') {
           <circle class="now" [attr.cx]="view().x" [attr.cy]="view().y" r="62" />
         }
@@ -156,20 +162,20 @@ function media(query: string): boolean {
             @if (current() === body.id) {
               <circle class="now" [attr.r]="body.size / 2 + 4" />
             }
-            @if (body.name) {
-              <text [attr.y]="body.size / 2 + view().font * 0.8">
-                {{ texts().planets[body.name] }}
-              </text>
-            }
+            <text [attr.y]="body.size / 2 + view().font * 0.8">{{ name(texts(), body.id) }}</text>
             @if (body.id === 'earth') {
               @if (current() === 'moon') {
                 <circle class="now" r="14">
-                  <animateMotion dur="5s" repeatCount="indefinite" [attr.path]="moonPath" />
+                  <animateMotion dur="9s" repeatCount="indefinite" [attr.path]="moonPath" />
                 </circle>
               }
-              <image href="planets/moon.svg" x="-9" y="-9" width="18" height="18">
-                <animateMotion dur="5s" repeatCount="indefinite" [attr.path]="moonPath" />
-              </image>
+              <g>
+                <image href="planets/moon.svg" x="-10" y="-10" width="20" height="20" />
+                <text class="small" [attr.y]="10 + view().font * 0.7">
+                  {{ texts().planets.moon }}
+                </text>
+                <animateMotion dur="9s" repeatCount="indefinite" [attr.path]="moonPath" />
+              </g>
             }
             <animateMotion
               [attr.dur]="body.seconds + 's'"
@@ -197,6 +203,9 @@ function media(query: string): boolean {
       stroke: #9fcdf5;
       stroke-opacity: 0.22;
     }
+    .small {
+      font-size: 0.8em;
+    }
     text {
       fill: var(--ink);
       text-anchor: middle;
@@ -211,14 +220,15 @@ export class SolarSystem {
   protected readonly texts = inject(LanguageService).texts;
   private readonly timeService = inject(TimeService);
   protected readonly current = computed(() => this.timeService.currentHour()?.planet);
-  protected readonly moonPath = 'M30 0A30 30 0 1 1 -30 0A30 30 0 1 1 30 0';
+  protected readonly name = nameOf;
+  protected readonly moonPath = 'M46 0A46 46 0 1 1 -46 0A46 46 0 1 1 46 0';
   private readonly sky = viewChild.required<ElementRef<SVGSVGElement>>('sky');
   /** On narrow screens the orbits stand upright, so the planets stay large enough. */
   private readonly narrow = signal(media('(max-width: 640px)'));
 
   protected readonly view = computed(() => {
     const narrow = this.narrow();
-    const [width, height, font] = narrow ? [640, 1040, 26] : [1040, 640, 18];
+    const [width, height, font] = narrow ? [700, 1120, 28] : [1120, 700, 19];
     const [x, y] = [width / 2, height / 2];
     const orbits = BODIES.map((body) => {
       const [rx, ry] = narrow ? [body.short, body.long] : [body.long, body.short];

@@ -67,6 +67,7 @@ export function translationToAdlam(pular: Translation): Translation {
     colors: recordToAdlam(pular.colors),
     ratings: recordToAdlam(pular.ratings),
     planets: recordToAdlam(pular.planets),
+    spaceNames: recordToAdlam(pular.spaceNames),
     weekdays: pular.weekdays?.map(toAdlam),
     months: pular.months?.map(toAdlam),
   };

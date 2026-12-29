@@ -5,6 +5,8 @@ export type TranslatedLanguage = 'ar' | 'en' | 'de' | 'fr' | 'es' | 'pt' | 'tr' 
 export type LanguageCode = TranslatedLanguage | 'fuf-Adlm';
 
 export type Planet = 'saturn' | 'jupiter' | 'mars' | 'sun' | 'venus' | 'mercury' | 'moon';
+/** Shown only in the solar system. */
+export type SpaceBody = 'earth' | 'uranus' | 'neptune' | 'pluto';
 export type PeriodColor = 'white' | 'black' | 'mixed';
 export type Rating = 'favourable' | 'unfavourable' | 'ambivalent';
 
@@ -31,6 +33,7 @@ export interface Translation {
   colors: Record<PeriodColor, string>;
   ratings: Record<Rating, string>;
   planets: Record<Planet, string>;
+  spaceNames: Record<SpaceBody, string>;
   /** Only for languages the browser does not know. Starts with Sunday. */
   weekdays?: string[];
   /** Only for languages the browser does not know. Starts with January. */
@@ -68,6 +71,7 @@ export const TRANSLATIONS: Record<TranslatedLanguage, Translation> = {
       mercury: 'عطارد',
       moon: 'القمر',
     },
+    spaceNames: { earth: 'الأرض', uranus: 'أورانوس', neptune: 'نبتون', pluto: 'بلوتو' },
   },
   en: {
     languageName: 'English',
@@ -100,6 +104,7 @@ export const TRANSLATIONS: Record<TranslatedLanguage, Translation> = {
       mercury: 'Mercury',
       moon: 'Moon',
     },
+    spaceNames: { earth: 'Earth', uranus: 'Uranus', neptune: 'Neptune', pluto: 'Pluto' },
   },
   de: {
     languageName: 'Deutsch',
@@ -133,6 +138,7 @@ export const TRANSLATIONS: Record<TranslatedLanguage, Translation> = {
       mercury: 'Merkur',
       moon: 'Mond',
     },
+    spaceNames: { earth: 'Erde', uranus: 'Uranus', neptune: 'Neptun', pluto: 'Pluto' },
   },
   fr: {
     languageName: 'Français',
@@ -165,6 +171,7 @@ export const TRANSLATIONS: Record<TranslatedLanguage, Translation> = {
       mercury: 'Mercure',
       moon: 'Lune',
     },
+    spaceNames: { earth: 'Terre', uranus: 'Uranus', neptune: 'Neptune', pluto: 'Pluton' },
   },
   es: {
     languageName: 'Español',
@@ -197,6 +204,7 @@ export const TRANSLATIONS: Record<TranslatedLanguage, Translation> = {
       mercury: 'Mercurio',
       moon: 'Luna',
     },
+    spaceNames: { earth: 'Tierra', uranus: 'Urano', neptune: 'Neptuno', pluto: 'Plutón' },
   },
   pt: {
     languageName: 'Português',
@@ -229,6 +237,7 @@ export const TRANSLATIONS: Record<TranslatedLanguage, Translation> = {
       mercury: 'Mercúrio',
       moon: 'Lua',
     },
+    spaceNames: { earth: 'Terra', uranus: 'Urano', neptune: 'Netuno', pluto: 'Plutão' },
   },
   tr: {
     languageName: 'Türkçe',
@@ -261,6 +270,7 @@ export const TRANSLATIONS: Record<TranslatedLanguage, Translation> = {
       mercury: 'Merkür',
       moon: 'Ay',
     },
+    spaceNames: { earth: 'Dünya', uranus: 'Uranüs', neptune: 'Neptün', pluto: 'Plüton' },
   },
   // Pular (Fuuta Jaloo): draft, to be checked by native speakers. Months from Unicode CLDR.
   // The long sentences are still in French.
@@ -295,6 +305,7 @@ export const TRANSLATIONS: Record<TranslatedLanguage, Translation> = {
       mercury: 'Merkur',
       moon: 'Lewru',
     },
+    spaceNames: { earth: 'Leydi', uranus: 'Uranus', neptune: 'Neptune', pluto: 'Pluton' },
     weekdays: ['Alahadi', 'Altine', 'Talaata', 'Alarba', 'Alkamiisa', 'Aljumaa', 'Asewe'],
     months: [
       'Siilo',

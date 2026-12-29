@@ -316,6 +316,7 @@ import { TimeService } from '../services/time.service';
       inline-size: 32px;
     }
   `,
+  styleUrl: './current-hour-effects.css',
   host: { class: 'band' },
 })
 export class CurrentHour {

@@ -64,3 +64,27 @@
     rotate: 360deg;
   }
 }
+
+/* The stations of the moon: light, dark or half and half. */
+.station {
+  fill: #fdf3d0;
+  stroke: #9fcdf5;
+  stroke-width: 1.5px;
+}
+.station.black {
+  fill: #1b2547;
+}
+.station.mixed {
+  fill: #c39ae8;
+}
+.station.today {
+  stroke: #ffd36b;
+  stroke-width: 4px;
+  filter: drop-shadow(0 0 9px #ffd36b);
+}
+.content svg .station.today + text.number {
+  font-size: 0.7em;
+  dominant-baseline: central;
+  fill: #fff;
+  stroke-width: 4px;
+}

@@ -8,8 +8,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { STAR_PERIODS } from '../data/star-periods';
 import { Planet, SpaceBody, Translation } from '../data/translations';
 import { dayAfter, daysOfYear, passedPartOfYear, pointOnOrbit } from '../logic/earth-day';
+import { findPeriodIndex, periodRange } from '../logic/star-calendar';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
@@ -30,8 +32,8 @@ const BODIES: Body[] = [
   {
     id: 'mercury',
 
-    long: 110,
-    short: 78,
+    long: 135,
+    short: 95,
     size: 26,
     seconds: 12,
     start: 0.1,
@@ -40,19 +42,19 @@ const BODIES: Body[] = [
   {
     id: 'venus',
 
-    long: 155,
-    short: 107,
+    long: 188,
+    short: 130,
     size: 36,
     seconds: 18,
     start: 0.55,
     color: '#f6c56b',
   },
-  { id: 'earth', long: 205, short: 137, size: 40, seconds: 26, start: 0.75, color: '#6ec1ff' },
+  { id: 'earth', long: 248, short: 170, size: 40, seconds: 26, start: 0.75, color: '#6ec1ff' },
   {
     id: 'mars',
 
-    long: 255,
-    short: 166,
+    long: 300,
+    short: 198,
     size: 30,
     seconds: 36,
     start: 0.3,
@@ -61,8 +63,8 @@ const BODIES: Body[] = [
   {
     id: 'jupiter',
 
-    long: 320,
-    short: 200,
+    long: 356,
+    short: 228,
     size: 70,
     seconds: 60,
     start: 0.68,
@@ -71,16 +73,16 @@ const BODIES: Body[] = [
   {
     id: 'saturn',
 
-    long: 390,
-    short: 234,
+    long: 412,
+    short: 256,
     size: 86,
     seconds: 85,
     start: 0.05,
     color: '#f7e2a0',
   },
-  { id: 'uranus', long: 440, short: 262, size: 48, seconds: 110, start: 0.45, color: '#a8eef2' },
-  { id: 'neptune', long: 478, short: 284, size: 46, seconds: 140, start: 0.9, color: '#6f9dff' },
-  { id: 'pluto', long: 520, short: 316, size: 22, seconds: 170, start: 0.2, color: '#d9c3ae' },
+  { id: 'uranus', long: 456, short: 280, size: 48, seconds: 110, start: 0.45, color: '#a8eef2' },
+  { id: 'neptune', long: 490, short: 298, size: 46, seconds: 140, start: 0.9, color: '#6f9dff' },
+  { id: 'pluto', long: 515, short: 314, size: 22, seconds: 170, start: 0.2, color: '#d9c3ae' },
 ];
 
 function nameOf(texts: Translation, id: Planet | SpaceBody): string {
@@ -164,6 +166,19 @@ function media(query: string): boolean {
               repeatCount="indefinite"
             />
           </path>
+        }
+        <!-- The 28 stations of the moon around everything; today's one shines. -->
+        @for (station of stations(); track $index) {
+          <g [attr.transform]="station.place">
+            <circle
+              [class]="'station ' + station.color"
+              [class.today]="station.today"
+              [attr.r]="station.today ? 17 : 8"
+            />
+            @if (station.today) {
+              <text class="number">{{ $index + 1 }}</text>
+            }
+          </g>
         }
         <!-- The months, each at the place where the earth is on its first day. -->
         @for (month of months(); track $index) {
@@ -312,7 +327,7 @@ export class SolarSystem {
       delay: -(i % 13) / 3,
     }));
     const comets = [`M${width * 0.04} ${height * 0.06}`, `M${width * 0.45} ${height * 0.62}`];
-    const belt = narrow ? [184, 308] : [288, 210];
+    const belt = narrow ? [213, 351] : [328, 243];
     return { box: `0 0 ${width} ${height}`, font, x, y, orbits, stars, comets, belt };
   });
 
@@ -329,6 +344,18 @@ export class SolarSystem {
     return Array.from({ length: 12 }, (_, month) => {
       const point = pointOnOrbit(passedPartOfYear(new Date(year, month, 1)), rx, ry);
       return { name: this.languageService.shortMonthName(month), x: x + point.x, y: y + point.y };
+    });
+  });
+
+  /** Each station sits where the earth is when it begins. */
+  protected readonly stations = computed(() => {
+    const narrow = this.narrow();
+    const { x, y } = this.view();
+    const [rx, ry] = narrow ? [325, 590] : [546, 378];
+    const today = findPeriodIndex(this.timeService.now());
+    return STAR_PERIODS.map(({ color }, index) => {
+      const point = pointOnOrbit(passedPartOfYear(periodRange(index).start), rx, ry);
+      return { color, today: index === today, place: `translate(${x + point.x} ${y + point.y})` };
     });
   });
 

@@ -4,11 +4,12 @@ import { HoursTable } from './components/hours-table';
 import { LanguageSwitcher } from './components/language-switcher';
 import { PeriodList } from './components/period-list';
 import { PeriodRing } from './components/period-ring';
+import { SolarSystem } from './components/solar-system';
 import { LanguageService } from './services/language.service';
 import { TimeService } from './services/time.service';
 
 @Component({
-  imports: [LanguageSwitcher, PeriodRing, CurrentHour, HoursTable, PeriodList],
+  imports: [LanguageSwitcher, PeriodRing, CurrentHour, SolarSystem, HoursTable, PeriodList],
   selector: 'app-root',
   styleUrls: ['./app.css', './app-footer-effects.css'],
   templateUrl: './app.html',

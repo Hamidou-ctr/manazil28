@@ -1,124 +1,166 @@
-/* Effects for the 28 period cards. --rating is the colour of the card's meaning. */
-.period {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  box-shadow: inset 0 0 38px -18px var(--rating);
-  animation: appear 0.5s ease-out both;
+/* A moon calendar: four weeks of seven tall cards. --rating is the colour of a meaning. */
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
-.period:hover {
-  box-shadow:
-    inset 0 0 38px -12px var(--rating),
-    0 12px 28px -12px var(--rating);
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
-
-/* A small night sky in every card: a moon with craters, stars and a coloured cloud. */
-.period::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle 7px at calc(100% - 34px) 20px, #0000002e 90%, transparent),
-    radial-gradient(circle 4px at calc(100% - 14px) 42px, #0000002e 90%, transparent),
-    radial-gradient(circle 3px at calc(100% - 40px) 46px, #0000002e 90%, transparent),
-    radial-gradient(circle 46px at calc(100% - 20px) 24px, #ffffff2e, #ffffff14 92%, transparent),
-    radial-gradient(circle 1.5px at 62% 12%, #fff 90%, transparent),
-    radial-gradient(circle 1px at 46% 16%, #fff 90%, transparent),
-    radial-gradient(circle 1px at 72% 90%, #fff 90%, transparent),
-    radial-gradient(circle 1.5px at 52% 22%, #ffffffb3 90%, transparent),
-    radial-gradient(circle 1px at 30% 90%, #ffffffb3 90%, transparent),
-    radial-gradient(
-      ellipse 90% 70% at 0% 100%,
-      color-mix(in srgb, var(--rating) 34%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(ellipse 70% 60% at 100% 0%, #6a2fb040, transparent 70%);
-}
-:host-context([dir='rtl']) .period::before {
-  scale: -1 1;
-}
-.list .period:hover {
-  transform: translateY(-6px) scale(1.03);
-}
-.period[aria-pressed='false'] .number {
-  text-shadow: 0 0 14px var(--rating);
-}
-
-/* The little moons get craters, a shadow side and a glow. */
-.moon {
-  position: relative;
-  box-shadow: 0 0 14px 1px #f6f0e180;
-  transition: rotate 0.6s;
-}
-.moon::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 34%, #7d86a899 14%, transparent 17%),
-    radial-gradient(circle at 68% 58%, #7d86a899 11%, transparent 14%),
-    radial-gradient(circle at 42% 74%, #7d86a899 8%, transparent 11%),
-    radial-gradient(circle at 32% 28%, transparent 45%, #05030f80);
-}
-.period:hover .moon {
-  rotate: 180deg;
-}
-
-/* Today's card breathes light. */
-.period.today {
-  animation:
-    appear 0.5s ease-out both,
-    halo 2.4s ease-in-out infinite;
-}
-@keyframes halo {
-  50% {
-    box-shadow:
-      inset 0 0 38px -8px var(--rating),
-      0 0 30px 0 var(--rating);
+@media (min-width: 1100px) {
+  .list {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 }
 
-/* A streak of light crosses the chosen card. */
-.period[aria-pressed='true']::after {
-  content: '';
-  position: absolute;
-  inset-block: -20%;
-  inset-inline-start: 0;
-  inline-size: 28%;
-  background: linear-gradient(90deg, transparent, #ffffff47, transparent);
-  transform: translateX(-160%) skewX(-18deg);
-  pointer-events: none;
-  animation: shine 5s ease-in-out infinite;
+[data-rating='favourable'] {
+  --rating: #8fd6a2;
+}
+[data-rating='unfavourable'] {
+  --rating: #ff4d4d;
+}
+[data-rating='ambivalent'] {
+  --rating: #d3a8ee;
 }
 
-/* How much of today's period has passed. */
-.passed {
-  display: block;
-  block-size: 6px;
-  border-radius: 3px;
-  background: #ffffff40;
+/* The top of each card is round like a window into the night. */
+.period {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  justify-items: center;
+  gap: 8px;
+  padding: 10px 8px 12px;
   overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--rating) 45%, transparent);
+  border-radius: 70px 70px 22px 22px;
+  background:
+    radial-gradient(
+      circle at 50% 28%,
+      color-mix(in srgb, var(--rating) 30%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(#101a3a, #060a18);
+  text-align: center;
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s;
+  animation: appear 0.5s ease-out both;
 }
-.passed span {
-  display: block;
-  block-size: 100%;
+.period:hover {
+  translate: 0 -6px;
+  box-shadow: 0 16px 30px -14px var(--rating);
+}
+.number {
+  font: 700 22px / 1 var(--title-font);
+  color: var(--rating);
+}
+.badge {
+  position: absolute;
+  inset-block-start: 116px;
+  z-index: 1;
+  padding: 0 10px;
+  border-radius: 999px;
   background: var(--ink);
+  color: var(--deep);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.orbit {
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.today .orbit {
+  background:
+    radial-gradient(closest-side, #0b1330 88%, transparent 90%),
+    conic-gradient(var(--ink) calc(var(--passed) * 1%), #ffffff30 0);
+}
+.orb {
+  position: relative;
+  display: block;
+  inline-size: 88%;
+  aspect-ratio: 1;
+}
+.orb img {
+  display: block;
+  inline-size: 100%;
+}
+/* Covers the moon: not at all, completely or by half. */
+.orb::after {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  box-shadow: 0 0 16px 1px color-mix(in srgb, var(--rating) 70%, transparent);
+}
+.black .orb::after {
+  background: #040714c9;
+}
+.mixed .orb::after {
+  background: linear-gradient(90deg, transparent 50%, #040714d9 50%);
+}
+
+.dates {
+  display: grid;
+  align-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.dates i {
+  font-style: normal;
+  color: var(--rating);
+  line-height: 1.1;
+}
+.color {
+  font-size: 12px;
+  color: var(--soft);
+}
+.rating {
+  justify-self: stretch;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--rating);
+  color: #07101f;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rating i {
+  font-style: normal;
+  margin-inline-end: 5px;
+}
+[data-rating='unfavourable'] .rating {
+  background: var(--bad);
+  color: var(--on-bad);
+}
+[data-rating='ambivalent'] .rating {
+  background: var(--mixed);
+}
+
+/* The chosen card lights up in its colour. */
+.period[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--rating);
+  border-width: 2px;
+  background:
+    radial-gradient(
+      circle at 50% 28%,
+      color-mix(in srgb, var(--rating) 70%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(#1b2752, color-mix(in srgb, var(--rating) 35%, #060a18));
+  box-shadow: 0 0 30px -6px var(--rating);
 }
 
 @keyframes appear {
   from {
     opacity: 0;
     translate: 0 14px;
-  }
-}
-@keyframes shine {
-  0%,
-  55% {
-    transform: translateX(-160%) skewX(-18deg);
-  }
-  100% {
-    transform: translateX(520%) skewX(-18deg);
   }
 }

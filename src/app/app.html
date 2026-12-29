@@ -13,6 +13,9 @@
   <app-hours-table />
 
   <section class="band hero">
+    <img class="deco saturn" src="planets/saturn.svg" alt="" />
+    <img class="deco earth" src="planets/earth.svg" alt="" />
+    <img class="deco mars" src="planets/mars.svg" alt="" />
     <div class="content introduction">
       <div class="text">
         <h1>{{ texts().title }}</h1>
@@ -65,6 +68,11 @@
       <span class="white"></span>
       <span class="mixed"></span>
       <span class="black"></span>
+    </div>
+    <div class="parade" aria-hidden="true">
+      @for (planet of planets; track planet) {
+        <img [src]="'planets/' + planet + '.svg'" alt="" />
+      }
     </div>
     <span class="logo">Manazil28</span>
     <p>{{ texts().footer }}</p>

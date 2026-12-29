@@ -11,13 +11,15 @@ import { TimeService } from './services/time.service';
 @Component({
   imports: [LanguageSwitcher, PeriodRing, CurrentHour, SolarSystem, HoursTable, PeriodList],
   selector: 'app-root',
-  styleUrls: ['./app.css', './app-footer-effects.css'],
+  styleUrls: ['./app.css', './app-footer-effects.css', './app-hero-effects.css'],
   templateUrl: './app.html',
 })
 export class App {
   private readonly languageService = inject(LanguageService);
   protected readonly texts = this.languageService.texts;
   protected readonly timeService = inject(TimeService);
+  /** In the order of the days of the week, Sunday first. */
+  protected readonly planets = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn'];
 
   protected scrollToTop(): void {
     window.scrollTo({ top: 0, behavior: 'smooth' });

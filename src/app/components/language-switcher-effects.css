@@ -1,10 +1,14 @@
 /* Effects for the language buttons. */
-:host {
-  border-color: transparent;
+:host:not([hidden]) {
+  border: 2px solid transparent;
   background:
-    linear-gradient(#08202af2, #08202af2) padding-box,
-    linear-gradient(120deg, var(--accent), #5b808833 35%, #5b808833 65%, #b7a4f7) border-box;
-  box-shadow: 0 0 34px -14px var(--accent);
+    linear-gradient(#0c1634f5, #070d20f5) padding-box,
+    linear-gradient(115deg, var(--accent), #b7a4f7, #f6c56b, #ff7aa8, var(--accent)) border-box;
+  background-size:
+    auto,
+    300% 100%;
+  box-shadow: 0 0 40px -12px var(--accent);
+  animation: border-flow 9s linear infinite;
 }
 
 button {
@@ -13,16 +17,20 @@ button {
   transition:
     translate 0.15s,
     box-shadow 0.15s,
+    scale 0.15s,
     background-color 0.15s;
 }
 button:hover {
-  translate: 0 -2px;
-  box-shadow: 0 8px 18px -8px var(--accent);
+  translate: 0 -3px;
+  scale: 1.08;
+  box-shadow: 0 0 18px -3px var(--accent);
 }
 
 :host button[aria-pressed='true'] {
-  background: linear-gradient(120deg, var(--accent), #b7a4f7);
-  box-shadow: 0 0 20px -3px var(--accent);
+  background: linear-gradient(120deg, var(--accent), #b7a4f7, #f6c56b, var(--accent));
+  background-size: 300% 100%;
+  box-shadow: 0 0 22px -2px var(--accent);
+  animation: flow 5s linear infinite;
 }
 /* A streak of light crosses the chosen language. */
 button[aria-pressed='true']::after {
@@ -37,6 +45,18 @@ button[aria-pressed='true']::after {
   animation: shine 4.5s ease-in-out infinite;
 }
 
+@keyframes border-flow {
+  to {
+    background-position:
+      0 0,
+      -300% 0;
+  }
+}
+@keyframes flow {
+  to {
+    background-position: -300% 0;
+  }
+}
 @keyframes shine {
   0%,
   55% {

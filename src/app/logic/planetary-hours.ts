@@ -22,8 +22,9 @@ export function planetImage(planet: Planet): string {
   return `planets/${planet}.svg`;
 }
 
+/** The detailed pictures, used in the table. */
 export const PLANET_IMAGES = Object.fromEntries(
-  (Object.keys(PLANET_RATINGS) as Planet[]).map((planet) => [planet, planetImage(planet)]),
+  (Object.keys(PLANET_RATINGS) as Planet[]).map((planet) => [planet, `planets/hd/${planet}.svg`]),
 ) as Record<Planet, string>;
 
 export const RATING_SIGNS: Record<Rating, string> = {

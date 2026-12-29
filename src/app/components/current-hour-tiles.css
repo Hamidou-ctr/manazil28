@@ -1,0 +1,92 @@
+/* The two times form one capsule with an arrow in the middle. */
+div.card {
+  column-gap: 0;
+}
+.time {
+  position: relative;
+  justify-self: stretch;
+  align-self: stretch;
+  border: 0;
+  border-radius: 0;
+  background: #071022;
+  color: #fff;
+}
+.from {
+  border-start-start-radius: 999px;
+  border-end-start-radius: 999px;
+}
+.to {
+  border-start-end-radius: 999px;
+  border-end-end-radius: 999px;
+}
+.to small {
+  display: inline;
+  margin-inline-start: 6px;
+}
+.to::before {
+  content: '→';
+  position: absolute;
+  inset-block-start: calc(50% - 19px);
+  inset-inline-start: -19px;
+  inline-size: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: #071022;
+  font: 700 24px / 36px system-ui, sans-serif;
+}
+:host-context([dir='rtl']) .to::before {
+  content: '←';
+}
+
+strong {
+  text-shadow: 0 0 30px #ffffffb3;
+}
+.card[data-rating='unfavourable'] strong {
+  text-shadow: 0 4px 24px #0009;
+}
+
+/* The next hours in the colours of the table, each planet in a night window. */
+.upcoming li[data-rating] {
+  border: 3px solid #fff;
+  border-radius: 30px;
+  color: #04222a;
+}
+.upcoming li[data-rating='favourable'] {
+  background: radial-gradient(circle at 50% 30%, #d8f8e0, #8fd6a2 55%, #4fae6e);
+}
+.upcoming li[data-rating='unfavourable'] {
+  background: radial-gradient(circle at 50% 30%, var(--bad-light), var(--bad) 55%, #6e0606);
+  color: var(--on-bad);
+}
+.upcoming li[data-rating='ambivalent'] {
+  background: var(--mixed);
+}
+.upcoming li bdi {
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #071022;
+  color: #fff;
+}
+.upcoming li img {
+  inline-size: clamp(46px, 7vw, 72px);
+  padding: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #24346a, #060a18 72%);
+}
+.upcoming li[data-rating] i {
+  color: inherit;
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* Phone: two rows of two, so the names have room. */
+@media (max-width: 560px) {
+  .upcoming {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .time {
+    padding-inline: 4px;
+  }
+}

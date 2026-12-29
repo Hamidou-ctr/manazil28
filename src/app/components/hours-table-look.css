@@ -1,0 +1,103 @@
+/* The shape of the table: pills on a dark sky, day and night told apart by the time column. */
+.content .scroll {
+  border-radius: 36px;
+  padding: 12px 6px;
+}
+.content .scroll table {
+  border-spacing: 3px 6px;
+  font-size: 14px;
+}
+
+/* The weekdays float above their columns. */
+.content .scroll .section th:not(.today) {
+  padding-block: 12px;
+  border: 1px solid #9fcdf533;
+  border-radius: 999px;
+  background: linear-gradient(#24346a, #111a3b);
+  text-align: center;
+}
+.content .scroll .section th.today {
+  border-radius: 999px;
+  text-align: center;
+}
+
+/* Golden by day, violet by night. */
+.content .scroll tbody th.row-name:not(.night) {
+  border-radius: 999px;
+  background: linear-gradient(100deg, #3b2f14, #171a33);
+  box-shadow: inset 3px 0 0 #f6c56b;
+}
+.content .scroll tbody th.row-name.night {
+  border-radius: 999px;
+  background: linear-gradient(100deg, #231c4d, #0b1330);
+  box-shadow: inset 3px 0 0 #b7a4f7;
+}
+.content .scroll .section th.row-name {
+  box-shadow: none;
+}
+.daytime {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-inline-end: 3px;
+  vertical-align: middle;
+}
+
+/* Each hour is a pill with its planet at the start and its sign at the end. */
+.content .scroll td {
+  padding: 3px;
+  border-radius: 999px;
+}
+.content .scroll td .cell {
+  gap: 4px;
+}
+.content .scroll td .symbol {
+  padding: 2px;
+  border-radius: 50%;
+  background: #050816b3;
+}
+.content .scroll td .cell i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  background: var(--rating);
+  color: var(--deep);
+  font-size: 15px;
+  line-height: 1;
+}
+.content .scroll td[data-rating='unfavourable'] .cell i {
+  background: var(--bad);
+  color: var(--on-bad);
+  box-shadow: 0 0 0 1px #ffffff80;
+}
+.content .scroll td[data-rating='ambivalent'] .cell i {
+  background: var(--mixed);
+  color: var(--deep);
+}
+.content .scroll td.current .cell i {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+@media (max-width: 640px) {
+  .content .scroll {
+    padding: 4px 2px;
+    border-radius: 26px;
+  }
+  .content .scroll table {
+    border-spacing: 4px 6px;
+    font-size: 17px;
+  }
+  .content .scroll td {
+    padding: 6px;
+  }
+  .content .scroll tbody th.row-name {
+    border-radius: 18px;
+    text-align: center;
+  }
+  .daytime {
+    display: block;
+    margin: 0 auto 2px;
+  }
+}

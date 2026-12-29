@@ -99,7 +99,8 @@ import { TimeService } from '../services/time.service';
               </tr>
               @for (row of section.rows; track $index) {
                 <tr [style.animation-delay.ms]="$index * 25">
-                  <th class="row-name" scope="row">
+                  <th class="row-name" scope="row" [class.night]="row.isNight">
+                    <img class="daytime" [src]="row.isNight ? images.moon : images.sun" alt="" />
                     <bdi dir="ltr"
                       ><span>{{ row.start }}</span
                       ><span class="dash"> – </span><span>{{ row.end }}</span></bdi
@@ -346,7 +347,7 @@ import { TimeService } from '../services/time.service';
       background: var(--bad);
     }
   `,
-  styleUrl: './hours-table-effects.css',
+  styleUrls: ['./hours-table-effects.css', './hours-table-look.css'],
   host: { class: 'band' },
 })
 export class HoursTable {
@@ -397,6 +398,7 @@ export class HoursTable {
       names: this.dayNames(),
       rows: hours.map(({ hour, isNight, dayOffset, startMinute, endMinute }) => ({
         ...this.times(startMinute, endMinute),
+        isNight,
         cells: WEEKDAYS.map((weekday) =>
           this.cell(
             (weekday + 7 + dayOffset) % 7,
@@ -426,6 +428,7 @@ export class HoursTable {
         const span = hourSpan(hour, isNight, this.timeService.sunrise(), this.timeService.sunset());
         return {
           ...(span ? this.times(span.startMinute, span.endMinute) : { start: '–', end: '' }),
+          isNight,
           cells: WEEKDAYS.map((weekday) =>
             this.cell(
               weekday,

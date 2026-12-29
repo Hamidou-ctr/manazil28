@@ -5,6 +5,7 @@ import { LanguageSwitcher } from './components/language-switcher';
 import { PeriodList } from './components/period-list';
 import { PeriodRing } from './components/period-ring';
 import { SolarSystem } from './components/solar-system';
+import { PLANET_RATINGS } from './logic/planetary-hours';
 import { LanguageService } from './services/language.service';
 import { TimeService } from './services/time.service';
 
@@ -13,6 +14,7 @@ import { TimeService } from './services/time.service';
   selector: 'app-root',
   styleUrls: ['./app.css', './app-footer-effects.css', './app-hero-effects.css'],
   templateUrl: './app.html',
+  host: { '[attr.data-hour]': 'hourRating()' },
 })
 export class App {
   private readonly languageService = inject(LanguageService);
@@ -20,6 +22,12 @@ export class App {
   protected readonly timeService = inject(TimeService);
   /** In the order of the days of the week, Sunday first. */
   protected readonly planets = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn'];
+
+  /** Colours the active buttons like the card of the current hour. */
+  protected readonly hourRating = computed(() => {
+    const current = this.timeService.currentHour();
+    return current ? PLANET_RATINGS[current.planet] : null;
+  });
 
   protected scrollToTop(): void {
     window.scrollTo({ top: 0, behavior: 'smooth' });

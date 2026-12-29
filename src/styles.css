@@ -198,6 +198,29 @@ body::after {
     opacity: 1;
   }
 }
+/* Active buttons take the background of the current hour. The period cards keep their own colours. */
+app-root[data-hour='favourable'] {
+  --hour: linear-gradient(135deg, #b9ebc6, #8fd6a2 55%, #6fc487);
+  --on-hour: var(--on-accent);
+  --hour-glow: #8fd6a2;
+}
+app-root[data-hour='unfavourable'] {
+  --hour: linear-gradient(135deg, var(--bad-light), var(--bad) 55%, var(--bad-shade));
+  --on-hour: var(--on-bad);
+  --hour-glow: var(--bad);
+}
+app-root[data-hour='ambivalent'] {
+  --hour: var(--mixed);
+  --on-hour: var(--on-accent);
+  --hour-glow: var(--mixed-4);
+}
+app-root[data-hour] button[aria-pressed='true']:not(.period) {
+  border-color: transparent;
+  background: var(--hour);
+  color: var(--on-hour);
+  box-shadow: 0 0 22px -3px var(--hour-glow);
+}
+
 @media (prefers-reduced-motion: reduce) {
   body::after {
     animation: none;

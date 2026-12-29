@@ -109,6 +109,14 @@ describe('Languages', () => {
     expect(timeService.selectedDate()).toBe('2026-12-31');
   });
 
+  it('marks the page with the rating of the current hour', async () => {
+    const fixture = TestBed.createComponent(App);
+    TestBed.inject(TimeService).now.set(new Date(2026, 11, 29, 6, 30));
+    await fixture.whenStable();
+    // Tuesday, first hour of the day: Mars.
+    expect(fixture.nativeElement.getAttribute('data-hour')).toBe('unfavourable');
+  });
+
   it('switches text and writing direction', async () => {
     const fixture = TestBed.createComponent(App);
     const languageService = TestBed.inject(LanguageService);

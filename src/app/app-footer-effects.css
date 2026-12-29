@@ -70,7 +70,7 @@ footer .content {
 }
 
 footer .logo {
-  font-size: clamp(32px, 7vw, 48px);
+  font-size: calc(clamp(32px, 7vw, 48px) * var(--script-scale));
   background: linear-gradient(100deg, var(--ink), var(--accent), #b7a4f7, #f6c56b, var(--ink));
   background-size: 250% 100%;
   background-clip: text;

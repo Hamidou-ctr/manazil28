@@ -1,11 +1,5 @@
 /* Fonts ship with the project, no data is sent to Google. */
-@import '@fontsource/readex-pro/400.css';
-@import '@fontsource/readex-pro/600.css';
-@import '@fontsource/reem-kufi/700.css';
-@import '@fontsource/noto-sans/400.css';
-@import '@fontsource/noto-sans/700.css';
-@import '@fontsource/noto-sans-adlam/400.css';
-@import '@fontsource/noto-sans-adlam/700.css';
+@import './fonts/fonts.css';
 
 :root {
   color-scheme: dark;
@@ -45,14 +39,24 @@
     color-mix(in srgb, var(--mixed-4) 45%, transparent) 78%,
     color-mix(in srgb, var(--mixed-5) 45%, transparent)
   );
-  --body-font: 'Readex Pro', 'Noto Sans Adlam', system-ui, sans-serif;
-  --title-font: 'Reem Kufi', 'Readex Pro', 'Noto Sans Adlam', sans-serif;
+  --body-font: 'Elsie', 'Readex Pro', 'Noto Sans Adlam', system-ui, serif;
+  --title-font: 'Elsie', 'Reem Kufi', 'Readex Pro', 'Noto Sans Adlam', serif;
+  /* For large headings. Tangerine is small, so its sizes are multiplied. */
+  --script-font: 'Tangerine', var(--title-font);
+  --script-scale: 1.5;
+}
+/* Tangerine lacks Arabic, Turkish and Adlam letters. */
+html:is([lang^='ar'], [lang^='tr'], [lang*='Adlm']) {
+  --script-font: var(--title-font);
+  --script-scale: 1;
 }
 
 /* This font has all Pular letters such as ɓ, ɗ and ƴ. */
 html[lang^='fuf'] {
   --body-font: 'Noto Sans', 'Noto Sans Adlam', system-ui, sans-serif;
   --title-font: var(--body-font);
+  --script-font: var(--body-font);
+  --script-scale: 1;
 }
 
 * {
@@ -236,21 +240,23 @@ body {
   margin: 0;
   color: var(--ink);
   font: 16px / 1.6 var(--body-font);
+  /* Elsie would join letters such as s and t into ornaments. */
+  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures no-historical-ligatures;
   overflow-x: clip;
 }
 h1,
 h2 {
   margin: 0;
-  font-family: var(--title-font);
+  font-family: var(--script-font);
   font-weight: 700;
   line-height: 1.15;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(32px, 5vw, 52px);
+  font-size: calc(clamp(32px, 5vw, 52px) * var(--script-scale));
 }
 h2 {
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: calc(clamp(28px, 4vw, 40px) * var(--script-scale));
 }
 p {
   margin: 0;

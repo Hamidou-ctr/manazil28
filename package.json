@@ -15,10 +15,6 @@
     "@angular/compiler": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
-    "@fontsource/noto-sans": "^6.0.1",
-    "@fontsource/noto-sans-adlam": "^6.0.0",
-    "@fontsource/readex-pro": "^6.0.1",
-    "@fontsource/reem-kufi": "^6.0.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

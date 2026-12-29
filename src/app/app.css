@@ -9,7 +9,7 @@ header .content {
   justify-content: space-between;
 }
 .logo {
-  font: 700 26px var(--title-font);
+  font: 700 calc(26px * var(--script-scale)) / 1.2 var(--script-font);
 }
 
 section {

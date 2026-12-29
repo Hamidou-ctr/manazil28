@@ -1,0 +1,433 @@
+/* All fonts are part of the project. Licences (SIL Open Font License): *-LICENSE.txt */
+
+@font-face {
+  font-family: 'Elsie';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./elsie-latin-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+20, U+A0, U+104-105, U+118-119, U+127-129, U+12E-12F, U+133-135, U+137-138, U+140-144, U+154, U+156-159, U+172-173, U+178, U+237, U+2C7, U+2DD, U+2020;
+}
+
+@font-face {
+  font-family: 'Elsie';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./elsie-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2212;
+}
+
+@font-face {
+  font-family: 'Elsie';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./elsie-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+7F, U+2D8-2D9, U+2DB, U+2021, U+2030, U+2248, U+2260, U+2264-2265, U+25CA, U+FB02, U+FB06;
+}
+@font-face {
+  font-family: 'Elsie';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url(./elsie-latin-ext-900-normal.woff2) format(woff2);
+  unicode-range: U+0, U+20, U+A0, U+127-129, U+133-135, U+137-138, U+140-144, U+154, U+156-159, U+15B, U+15D, U+160-161, U+178, U+17D-17E, U+192, U+237, U+2C7, U+2DD, U+2020;
+}
+
+@font-face {
+  font-family: 'Elsie';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url(./elsie-latin-900-normal.woff2) format(woff2);
+  unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: 'Elsie';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url(./elsie-extra-900-normal.woff2) format(woff2);
+  unicode-range: U+7F, U+2D8-2D9, U+2DB, U+3C0, U+2021, U+2030, U+2126, U+2202, U+2206, U+220F, U+2211, U+221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25CA, U+F8FF, U+FB00-FB02, U+FB06;
+}
+@font-face {
+  font-family: 'Tangerine';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./tangerine-latin-700-normal.woff2) format(woff2);
+  unicode-range: U+20-7E, U+A0-AC, U+AE, U+B0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: 'Tangerine';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./tangerine-extra-700-normal.woff2) format(woff2);
+  unicode-range: U+141-142, U+160-161, U+178, U+17D-17E, U+192, U+2C7, U+2D8-2D9, U+2DB, U+2DD, U+3BC, U+2020-2021, U+2030, U+FB01-FB02;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./readex-pro-arabic-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+60C, U+61B, U+61F, U+621-63A, U+640-656, U+660-671, U+6A1, U+6A4, U+6BA, U+2010, U+FD3E-FD3F;
+}
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./readex-pro-latin-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1D4, U+1E6-1E7, U+1EA-1EB, U+1F1-1F3, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+272, U+2BC, U+2BE-2BF, U+2C7-2C8, U+2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./readex-pro-vietnamese-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./readex-pro-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./readex-pro-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+307, U+30B-30C, U+30F, U+311-312, U+324, U+326, U+328, U+32E, U+331, U+335, U+394, U+3A9, U+3BC, U+3C0, U+2007-2008, U+200A, U+2012, U+2015, U+2021, U+2030, U+2070, U+2074-2079, U+2080-2089, U+2116, U+2126, U+212E, U+215B-215E, U+2202, U+2205-2206, U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25CA, U+FB01-FB02;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./readex-pro-arabic-600-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+60C, U+61B, U+61F, U+621-63A, U+640-656, U+660-671, U+6A1, U+6A4, U+6BA, U+2010, U+FD3E-FD3F;
+}
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./readex-pro-latin-ext-600-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1D4, U+1E6-1E7, U+1EA-1EB, U+1F1-1F3, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+272, U+2BC, U+2BE-2BF, U+2C7-2C8, U+2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./readex-pro-vietnamese-600-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./readex-pro-latin-600-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./readex-pro-extra-600-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+307, U+30B-30C, U+30F, U+311-312, U+324, U+326, U+328, U+32E, U+331, U+335, U+394, U+3A9, U+3BC, U+3C0, U+2007-2008, U+200A, U+2012, U+2015, U+2021, U+2030, U+2070, U+2074-2079, U+2080-2089, U+2116, U+2126, U+212E, U+215B-215E, U+2202, U+2205-2206, U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25CA, U+FB01-FB02;
+}
+@font-face {
+  font-family: 'Reem Kufi';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./reem-kufi-arabic-700-normal.woff2) format(woff2);
+  unicode-range: U+20, U+A0, U+60C, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+65A, U+660-669, U+66E-671, U+674, U+679-67A, U+67E, U+686, U+688, U+68E, U+691, U+695, U+698, U+6A0-6A1, U+6A4, U+6A9, U+6AC, U+6AE-6AF, U+6B5, U+6BA-6BE, U+6C0-6C3, U+6C6, U+6CA-6CC, U+6CE-6D0, U+6D2-6D5, U+6E1, U+6E4, U+6F0-6F9, U+762;
+}
+
+@font-face {
+  font-family: 'Reem Kufi';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./reem-kufi-latin-ext-700-normal.woff2) format(woff2);
+  unicode-range: U+20, U+A0, U+100-130, U+134-13E, U+141-148, U+14A-151, U+154-17E, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1D3-1D4, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+272, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+
+@font-face {
+  font-family: 'Reem Kufi';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./reem-kufi-vietnamese-700-normal.woff2) format(woff2);
+  unicode-range: U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'Reem Kufi';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./reem-kufi-latin-700-normal.woff2) format(woff2);
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Reem Kufi';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./reem-kufi-extra-700-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+307, U+30B-30C, U+30F, U+311-312, U+324, U+326-328, U+32E, U+331, U+335, U+2021, U+2030, U+2074, U+2116, U+2126, U+2219, U+2248, U+2260, U+2264-2265, U+25CC, U+2764, U+FE0F;
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-cyrillic-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-cyrillic-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+460-48F, U+492-4AF, U+4B2-52F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-devanagari-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+2BC, U+900-97F, U+200B-200D, U+2044, U+20A8, U+20B9, U+20F0, U+25CC, U+A8FF;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-greek-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3E1, U+3F0-3FF;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-greek-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-latin-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7CA, U+A7D0-A7D1, U+A7D3, U+A7D5-A7D9, U+A7F2-A7FF;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-vietnamese-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2CD, U+2D8-2D9, U+2DB, U+305, U+307, U+30B-31A, U+31C-322, U+324-326, U+328, U+32A-36F, U+10FB, U+1AB0-1AC0, U+1AC5, U+1AC7-1ACE, U+1DC0-1DF9, U+1DFB-1DFF, U+2000-2001, U+2003-2008, U+200A, U+200E-2012, U+2015-2017, U+201B, U+201F, U+2021, U+2023-2025, U+2027-2031, U+2034-2038, U+203B-2043, U+2045-2064, U+2066-2071, U+2074-208E, U+2090-209C, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-215F, U+2183-2184, U+2189, U+2E00-2E5D, U+A700-A71F, U+A92E, U+AB30-AB6B, U+FB00-FB06, U+FE00, U+FE20-FE2D, U+FFFC, U+10780-10785, U+10787-107B0, U+107B2-107BA, U+1DF00-1DF1E;
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-cyrillic-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-cyrillic-ext-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+460-48F, U+492-4AF, U+4B2-52F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-devanagari-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+2BC, U+900-97F, U+200B-200D, U+2044, U+20A8, U+20B9, U+20F0, U+25CC, U+A8FF;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-greek-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3E1, U+3F0-3FF;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-greek-ext-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+1F00-1F15, U+1F18-1F1D, U+1F20-1F45, U+1F48-1F4D, U+1F50-1F57, U+1F59, U+1F5B, U+1F5D, U+1F5F-1F7D, U+1F80-1FB4, U+1FB6-1FC4, U+1FC6-1FD3, U+1FD6-1FDB, U+1FDD-1FEF, U+1FF2-1FF4, U+1FF6-1FFE;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-latin-ext-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7CA, U+A7D0-A7D1, U+A7D3, U+A7D5-A7D9, U+A7F2-A7FF;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-vietnamese-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-latin-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-extra-700-normal.woff2) format(woff2);
+  unicode-range: U+2CD, U+2D8-2D9, U+2DB, U+305, U+307, U+30B-31A, U+31C-322, U+324-326, U+328, U+32A-36F, U+10FB, U+1AB0-1AC0, U+1AC5, U+1AC7-1ACE, U+1DC0-1DF9, U+1DFB-1DFF, U+2000-2001, U+2003-2008, U+200A, U+200E-2012, U+2015-2017, U+201B, U+201F, U+2021, U+2023-2025, U+2027-2031, U+2034-2038, U+203B-2043, U+2045-2064, U+2066-2071, U+2074-208E, U+2090-209C, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-215F, U+2183-2184, U+2189, U+2E00-2E5D, U+A700-A71F, U+A92E, U+AB30-AB6B, U+FB00-FB06, U+FE00, U+FE20-FE2D, U+FFFC, U+10780-10785, U+10787-107B0, U+107B2-107BA, U+1DF00-1DF1E;
+}
+@font-face {
+  font-family: 'Noto Sans Adlam';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-adlam-adlam-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20-2F, U+3A-40, U+5B-5F, U+7B-7D, U+A0, U+AB, U+BB, U+61F, U+640, U+2013-2015, U+2018-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+204F, U+25CC, U+2E28-2E29, U+2E41, U+1E900-1E94B, U+1E950-1E959, U+1E95E-1E95F;
+}
+
+@font-face {
+  font-family: 'Noto Sans Adlam';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-adlam-latin-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020;
+}
+
+@font-face {
+  font-family: 'Noto Sans Adlam';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-adlam-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: 'Noto Sans Adlam';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./noto-sans-adlam-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+302, U+306-307, U+30A-30C, U+312, U+326-328;
+}
+@font-face {
+  font-family: 'Noto Sans Adlam';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-adlam-adlam-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20-2F, U+3A-40, U+5B-5F, U+7B-7D, U+A0, U+AB, U+BB, U+61F, U+640, U+2013-2015, U+2018-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+204F, U+25CC, U+2E28-2E29, U+2E41, U+1E900-1E94B, U+1E950-1E959, U+1E95E-1E95F;
+}
+
+@font-face {
+  font-family: 'Noto Sans Adlam';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-adlam-latin-ext-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020;
+}
+
+@font-face {
+  font-family: 'Noto Sans Adlam';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-adlam-latin-700-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: 'Noto Sans Adlam';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./noto-sans-adlam-extra-700-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+302, U+306-307, U+30A-30C, U+312, U+326-328;
+}

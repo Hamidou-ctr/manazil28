@@ -108,7 +108,7 @@ small {
 }
 strong {
   inline-size: 100%;
-  font: 700 clamp(40px, 7vw, 80px) / 1.05 var(--title-font);
+  font: 700 calc(clamp(40px, 7vw, 80px) * var(--script-scale)) / 1.05 var(--script-font);
   overflow-wrap: anywhere;
 }
 .rating,

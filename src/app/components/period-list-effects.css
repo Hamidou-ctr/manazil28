@@ -1,17 +1,22 @@
-/* A moon calendar: four weeks of seven tall cards. --rating is the colour of a meaning. */
+/* A moon calendar: wide cards, the moon on one side. --rating is the colour of a meaning. */
 .list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
-@media (min-width: 640px) {
+@media (min-width: 560px) {
   .list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (min-width: 860px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Four in a row: seven rows of four. */
 @media (min-width: 1100px) {
   .list {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -25,54 +30,64 @@
   --rating: #d3a8ee;
 }
 
-/* The top of each card is round like a window into the night. */
 .period {
   position: relative;
   display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
-  justify-items: center;
-  gap: 8px;
-  padding: 10px 8px 12px;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'orbit number'
+    'orbit dates'
+    'orbit color'
+    'orbit rating';
+  align-content: center;
+  justify-items: start;
+  column-gap: 14px;
+  row-gap: 5px;
+  padding: 14px 12px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--rating) 45%, transparent);
-  border-radius: 70px 70px 22px 22px;
+  border-inline-start: 6px solid var(--rating);
+  border-radius: 28px;
   background:
     radial-gradient(
-      circle at 50% 28%,
-      color-mix(in srgb, var(--rating) 30%, transparent),
-      transparent 55%
+      circle at 15% 50%,
+      color-mix(in srgb, var(--rating) 32%, transparent),
+      transparent 60%
     ),
-    linear-gradient(#101a3a, #060a18);
-  text-align: center;
+    linear-gradient(120deg, #15214a, #060a18);
+  text-align: start;
   transition:
     translate 0.2s,
     box-shadow 0.2s;
   animation: appear 0.5s ease-out both;
 }
 .period:hover {
-  translate: 0 -6px;
+  translate: 0 -5px;
   box-shadow: 0 16px 30px -14px var(--rating);
 }
 .number {
-  font: 700 22px / 1 var(--title-font);
+  grid-area: number;
+  font: 700 36px / 1 var(--title-font);
   color: var(--rating);
 }
 .badge {
   position: absolute;
-  inset-block-start: 116px;
-  z-index: 1;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
   padding: 0 10px;
   border-radius: 999px;
   background: var(--ink);
   color: var(--deep);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .orbit {
+  grid-area: orbit;
+  align-self: center;
   display: grid;
   place-items: center;
-  inline-size: min(100%, 96px);
+  inline-size: 92px;
   aspect-ratio: 1;
   border-radius: 50%;
 }
@@ -107,28 +122,27 @@
 }
 
 .dates {
+  grid-area: dates;
   display: grid;
-  align-content: center;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 .dates i {
-  font-style: normal;
-  color: var(--rating);
-  line-height: 1.1;
+  display: none;
 }
 .color {
-  font-size: 12px;
+  grid-area: color;
+  font-size: 15px;
   color: var(--soft);
 }
 .rating {
-  justify-self: stretch;
-  padding: 3px 6px;
+  grid-area: rating;
+  padding: 2px 14px;
   border-radius: 999px;
   background: var(--rating);
   color: #07101f;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
 }
 .rating i {
@@ -147,14 +161,14 @@
 .period[aria-pressed='true'] {
   color: var(--ink);
   border-color: var(--rating);
-  border-width: 2px;
+  border-width: 2px 2px 2px 6px;
   background:
     radial-gradient(
-      circle at 50% 28%,
+      circle at 15% 50%,
       color-mix(in srgb, var(--rating) 70%, transparent),
       transparent 65%
     ),
-    linear-gradient(#1b2752, color-mix(in srgb, var(--rating) 35%, #060a18));
+    linear-gradient(120deg, #1b2752, color-mix(in srgb, var(--rating) 35%, #060a18));
   box-shadow: 0 0 30px -6px var(--rating);
 }
 

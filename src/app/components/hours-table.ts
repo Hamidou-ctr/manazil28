@@ -174,7 +174,7 @@ import { TimeService } from '../services/time.service';
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 14px;
+      font-size: 17px;
     }
     .legend span {
       display: inline-flex;
@@ -203,7 +203,7 @@ import { TimeService } from '../services/time.service';
       border-spacing: 4px;
       width: 100%;
       min-width: 760px;
-      font-size: 15px;
+      font-size: 18px;
     }
     th,
     td {
@@ -285,7 +285,7 @@ import { TimeService } from '../services/time.service';
         min-height: 52px;
         padding: 4px 0;
         border-radius: 14px;
-        font-size: 14px;
+        font-size: 17px;
         line-height: 1.3;
       }
       .picker button.today {
@@ -297,7 +297,7 @@ import { TimeService } from '../services/time.service';
       }
       table {
         min-width: 0;
-        font-size: 17px;
+        font-size: 20px;
       }
       th,
       td {

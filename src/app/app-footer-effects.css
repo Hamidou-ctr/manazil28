@@ -15,7 +15,7 @@ footer {
     linear-gradient(transparent, #050816 60%);
   padding-block-end: 90px;
   color: var(--soft);
-  font-size: 14px;
+  font-size: 17px;
   text-align: center;
 }
 /* The horizon. */
@@ -63,7 +63,7 @@ footer .content {
 /* The name stands inside the arch. */
 footer .logo {
   margin-block-start: max(-60px, 14px - 7vw);
-  font-size: calc(clamp(32px, 8vw, 64px) * var(--script-scale));
+  font-size: calc(clamp(35px, 8vw, 70px) * var(--script-scale));
   line-height: 1.2;
   background: linear-gradient(100deg, var(--ink), var(--accent), #b7a4f7, #f6c56b, var(--ink));
   background-size: 250% 100%;
@@ -82,7 +82,7 @@ footer .logo {
   background: #071a30cc;
   box-shadow: 0 0 24px -4px var(--accent);
   color: var(--ink);
-  font: 26px system-ui, sans-serif;
+  font: 31px system-ui, sans-serif;
   transition:
     translate 0.3s,
     box-shadow 0.3s;

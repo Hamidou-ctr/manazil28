@@ -128,7 +128,7 @@ function angleOf(date: Date): number {
       pointer-events: none;
     }
     strong {
-      font: 700 clamp(28px, 4.2vw, 52px) / 1.05 var(--title-font);
+      font: 700 clamp(33px, 4.2vw, 57px) / 1.05 var(--title-font);
       text-shadow: 0 0 24px #ffffff66;
     }
     b {
@@ -137,7 +137,7 @@ function angleOf(date: Date): number {
       margin-block: 3px;
       padding: 4px 16px;
       border-radius: 999px;
-      font-size: 15px;
+      font-size: 18px;
       line-height: 1.4;
       color: var(--deep);
     }
@@ -155,31 +155,31 @@ function angleOf(date: Date): number {
       font-style: normal;
     }
     span {
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 600;
       line-height: 1.35;
     }
     .number {
-      font-size: 13px;
+      font-size: 15px;
       color: var(--soft);
     }
     :host-context(html[lang^='fuf']) strong {
-      font-size: clamp(18px, 2.4vw, 30px);
+      font-size: clamp(21px, 2.4vw, 35px);
     }
     @media (max-width: 640px) {
       :host {
         max-width: 440px;
       }
       strong {
-        font-size: 26px;
+        font-size: 31px;
       }
       b {
         margin-block: 0;
         padding: 0 10px;
-        font-size: 12px;
+        font-size: 14px;
       }
       span {
-        font-size: 11px;
+        font-size: 13px;
       }
     }
   `,

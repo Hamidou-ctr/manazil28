@@ -5,7 +5,7 @@
 }
 .content .scroll table {
   border-spacing: 3px 6px;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 /* The weekdays float above their columns. */
@@ -64,7 +64,7 @@
   border-radius: 50%;
   background: var(--rating);
   color: var(--deep);
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1;
 }
 .content .scroll td[data-rating='unfavourable'] .cell i {
@@ -87,7 +87,7 @@
   }
   .content .scroll table {
     border-spacing: 4px 6px;
-    font-size: 17px;
+    font-size: 20px;
   }
   .content .scroll td {
     padding: 6px;
@@ -99,5 +99,34 @@
   .daytime {
     display: block;
     margin: 0 auto 2px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1399px) {
+  .content .scroll td {
+    position: relative;
+    border-radius: 22px;
+  }
+  .content .scroll td .cell {
+    flex-direction: column;
+  }
+  .content .scroll td .symbol {
+    inline-size: 46px;
+    block-size: 46px;
+  }
+  .content .scroll td .cell i {
+    position: absolute;
+    inset-block-start: 4px;
+    inset-inline-end: 4px;
+    margin: 0;
+  }
+  .content .scroll tbody th.row-name {
+    border-radius: 22px;
+    text-align: center;
+    white-space: normal;
+  }
+  .daytime {
+    display: block;
+    margin: 0 auto;
   }
 }

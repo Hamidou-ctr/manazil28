@@ -65,7 +65,7 @@ text {
 }
 .month {
   fill: var(--soft);
-  font-size: 21px;
+  font-size: 25px;
   font-weight: 600;
 }
 
@@ -104,7 +104,7 @@ text {
   stroke: url(#ring-rainbow);
 }
 .bead .number {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 700;
   fill: #101a30;
 }

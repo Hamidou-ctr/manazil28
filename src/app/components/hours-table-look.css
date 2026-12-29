@@ -5,7 +5,7 @@
 }
 .content .scroll table {
   border-spacing: 3px 6px;
-  font-size: 17px;
+  font-size: 20px;
 }
 
 /* The weekdays float above their columns. */
@@ -64,7 +64,7 @@
   border-radius: 50%;
   background: var(--rating);
   color: var(--deep);
-  font-size: 18px;
+  font-size: 21px;
   line-height: 1;
 }
 .content .scroll td[data-rating='unfavourable'] .cell i {
@@ -87,7 +87,7 @@
   }
   .content .scroll table {
     border-spacing: 4px 6px;
-    font-size: 20px;
+    font-size: 24px;
   }
   .content .scroll td {
     padding: 6px;
@@ -128,5 +128,18 @@
   .daytime {
     display: block;
     margin: 0 auto;
+  }
+}
+
+/* Phone: start and end of an hour stand below each other, so the large type fits. */
+@media (max-width: 640px) {
+  .content .scroll tbody th.row-name {
+    white-space: normal;
+  }
+  .row-name bdi span {
+    display: block;
+  }
+  .row-name bdi .dash {
+    display: none;
   }
 }

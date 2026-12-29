@@ -29,6 +29,7 @@ const FOOTER_MOONS = Array.from({ length: 28 }, (_, i) => {
   styleUrls: [
     './app.css',
     './app-footer-effects.css',
+    './app-footer-moon.css',
     './app-hero-effects.css',
     './app-hero-card.css',
   ],

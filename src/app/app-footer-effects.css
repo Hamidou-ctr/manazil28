@@ -1,4 +1,4 @@
-/* The end of the page: an arch of moons over the name, above the horizon of a planet. */
+/* The end of the page: an arch of moons over the name, above the dunes of a desert night. */
 footer {
   position: relative;
   overflow: hidden;
@@ -13,25 +13,35 @@ footer {
     radial-gradient(ellipse 35% 45% at 12% 80%, #6a2fb055, transparent 70%),
     radial-gradient(ellipse 35% 45% at 90% 75%, #b0307a40, transparent 70%),
     linear-gradient(transparent, #050816 60%);
-  padding-block-end: 90px;
+  padding-block-end: clamp(120px, 18vw, 200px);
   color: var(--soft);
-  font-size: 17px;
+  font-size: 20px;
   text-align: center;
 }
-/* The horizon. */
-footer::after {
-  content: '';
+/* The dunes lie along the bottom, one behind the other. */
+.dunes {
   position: absolute;
-  inset-block-end: -340px;
-  inset-inline: -30%;
-  block-size: 400px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 0, #14486b, #071a30 30%, #030510 60%);
-  box-shadow:
-    0 -2px 0 #9fe8f2,
-    0 -10px 40px 4px #48bed1a6,
-    0 -30px 90px 10px #6a2fb080;
+  inset-block-end: 0;
+  inset-inline: 0;
+  inline-size: 100%;
+  block-size: clamp(130px, 20vw, 230px);
   pointer-events: none;
+}
+.far {
+  fill: #3a2f63;
+  stroke: #b7a4f7;
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+.middle {
+  fill: #1d1c45;
+  stroke: #48bed1;
+  stroke-width: 1.5;
+}
+.near {
+  fill: #070a1c;
+  stroke: #f6c56b;
+  stroke-width: 1.5;
 }
 footer .content {
   position: relative;
@@ -63,7 +73,7 @@ footer .content {
 /* The name stands inside the arch. */
 footer .logo {
   margin-block-start: max(-60px, 14px - 7vw);
-  font-size: calc(clamp(35px, 8vw, 70px) * var(--script-scale));
+  font-size: calc(clamp(38px, 8vw, 76px) * var(--script-scale));
   line-height: 1.2;
   background: linear-gradient(100deg, var(--ink), var(--accent), #b7a4f7, #f6c56b, var(--ink));
   background-size: 250% 100%;
@@ -82,7 +92,7 @@ footer .logo {
   background: #071a30cc;
   box-shadow: 0 0 24px -4px var(--accent);
   color: var(--ink);
-  font: 31px system-ui, sans-serif;
+  font: 33px system-ui, sans-serif;
   transition:
     translate 0.3s,
     box-shadow 0.3s;

@@ -109,7 +109,7 @@ import { TimeService } from '../services/time.service';
       background: linear-gradient(90deg, var(--ink) 50%, var(--deep) 50%);
     }
     small {
-      font-size: 16px;
+      font-size: 19px;
       opacity: 0.75;
     }
   `,

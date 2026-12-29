@@ -132,6 +132,6 @@ div.card::before {
   .time {
     justify-self: stretch;
     align-self: stretch;
-    font-size: 30px;
+    font-size: 35px;
   }
 }

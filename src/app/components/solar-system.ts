@@ -292,7 +292,7 @@ export class SolarSystem {
 
   protected readonly view = computed(() => {
     const narrow = this.narrow();
-    const [width, height, font] = narrow ? [680, 1224, 30] : [1120, 800, 21];
+    const [width, height, font] = narrow ? [680, 1224, 35] : [1120, 800, 25];
     const [x, y] = [width / 2, height / 2];
     const orbits = BODIES.map((body) => {
       // Stretched a little, to make room for the large bodies.

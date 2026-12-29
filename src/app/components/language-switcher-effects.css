@@ -71,7 +71,7 @@ button:nth-of-type(9) {
   );
   box-shadow: 0 0 14px -3px var(--planet);
   color: #fff;
-  font: 700 20px/1 var(--title-font);
+  font: 700 24px/1 var(--title-font);
   text-shadow: 0 1px 3px #000c;
 }
 /* The ring of the planet. */
@@ -92,11 +92,11 @@ button:hover .sign::after {
   rotate: 18deg;
 }
 button[lang='ar'] .sign {
-  font-size: 32px;
+  font-size: 35px;
   padding-block-end: 9px;
 }
 .name {
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.2;
 }
 
@@ -123,5 +123,12 @@ button[aria-pressed='true'] .sign {
   }
   button {
     min-inline-size: 0;
+  }
+}
+
+/* Four in a row on a phone, so the large names have room. */
+@media (max-width: 640px) {
+  :host {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

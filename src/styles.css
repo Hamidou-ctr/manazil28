@@ -43,7 +43,7 @@
   --title-font: 'Elsie', 'Reem Kufi', 'Readex Pro', 'Noto Sans Adlam', serif;
   /* For large headings. Tangerine is small, so its sizes are multiplied. */
   --script-font: 'Tangerine', var(--title-font);
-  --script-scale: 1.5;
+  --script-scale: 1.65;
 }
 /* Tangerine lacks Arabic, Turkish and Adlam letters. */
 html:is([lang^='ar'], [lang^='tr'], [lang*='Adlm']) {
@@ -239,7 +239,7 @@ app-root[data-hour] app-hours-table .scroll tr:has(td.current) th.row-name {
 body {
   margin: 0;
   color: var(--ink);
-  font: 19px / 1.6 var(--body-font);
+  font: 22px / 1.6 var(--body-font);
   /* Elsie would join letters such as s and t into ornaments. */
   font-variant-ligatures: no-common-ligatures no-discretionary-ligatures no-historical-ligatures;
   overflow-x: clip;
@@ -253,10 +253,10 @@ h2 {
   text-wrap: balance;
 }
 h1 {
-  font-size: calc(clamp(35px, 5vw, 57px) * var(--script-scale));
+  font-size: calc(clamp(38px, 5vw, 62px) * var(--script-scale));
 }
 h2 {
-  font-size: calc(clamp(33px, 4vw, 44px) * var(--script-scale));
+  font-size: calc(clamp(36px, 4vw, 48px) * var(--script-scale));
 }
 p {
   margin: 0;
@@ -302,11 +302,11 @@ input {
 label {
   display: grid;
   gap: 4px;
-  font-size: 17px;
+  font-size: 20px;
   color: var(--soft);
 }
 label input {
-  font-size: 19px;
+  font-size: 22px;
   color: var(--ink);
 }
 :focus-visible {

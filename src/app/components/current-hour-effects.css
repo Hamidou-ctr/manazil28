@@ -45,7 +45,7 @@ p.card {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
 }
 .head span {
@@ -58,7 +58,7 @@ p.card {
   text-transform: uppercase;
 }
 .time {
-  font: 700 clamp(26px, 5vw, 62px) / 1.1 var(--title-font);
+  font: 700 clamp(31px, 5vw, 67px) / 1.1 var(--title-font);
   font-variant-numeric: tabular-nums;
 }
 .from {
@@ -71,7 +71,7 @@ p.card {
 }
 small {
   display: block;
-  font: 600 17px var(--body-font);
+  font: 600 20px var(--body-font);
 }
 
 /* The ring around the planet fills with the hour. */
@@ -108,7 +108,7 @@ small {
 }
 strong {
   inline-size: 100%;
-  font: 700 calc(clamp(44px, 7vw, 88px) * var(--script-scale)) / 1.05 var(--script-font);
+  font: 700 calc(clamp(48px, 7vw, 95px) * var(--script-scale)) / 1.05 var(--script-font);
   overflow-wrap: anywhere;
 }
 .rating,
@@ -143,7 +143,7 @@ li {
   border-block-end: 5px solid var(--rating);
   background: #071022d9;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
 }
 li img {

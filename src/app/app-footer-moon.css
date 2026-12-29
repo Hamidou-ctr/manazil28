@@ -1,0 +1,41 @@
+/* A large crescent stands behind the name, and the note sits on a pane of glass. */
+footer .logo {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 20px;
+}
+footer .content::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: max(2%, 50% - 490px);
+  inline-size: clamp(56px, 11vw, 110px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset -22px 10px 0 -2px #ffe9a8;
+  rotate: -18deg;
+  filter: drop-shadow(0 0 18px #ffd36b);
+  animation: sway 6s ease-in-out infinite alternate;
+}
+footer p {
+  padding: 10px 26px;
+  border: 1px solid #9fcdf544;
+  border-radius: 999px;
+  background: #0b1430b3;
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  footer .content::before {
+    inset-block-start: -6px;
+    box-shadow: inset -12px 6px 0 -1px #ffe9a8;
+  }
+  footer p {
+    border-radius: 22px;
+  }
+}
+@keyframes sway {
+  to {
+    rotate: 6deg;
+    translate: 0 -10px;
+  }
+}

@@ -4,7 +4,7 @@
   justify-self: center;
   inline-size: min(100%, 340px);
   color: #f6c56b;
-  font-size: 24px;
+  font-size: 28px;
   text-shadow: 0 0 14px #f6c56b;
   background:
     linear-gradient(90deg, transparent, var(--accent)) left / 40% 2px no-repeat,
@@ -51,7 +51,7 @@
   letter-spacing: 0.1em;
 }
 .leaf b {
-  font: 900 56px/1.35 var(--title-font);
+  font: 900 60px/1.35 var(--title-font);
 }
 .today-head .weekday {
   letter-spacing: 0.3em;

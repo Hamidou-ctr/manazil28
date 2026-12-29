@@ -214,7 +214,10 @@ app-root[data-hour='ambivalent'] {
   --on-hour: var(--on-accent);
   --hour-glow: var(--mixed-4);
 }
-app-root[data-hour] button[aria-pressed='true']:not(.period) {
+app-root[data-hour] button[aria-pressed='true']:not(.period),
+app-root[data-hour] .date-card .controls button.now,
+/* Today's heading in the table of the planetary hours. */
+app-root[data-hour] app-hours-table .scroll tr.section th.today {
   border-color: transparent;
   background: var(--hour);
   color: var(--on-hour);

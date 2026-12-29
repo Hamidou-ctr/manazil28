@@ -1,4 +1,4 @@
-/* The end of the page: a small solar system around the name. */
+/* The end of the page. */
 footer {
   position: relative;
   overflow: hidden;
@@ -21,52 +21,6 @@ footer .content {
   display: grid;
   justify-items: center;
   gap: 18px;
-}
-
-.system {
-  --radius: clamp(120px, 34vw, 180px);
-  display: grid;
-  place-items: center;
-  inline-size: calc(var(--radius) * 2 + 64px);
-  aspect-ratio: 1;
-  max-inline-size: 100%;
-}
-.system > * {
-  grid-area: 1 / 1;
-}
-/* The path the planets follow, and a second, dotted one inside it. */
-.system::before,
-.system::after {
-  content: '';
-  grid-area: 1 / 1;
-  inline-size: calc(var(--radius) * 2);
-  aspect-ratio: 1;
-  border: 1px solid #9fcdf555;
-  border-radius: 50%;
-  box-shadow: 0 0 40px -12px var(--accent) inset;
-}
-.system::after {
-  inline-size: calc(var(--radius) * 1.45);
-  border: 2px dashed #9fcdf533;
-  box-shadow: none;
-  animation: turn 60s linear infinite reverse;
-}
-
-/* Each arm points from the middle to one planet and turns around the name. */
-.arm {
-  --angle: calc(var(--i) * 360deg / 7);
-  display: grid;
-  place-items: center;
-  rotate: var(--angle);
-  animation: orbit 40s linear infinite;
-}
-/* The picture turns the other way round, so it stays upright. */
-.arm img {
-  display: block;
-  inline-size: 50px;
-  translate: 0 calc(var(--radius) * -1);
-  rotate: calc(var(--angle) * -1);
-  animation: upright 40s linear infinite;
 }
 
 footer .logo {
@@ -101,21 +55,6 @@ footer .logo {
   animation: lift 1.4s ease-in-out infinite;
 }
 
-@keyframes orbit {
-  to {
-    rotate: calc(var(--angle) + 360deg);
-  }
-}
-@keyframes upright {
-  to {
-    rotate: calc(var(--angle) * -1 - 360deg);
-  }
-}
-@keyframes turn {
-  to {
-    rotate: 360deg;
-  }
-}
 @keyframes wander {
   to {
     background-position: -250% 0;

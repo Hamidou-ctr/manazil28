@@ -23,7 +23,6 @@ export class App {
   protected readonly texts = this.languageService.texts;
   protected readonly timeService = inject(TimeService);
   /** In the order of the days of the week, Sunday first. */
-  protected readonly planets = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn'];
 
   /** Colours the active buttons like the card of the current hour. */
   protected readonly hourRating = computed(() => {

@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { Planet } from '../data/translations';
 import { LanguageService } from '../services/language.service';
+import { TimeService } from '../services/time.service';
 
 interface Body {
   id: string;
@@ -21,17 +22,64 @@ interface Body {
   /** Seconds for one orbit, and where on the orbit the body starts (0 to 1). */
   seconds: number;
   start: number;
+  /** Colour of the tail. */
+  color: string;
 }
 
 const BODIES: Body[] = [
-  { id: 'mercury', name: 'mercury', long: 110, short: 78, size: 26, seconds: 12, start: 0.1 },
-  { id: 'venus', name: 'venus', long: 155, short: 107, size: 36, seconds: 18, start: 0.55 },
-  { id: 'earth', long: 205, short: 137, size: 40, seconds: 26, start: 0.82 },
-  { id: 'mars', name: 'mars', long: 255, short: 166, size: 30, seconds: 36, start: 0.3 },
-  { id: 'jupiter', name: 'jupiter', long: 320, short: 200, size: 70, seconds: 60, start: 0.68 },
-  { id: 'saturn', name: 'saturn', long: 390, short: 234, size: 86, seconds: 85, start: 0.05 },
-  { id: 'uranus', long: 440, short: 262, size: 48, seconds: 110, start: 0.45 },
-  { id: 'neptune', long: 478, short: 284, size: 46, seconds: 140, start: 0.9 },
+  {
+    id: 'mercury',
+    name: 'mercury',
+    long: 110,
+    short: 78,
+    size: 26,
+    seconds: 12,
+    start: 0.1,
+    color: '#d5cabd',
+  },
+  {
+    id: 'venus',
+    name: 'venus',
+    long: 155,
+    short: 107,
+    size: 36,
+    seconds: 18,
+    start: 0.55,
+    color: '#f6c56b',
+  },
+  { id: 'earth', long: 205, short: 137, size: 40, seconds: 26, start: 0.82, color: '#6ec1ff' },
+  {
+    id: 'mars',
+    name: 'mars',
+    long: 255,
+    short: 166,
+    size: 30,
+    seconds: 36,
+    start: 0.3,
+    color: '#ff7a48',
+  },
+  {
+    id: 'jupiter',
+    name: 'jupiter',
+    long: 320,
+    short: 200,
+    size: 70,
+    seconds: 60,
+    start: 0.68,
+    color: '#e9b98a',
+  },
+  {
+    id: 'saturn',
+    name: 'saturn',
+    long: 390,
+    short: 234,
+    size: 86,
+    seconds: 85,
+    start: 0.05,
+    color: '#f7e2a0',
+  },
+  { id: 'uranus', long: 440, short: 262, size: 48, seconds: 110, start: 0.45, color: '#a8eef2' },
+  { id: 'neptune', long: 478, short: 284, size: 46, seconds: 140, start: 0.9, color: '#6f9dff' },
 ];
 
 function media(query: string): boolean {
@@ -44,8 +92,47 @@ function media(query: string): boolean {
   template: `
     <div class="content" aria-hidden="true">
       <svg #sky [attr.viewBox]="view().box" [style.font-size.px]="view().font">
+        @for (star of view().stars; track $index) {
+          <circle
+            class="star"
+            [attr.cx]="star.x"
+            [attr.cy]="star.y"
+            [attr.r]="star.r"
+            [style.animation-delay.s]="star.delay"
+          />
+        }
+        @for (comet of view().comets; track $index) {
+          <g [class]="$index ? 'comet late' : 'comet'">
+            <path [attr.d]="comet + 'l60 30'" stroke-width="1.5" opacity="0.35" />
+            <path [attr.d]="comet + 'm25 12l35 18'" stroke-width="3" opacity="0.7" />
+            <path [attr.d]="comet + 'm60 30l1 0'" stroke-width="7" />
+          </g>
+        }
+        <ellipse
+          class="belt"
+          [attr.cx]="view().x"
+          [attr.cy]="view().y"
+          [attr.rx]="view().belt[0]"
+          [attr.ry]="view().belt[1]"
+        />
+        <ellipse
+          class="belt fine"
+          [attr.cx]="view().x"
+          [attr.cy]="view().y"
+          [attr.rx]="view().belt[0] + 8"
+          [attr.ry]="view().belt[1] + 6"
+        />
         @for (orbit of view().orbits; track orbit.id) {
           <path class="orbit" [attr.d]="orbit.path" />
+          <path class="trail" [style.color]="orbit.color" [attr.d]="orbit.path" pathLength="1000">
+            <animate
+              attributeName="stroke-dashoffset"
+              from="90"
+              to="-910"
+              [attr.dur]="orbit.seconds + 's'"
+              repeatCount="indefinite"
+            />
+          </path>
         }
         <image
           href="planets/sun.svg"
@@ -54,6 +141,9 @@ function media(query: string): boolean {
           width="150"
           height="150"
         />
+        @if (current() === 'sun') {
+          <circle class="now" [attr.cx]="view().x" [attr.cy]="view().y" r="62" />
+        }
         @for (body of view().orbits; track body.id) {
           <g>
             <image
@@ -63,18 +153,22 @@ function media(query: string): boolean {
               [attr.width]="body.size"
               [attr.height]="body.size"
             />
+            @if (current() === body.id) {
+              <circle class="now" [attr.r]="body.size / 2 + 4" />
+            }
             @if (body.name) {
               <text [attr.y]="body.size / 2 + view().font * 0.8">
                 {{ texts().planets[body.name] }}
               </text>
             }
             @if (body.id === 'earth') {
+              @if (current() === 'moon') {
+                <circle class="now" r="14">
+                  <animateMotion dur="5s" repeatCount="indefinite" [attr.path]="moonPath" />
+                </circle>
+              }
               <image href="planets/moon.svg" x="-9" y="-9" width="18" height="18">
-                <animateMotion
-                  dur="5s"
-                  repeatCount="indefinite"
-                  path="M30 0A30 30 0 1 1 -30 0A30 30 0 1 1 30 0"
-                />
+                <animateMotion dur="5s" repeatCount="indefinite" [attr.path]="moonPath" />
               </image>
             }
             <animateMotion
@@ -87,6 +181,7 @@ function media(query: string): boolean {
       </svg>
     </div>
   `,
+  styleUrl: './solar-system-effects.css',
   styles: `
     :host {
       display: block;
@@ -96,12 +191,11 @@ function media(query: string): boolean {
       inline-size: 100%;
       border: 1px solid #1d4450;
       border-radius: 28px;
-      background: radial-gradient(circle, #1b2350, #0a0f2a 60%, #050816);
     }
     .orbit {
       fill: none;
       stroke: #9fcdf5;
-      stroke-opacity: 0.3;
+      stroke-opacity: 0.22;
     }
     text {
       fill: var(--ink);
@@ -115,6 +209,9 @@ function media(query: string): boolean {
 })
 export class SolarSystem {
   protected readonly texts = inject(LanguageService).texts;
+  private readonly timeService = inject(TimeService);
+  protected readonly current = computed(() => this.timeService.currentHour()?.planet);
+  protected readonly moonPath = 'M30 0A30 30 0 1 1 -30 0A30 30 0 1 1 30 0';
   private readonly sky = viewChild.required<ElementRef<SVGSVGElement>>('sky');
   /** On narrow screens the orbits stand upright, so the planets stay large enough. */
   private readonly narrow = signal(media('(max-width: 640px)'));
@@ -132,7 +229,16 @@ export class SolarSystem {
       const path = `M${x + dx} ${y + dy}${half} ${x - dx} ${y - dy}${half} ${x + dx} ${y + dy}`;
       return { ...body, size: narrow ? body.size * 1.2 : body.size, path };
     });
-    return { box: `0 0 ${width} ${height}`, font, x, y, orbits };
+    // Scattered evenly, but the same on every visit.
+    const stars = Array.from({ length: 110 }, (_, i) => ({
+      x: (i * 379 + 53) % width,
+      y: (i * i * 131 + i * 29) % height,
+      r: i % 9 === 0 ? 2.2 : 0.6 + (i % 3) * 0.3,
+      delay: -(i % 13) / 3,
+    }));
+    const comets = [`M${width * 0.04} ${height * 0.06}`, `M${width * 0.45} ${height * 0.62}`];
+    const belt = narrow ? [184, 288] : [288, 184];
+    return { box: `0 0 ${width} ${height}`, font, x, y, orbits, stars, comets, belt };
   });
 
   constructor() {

@@ -1,0 +1,107 @@
+/* Deep space: coloured clouds behind the orbits. */
+svg {
+  background:
+    radial-gradient(ellipse 45% 35% at 18% 22%, #6a2fb055, transparent),
+    radial-gradient(ellipse 50% 40% at 84% 78%, #1479b055, transparent),
+    radial-gradient(ellipse 30% 25% at 80% 15%, #b0307a3d, transparent),
+    radial-gradient(circle, #232c66, #0a0f2a 55%, #03040f);
+  box-shadow:
+    0 0 50px #48bed140,
+    inset 0 0 60px #48bed126;
+}
+.star {
+  fill: #fff;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.15;
+  }
+}
+
+.comet {
+  stroke-linecap: round;
+  stroke: #bfeaff;
+  animation: fly 9s linear infinite;
+  opacity: 0;
+}
+.comet.late {
+  animation-delay: 4.5s;
+}
+@keyframes fly {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  28% {
+    translate: 520px 260px;
+    opacity: 0;
+  }
+  100% {
+    translate: 520px 260px;
+    opacity: 0;
+  }
+}
+
+/* The rocks between Mars and Jupiter drift around the sun. */
+.belt {
+  fill: none;
+  stroke: #c9b79a;
+  stroke-linecap: round;
+  stroke-width: 3.5px;
+  stroke-dasharray: 0.1 11 0.1 7 0.1 17;
+  opacity: 0.6;
+  animation: drift 6s linear infinite;
+}
+.belt.fine {
+  stroke-width: 2px;
+  stroke-dasharray: 0.1 5 0.1 13;
+  animation-duration: 4s;
+}
+@keyframes drift {
+  to {
+    stroke-dashoffset: -105.6px;
+  }
+}
+.belt.fine {
+  animation-name: drift-fine;
+}
+@keyframes drift-fine {
+  to {
+    stroke-dashoffset: -72.8px;
+  }
+}
+
+/* The glowing tail each planet draws behind it. */
+.trail {
+  fill: none;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-dasharray: 90 910;
+  filter: drop-shadow(0 0 4px currentColor);
+  stroke: currentColor;
+  opacity: 0.85;
+}
+
+/* Marks the planet of the current hour. */
+.now {
+  fill: none;
+  stroke: #fff3a0;
+  stroke-width: 3px;
+  filter: drop-shadow(0 0 6px #ffd43b);
+  animation: pulse 1.4s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pulse {
+  from {
+    scale: 0.9;
+  }
+  to {
+    scale: 1.35;
+    opacity: 0;
+  }
+}

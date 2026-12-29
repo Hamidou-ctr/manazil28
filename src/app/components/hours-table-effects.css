@@ -1,10 +1,38 @@
 /* Effects for the planetary hours table. --rating is the colour of a cell's meaning. */
-.scroll {
-  border-color: transparent;
+.content .scroll {
+  position: relative;
+  border: 2px solid transparent;
   background:
-    linear-gradient(#0a2430f2, #081c26f2) padding-box,
-    linear-gradient(135deg, var(--accent), #5b808833 30%, #5b808833 70%, #b7a4f7) border-box;
-  box-shadow: 0 0 50px -20px var(--accent);
+    radial-gradient(ellipse 45% 30% at 15% 8%, #6a2fb04d, transparent) padding-box,
+    radial-gradient(ellipse 50% 35% at 90% 60%, #1479b04d, transparent) padding-box,
+    radial-gradient(ellipse 45% 30% at 30% 95%, #b0307a33, transparent) padding-box,
+    linear-gradient(#0c1634f7, #070d20f7) padding-box,
+    linear-gradient(115deg, var(--accent), #b7a4f7, #f6c56b, #ff7aa8, var(--accent)) border-box;
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    300% 100%;
+  box-shadow: 0 0 60px -18px var(--accent);
+  animation: flow 9s linear infinite;
+}
+tbody .row-name {
+  background: #0b1330;
+}
+tr.section th.today {
+  background: linear-gradient(120deg, var(--ink), #ffe9a8, var(--accent));
+  box-shadow: 0 -4px 22px -4px #ffe9a8;
+}
+
+/* The time of the current hour lights up. */
+tr:has(td.current) .row-name {
+  color: var(--deep);
+  background: linear-gradient(120deg, var(--accent), #b7a4f7);
+  box-shadow: 0 0 18px -2px var(--accent);
+}
+tr:has(td.current) .suffix {
+  color: inherit;
 }
 
 /* A soft band behind today's column. */
@@ -12,8 +40,20 @@ td.today-column {
   box-shadow: inset 0 0 0 1px #f6f0e159;
 }
 
+/* Each planet glows in the colour of its meaning. */
 .cell .symbol {
-  filter: drop-shadow(0 0 4px #f6f0e166);
+  filter: drop-shadow(0 0 5px var(--rating));
+  transition: scale 0.25s;
+}
+td:hover .symbol {
+  scale: 1.35;
+}
+td.current .symbol {
+  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px #fff);
+  animation: hop 1.6s ease-in-out infinite alternate;
+}
+td {
+  border: 1px solid color-mix(in srgb, var(--rating) 28%, transparent);
 }
 
 /* The cell under the mouse lifts, its row is brightened. */
@@ -54,6 +94,21 @@ td.current::after {
   animation: shine 4s ease-in-out infinite;
 }
 
+@keyframes flow {
+  to {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      -300% 0;
+  }
+}
+@keyframes hop {
+  to {
+    scale: 1.2;
+  }
+}
 @keyframes appear {
   from {
     opacity: 0;

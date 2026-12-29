@@ -52,10 +52,16 @@ function angleOf(date: Date): number {
       </defs>
 
       <circle class="orbit" r="300" />
+      <!-- A comet with a fading tail circles the ring. -->
+      <g class="comet">
+        <path d="M-118 -275.8A300 300 0 0 1 0 -300" />
+        <circle cy="-300" r="4.5" />
+      </g>
 
       @for (segment of segments(); track segment.index) {
         <g
           class="segment"
+          [style.animation-delay.ms]="segment.index * 35"
           [class.selected]="segment.selected"
           (click)="timeService.selectPeriod(segment.index)"
         >
@@ -73,6 +79,8 @@ function angleOf(date: Date): number {
 
       <circle class="today" r="7" [attr.cx]="today().x" [attr.cy]="today().y" />
 
+      <circle class="halo" r="196" />
+      <circle class="halo late" r="196" />
       <circle
         class="moon"
         r="186"
@@ -287,6 +295,78 @@ function angleOf(date: Date): number {
     }
     b[data-rating='unfavourable'] {
       color: var(--on-bad);
+    }
+    .orbit,
+    .inner-line {
+      animation: turn 90s linear infinite;
+    }
+    .inner-line {
+      animation-direction: reverse;
+      stroke: #ffffff40;
+    }
+    .comet {
+      animation: turn 24s linear infinite;
+      pointer-events: none;
+    }
+    .comet path {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 40 6 30 8 20 10 10 200;
+      opacity: 0.5;
+    }
+    .comet circle {
+      fill: var(--ink);
+      filter: drop-shadow(0 0 8px var(--accent));
+    }
+    .segment {
+      animation: appear 0.6s ease-out both;
+    }
+    .moon {
+      stroke: #ffffff4d;
+      stroke-width: 2;
+      filter: drop-shadow(0 0 30px var(--rating)) drop-shadow(0 0 8px #ffffff33);
+    }
+    .halo {
+      fill: none;
+      stroke: #f6f0e1;
+      stroke-width: 1.5;
+      opacity: 0;
+      pointer-events: none;
+      animation: pulse 4s ease-out infinite;
+    }
+    .halo.late {
+      animation-delay: 2s;
+    }
+    @keyframes turn {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @keyframes appear {
+      from {
+        opacity: 0;
+      }
+    }
+    @keyframes pulse {
+      from {
+        opacity: 0.45;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 0;
+        transform: scale(1.08);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit,
+      .inner-line,
+      .comet,
+      .segment,
+      .halo {
+        animation: none;
+      }
     }
   `,
 })

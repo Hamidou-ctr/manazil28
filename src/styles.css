@@ -18,11 +18,11 @@
   --on-accent: #04222a;
   /* "Mixed" shows many colours at once, so it is not mistaken for a colour of its own. */
   /* The colour for "unfavourable", with a lighter and a darker shade for gradients. */
-  --bad: #4a0808;
-  --bad-light: #160404;
+  --bad: #b90c0c;
+  --bad-light: #6a3535;
   /* Text on the dark red. */
   --on-bad: #fff;
-  --bad-shade: #290707;
+  --bad-shade: #aa0b0b;
   /* The colours for "mixed": change them here and the whole page follows. */
   --mixed-1: #b7a4f7;
   --mixed-2: #f4a6d7;

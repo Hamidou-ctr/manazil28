@@ -1,0 +1,66 @@
+/* A glowing frame around deep space. */
+.content svg {
+  border: 2px solid #b7a4f766;
+  border-radius: 44px;
+  box-shadow:
+    0 0 70px -10px #6a5cff80,
+    inset 0 0 90px #48bed133;
+}
+
+/* Every orbit has the colour of its planet. */
+.content .orbit {
+  stroke-width: 1.6px;
+  stroke-opacity: 0.38;
+}
+
+.corona {
+  fill: url(#corona);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 4s ease-in-out infinite alternate;
+}
+.rays {
+  fill: none;
+  stroke: #ffd36b;
+  stroke-width: 26px;
+  stroke-dasharray: 3 24;
+  opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 60s linear infinite;
+}
+.rays.back {
+  stroke-width: 44px;
+  stroke-dasharray: 2 40;
+  opacity: 0.16;
+  animation: spin 90s linear infinite reverse;
+}
+
+.content svg text {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  stroke-width: 5px;
+}
+/* The day of the year in a golden capsule under the earth. */
+.day-back {
+  fill: #ffd36b;
+  filter: drop-shadow(0 0 6px #ffb13b);
+}
+.content svg text.day {
+  fill: #1a1204;
+  stroke: none;
+}
+.content svg text.month {
+  fill: #ffe7a8;
+}
+
+@keyframes breathe {
+  to {
+    scale: 1.14;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}

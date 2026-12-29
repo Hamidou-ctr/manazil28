@@ -97,6 +97,32 @@ function media(query: string): boolean {
   template: `
     <div class="content">
       <svg aria-hidden="true" #sky [attr.viewBox]="view().box" [style.font-size.px]="view().font">
+        <defs>
+          @for (body of view().orbits; track body.id) {
+            <radialGradient [attr.id]="'halo-' + body.id">
+              <stop offset="35%" [attr.stop-color]="body.color" stop-opacity="0.55" />
+              <stop offset="100%" [attr.stop-color]="body.color" stop-opacity="0" />
+            </radialGradient>
+          }
+          <radialGradient id="corona">
+            <stop offset="30%" stop-color="#fff2b0" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="#ffb13b" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#ff5a1f" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="milk">
+            <stop offset="0%" stop-color="#cfd8ff" stop-opacity="0.22" />
+            <stop offset="55%" stop-color="#9a7ce8" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#9a7ce8" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse
+          fill="url(#milk)"
+          [attr.cx]="view().x"
+          [attr.cy]="view().y"
+          [attr.rx]="view().x * 1.35"
+          [attr.ry]="view().x * 0.34"
+          [attr.transform]="'rotate(-28 ' + view().x + ' ' + view().y + ')'"
+        />
         @for (star of view().stars; track $index) {
           <circle
             class="star"
@@ -128,7 +154,7 @@ function media(query: string): boolean {
           [attr.ry]="view().belt[1] + 6"
         />
         @for (orbit of view().orbits; track orbit.id) {
-          <path class="orbit" [attr.d]="orbit.path" />
+          <path class="orbit" [style.stroke]="orbit.color" [attr.d]="orbit.path" />
           <path class="trail" [style.color]="orbit.color" [attr.d]="orbit.path" pathLength="1000">
             <animate
               attributeName="stroke-dashoffset"
@@ -143,6 +169,9 @@ function media(query: string): boolean {
         @for (month of months(); track $index) {
           <text class="month" [attr.x]="month.x" [attr.y]="month.y">{{ month.name }}</text>
         }
+        <circle class="corona" [attr.cx]="view().x" [attr.cy]="view().y" r="160" />
+        <circle class="rays" [attr.cx]="view().x" [attr.cy]="view().y" r="104" />
+        <circle class="rays back" [attr.cx]="view().x" [attr.cy]="view().y" r="124" />
         <image
           href="planets/hd/sun.svg"
           [attr.x]="view().x - 100"
@@ -158,6 +187,7 @@ function media(query: string): boolean {
         }
         @for (body of view().orbits; track body.id) {
           <g>
+            <circle [attr.r]="body.size * 0.95" [attr.fill]="'url(#halo-' + body.id + ')'" />
             <image
               [attr.href]="'planets/hd/' + body.id + '.svg'"
               [attr.x]="-body.size / 2"
@@ -170,9 +200,6 @@ function media(query: string): boolean {
             }
             <text [attr.y]="body.size / 2 + view().font * 0.8">{{ name(texts(), body.id) }}</text>
             @if (body.id === 'earth') {
-              <text class="day" [attr.y]="body.size / 2 + view().font * 1.9">
-                {{ earthDay() }}
-              </text>
               @if (current() === 'moon') {
                 <circle class="now" r="20">
                   <animateMotion dur="9s" repeatCount="indefinite" [attr.path]="moonPath" />
@@ -185,6 +212,17 @@ function media(query: string): boolean {
                 </text>
                 <animateMotion dur="9s" repeatCount="indefinite" [attr.path]="moonPath" />
               </g>
+              <rect
+                class="day-back"
+                x="-28"
+                [attr.y]="body.size / 2 + view().font * 1.25"
+                width="56"
+                [attr.height]="view().font * 1.05"
+                [attr.rx]="view().font * 0.52"
+              />
+              <text class="day" [attr.y]="body.size / 2 + view().font * 2.05">
+                {{ earthDay() }}
+              </text>
             }
             <animateMotion
               [attr.dur]="body.seconds + 's'"
@@ -196,7 +234,7 @@ function media(query: string): boolean {
       </svg>
     </div>
   `,
-  styleUrl: './solar-system-effects.css',
+  styleUrls: ['./solar-system-effects.css', './solar-system-look.css'],
   styles: `
     :host {
       display: block;

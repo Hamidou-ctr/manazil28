@@ -219,30 +219,6 @@ function media(query: string): boolean {
           </g>
         </g>
       </svg>
-
-      <div class="year">
-        <button
-          type="button"
-          class="play"
-          [attr.aria-label]="texts().spaceNames.earth"
-          [attr.aria-pressed]="playing()"
-          (click)="playing.set(!playing())"
-        >
-          {{ playing() ? '❚❚' : '▶' }}
-        </button>
-        <output>{{ earth().label }}</output>
-        <input
-          #slider
-          type="range"
-          min="0"
-          [max]="earth().days - 1"
-          [value]="earth().day"
-          [attr.aria-label]="texts().dateLabel"
-          [attr.aria-valuetext]="earth().label"
-          (input)="choose(+slider.value)"
-        />
-        <button type="button" (click)="today()">{{ texts().today }}</button>
-      </div>
     </div>
   `,
   styleUrl: './solar-system-effects.css',
@@ -289,27 +265,6 @@ function media(query: string): boolean {
     .earth {
       cursor: grab;
       touch-action: none;
-    }
-    .year {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      padding: 14px 8px 0;
-    }
-    .play {
-      inline-size: 46px;
-      padding: 0;
-      border-radius: 50%;
-    }
-    output {
-      min-inline-size: 11em;
-      font: 700 22px var(--title-font);
-    }
-    input {
-      flex: 1 1 220px;
-      min-inline-size: 0;
-      accent-color: var(--accent);
     }
     text {
       fill: var(--ink);
@@ -371,17 +326,12 @@ export class SolarSystem {
     const angle = (day / days) * 2 * Math.PI;
     const ex = x + rx * Math.sin(angle);
     const ey = y - ry * Math.cos(angle);
-    const month = Number(date.slice(5, 7)) - 1;
-    const dayOfMonth = Number(date.slice(8));
     return {
       seconds,
       loop: path,
       x: ex,
       y: ey,
       size,
-      day,
-      days,
-      label: `${this.languageService.formatDayAndMonth(new Date(year, month, dayOfMonth))} ${year}`,
       orbit: `M${x} ${y - ry}A${rx} ${ry} 0 1 1 ${x} ${y + ry}A${rx} ${ry} 0 1 1 ${x} ${y - ry}`,
       passed: `M${x} ${y - ry}A${rx} ${ry} 0 ${day * 2 > days ? 1 : 0} 1 ${ex} ${ey}`,
     };
@@ -408,11 +358,6 @@ export class SolarSystem {
     computation: (_, previous) =>
       previous === undefined && !media('(prefers-reduced-motion: reduce)'),
   });
-
-  protected today(): void {
-    this.playing.set(false);
-    this.timeService.selectToday();
-  }
 
   private radii(long: number, short: number): [number, number] {
     return this.narrow() ? [short, long * 1.07] : [long, short * 1.14];

@@ -206,7 +206,7 @@ import { TimeService } from '../services/time.service';
     }
     th,
     td {
-      padding: 8px 10px;
+      padding: 6px;
       text-align: start;
       white-space: nowrap;
       border-radius: 10px;
@@ -217,11 +217,11 @@ import { TimeService } from '../services/time.service';
     .cell {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 5px;
     }
     .symbol {
-      inline-size: 1.6em;
-      block-size: 1.6em;
+      inline-size: 2.2em;
+      block-size: 2.2em;
     }
     .cell i {
       margin-inline-start: auto;

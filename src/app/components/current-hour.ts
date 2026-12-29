@@ -85,7 +85,7 @@ import { TimeService } from '../services/time.service';
     .symbol {
       display: grid;
       place-items: center;
-      inline-size: clamp(72px, 10vw, 112px);
+      inline-size: clamp(100px, 15vw, 170px);
       aspect-ratio: 1;
       border-radius: 50%;
       background: radial-gradient(circle, #1b4d5c, var(--deep) 75%);
@@ -162,6 +162,7 @@ import { TimeService } from '../services/time.service';
     .next {
       justify-self: end;
       display: flex;
+      align-items: center;
       gap: 8px;
       font-size: 15px;
       font-weight: 600;
@@ -309,11 +310,10 @@ import { TimeService } from '../services/time.service';
       }
     }
     .symbol img {
-      inline-size: 80%;
+      inline-size: 90%;
     }
     .mini {
-      inline-size: 22px;
-      block-size: 22px;
+      inline-size: 32px;
     }
   `,
   host: { class: 'band' },

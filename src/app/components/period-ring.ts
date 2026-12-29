@@ -6,92 +6,95 @@ import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
 const STEP = (2 * Math.PI) / STAR_PERIODS.length;
-const GAP = 0.014;
 
 function point(radius: number, angle: number): string {
   return `${(radius * Math.sin(angle)).toFixed(1)} ${(-radius * Math.cos(angle)).toFixed(1)}`;
 }
 
-/** SVG path for a ring segment between two radii and two angles. */
-function segmentPath(outer: number, inner: number, from: number, to: number): string {
-  return (
-    `M${point(outer, from)}A${outer} ${outer} 0 0 1 ${point(outer, to)}` +
-    `L${point(inner, to)}A${inner} ${inner} 0 0 0 ${point(inner, from)}Z`
-  );
-}
-
-/** Where a date sits on the ring. Every period has the same width, whatever its length in days. */
+/** Where a date sits on the wheel. Every period has the same width, whatever its length in days. */
 function angleOf(date: Date): number {
   return (findPeriodIndex(date) + periodProgress(date)) * STEP;
 }
 
+/** The wheel of the 28 periods: one little moon for each, and the chosen one large in the middle. */
 @Component({
   selector: 'app-period-ring',
   template: `
-    <svg viewBox="-340 -340 680 680" aria-hidden="true" [attr.data-rating]="rating()">
+    <svg viewBox="-345 -345 690 690" aria-hidden="true" [attr.data-rating]="rating()">
       <defs>
-        <radialGradient id="ring-moon" cx="38%" cy="32%" r="75%">
-          <stop class="light" offset="0" />
-          <stop class="middle" offset="0.6" />
-          <stop class="shade" offset="1" />
+        <radialGradient id="ring-light" cx="35%" cy="30%" r="75%">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset="0.6" stop-color="#f3ead2" />
+          <stop offset="1" stop-color="#b9ad8e" />
         </radialGradient>
-        <linearGradient id="ring-mixed" x1="0" y1="0" x2="1" y2="1">
+        <radialGradient id="ring-dark" cx="35%" cy="30%" r="75%">
+          <stop offset="0" stop-color="#34405f" />
+          <stop offset="1" stop-color="#070b18" />
+        </radialGradient>
+        <linearGradient id="ring-rainbow" x1="0" y1="0" x2="1" y2="1">
           <stop class="mixed-1" offset="0" />
           <stop class="mixed-2" offset="0.3" />
           <stop class="mixed-3" offset="0.55" />
           <stop class="mixed-4" offset="0.78" />
           <stop class="mixed-5" offset="1" />
         </linearGradient>
+        <radialGradient id="ring-cloud">
+          <stop class="cloud" offset="0.35" stop-opacity="0.45" />
+          <stop class="cloud" offset="1" stop-opacity="0" />
+        </radialGradient>
       </defs>
 
-      <circle class="orbit" r="300" />
-      <!-- A comet with a fading tail circles the ring. -->
-      <g class="comet">
-        <path d="M-118 -275.8A300 300 0 0 1 0 -300" />
-        <circle cy="-300" r="4.5" />
-      </g>
-
-      @for (segment of segments(); track segment.index) {
-        <g
-          class="segment"
-          [style.animation-delay.ms]="segment.index * 35"
-          [class.selected]="segment.selected"
-          (click)="timeService.selectPeriod(segment.index)"
-        >
-          <path [attr.d]="segment.path" [class]="segment.color" />
-          @if (segment.color === 'mixed') {
-            <path class="half" [attr.d]="segment.halfPath" />
-          }
-        </g>
-      }
+      <circle r="300" fill="url(#ring-cloud)" />
+      <circle class="track" r="258" />
+      <circle class="track fine" r="228" />
+      <circle class="track year" r="298" />
+      <path class="passed" [attr.d]="today().arc" />
 
       @for (month of months(); track $index) {
         <path class="tick" [attr.d]="month.tick" />
-        <text [attr.x]="month.x" [attr.y]="month.y">{{ month.name }}</text>
+        <text class="month" [attr.x]="month.x" [attr.y]="month.y">{{ month.name }}</text>
       }
 
-      <circle class="today" r="7" [attr.cx]="today().x" [attr.cy]="today().y" />
+      @for (moon of moons(); track moon.index) {
+        <g
+          class="bead"
+          [class]="moon.color"
+          [class.selected]="moon.selected"
+          [attr.transform]="moon.place"
+          [attr.data-rating]="moon.rating"
+          (click)="timeService.selectPeriod(moon.index)"
+        >
+          <g class="body" [style.animation-delay.ms]="moon.index * 40">
+            @if (moon.selected) {
+              <circle class="halo" r="29" />
+            }
+            <circle class="ball" r="22" />
+            @if (moon.color === 'mixed') {
+              <path class="half" d="M0 -22A22 22 0 0 0 0 22Z" />
+            }
+            <circle class="crater" cx="-9" cy="-9" r="5" />
+            <circle class="crater" cx="10" cy="8" r="4" />
+            <circle class="rim" r="22" />
+            <text class="number">{{ moon.index + 1 }}</text>
+          </g>
+        </g>
+      }
 
-      <circle class="halo" r="196" />
-      <circle class="halo late" r="196" />
-      <circle
-        class="moon"
-        r="186"
-        [attr.fill]="rating() === 'ambivalent' ? 'url(#ring-mixed)' : 'url(#ring-moon)'"
-      />
-      <g class="crater">
-        <circle cx="-98" cy="-112" r="26" />
-        <circle cx="118" cy="-92" r="17" />
-        <circle cx="-134" cy="64" r="15" />
-        <circle cx="88" cy="128" r="28" />
-        <circle cx="-54" cy="142" r="12" />
-      </g>
-      <circle class="inner-line" r="170" />
+      <circle class="today" r="8" [attr.cx]="today().x" [attr.cy]="today().y" />
+
+      <!-- The chosen moon: fully lit, dark, or half and half. -->
+      <circle class="glow" cy="-88" r="84" />
+      <image href="planets/hd/moon.svg" x="-95" y="-183" width="190" height="190" />
+      @if (color() === 'black') {
+        <circle class="shadow" cy="-88" r="80" />
+      } @else if (color() === 'mixed') {
+        <path class="shadow" d="M0 -168A80 80 0 0 1 0 -8Z" />
+      }
     </svg>
 
     <div class="center" aria-live="polite">
       <span class="number"
-        ><bdi dir="ltr">{{ timeService.selectedPeriod() + 1 }} / {{ segments().length }}</bdi></span
+        ><bdi dir="ltr">{{ timeService.selectedPeriod() + 1 }} / {{ moons().length }}</bdi></span
       >
       <strong>{{ languageService.texts().colors[color()] }}</strong>
       <b [attr.data-rating]="rating()">
@@ -100,12 +103,13 @@ function angleOf(date: Date): number {
       <span>{{ languageService.formatPeriod(timeService.selectedPeriod()) }}</span>
     </div>
   `,
+  styleUrl: './period-ring-effects.css',
   styles: `
     :host {
       display: block;
       position: relative;
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       margin-inline: auto;
     }
     svg {
@@ -113,139 +117,39 @@ function angleOf(date: Date): number {
       width: 100%;
       overflow: visible;
     }
-    /* Same meaning as for the hours: green, red and blue. */
-    svg[data-rating='favourable'] {
-      --light: #d3f6dc;
-      --rating: #8fd6a2;
-      --shade: #5fb47a;
-    }
-    svg[data-rating='unfavourable'] {
-      --light: var(--bad-light);
-      --rating: var(--bad);
-      --shade: var(--bad-shade);
-    }
-    svg[data-rating='ambivalent'] {
-      --light: #dcefff;
-      --rating: #9fcdf5;
-      --shade: #6ea6dc;
-    }
-    .mixed-1 {
-      stop-color: var(--mixed-1);
-    }
-    .mixed-2 {
-      stop-color: var(--mixed-2);
-    }
-    .mixed-3 {
-      stop-color: var(--mixed-3);
-    }
-    .mixed-4 {
-      stop-color: var(--mixed-4);
-    }
-    .mixed-5 {
-      stop-color: var(--mixed-5);
-    }
-    .light {
-      stop-color: var(--light);
-    }
-    .middle {
-      stop-color: var(--rating);
-    }
-    .shade {
-      stop-color: var(--shade);
-    }
-    .orbit,
-    .inner-line {
-      fill: none;
-      stroke: #7fa0a633;
-      stroke-width: 1.5;
-      stroke-dasharray: 2 7;
-    }
-    .inner-line {
-      stroke: #071b2240;
-    }
-    .segment {
-      cursor: pointer;
-    }
-    .segment path {
-      fill: var(--deep);
-      stroke: #7fa0a699;
-      stroke-width: 1.5;
-      stroke-linejoin: round;
-      transition: filter 0.2s;
-    }
-    .segment:hover path {
-      filter: brightness(1.25);
-    }
-    .segment path.white,
-    .segment path.half {
-      fill: var(--ink);
-    }
-    .segment path.half {
-      stroke: none;
-    }
-    .segment.selected {
-      filter: drop-shadow(0 0 10px var(--rating));
-    }
-    .segment.selected path:first-child {
-      stroke: var(--rating);
-      stroke-width: 7;
-    }
-    .tick {
-      stroke: #7fa0a6;
-      stroke-width: 2;
-    }
-    text {
-      fill: var(--soft);
-      font-size: 17px;
-      text-anchor: middle;
-      dominant-baseline: central;
-    }
-    .today {
-      fill: var(--accent);
-      stroke: var(--ink);
-      stroke-width: 2.5;
-    }
-    .moon {
-      filter: drop-shadow(0 0 22px var(--rating));
-    }
-    .crater {
-      fill: #00000014;
-      stroke: #ffffff30;
-      stroke-width: 1.5;
-    }
     .center {
       position: absolute;
-      inset: 25%;
+      inset: 51% 22% 14%;
       display: grid;
-      align-content: center;
+      align-content: start;
       justify-items: center;
-      gap: 4px;
+      gap: 3px;
       text-align: center;
-      color: var(--deep);
       pointer-events: none;
     }
     strong {
-      font: 700 clamp(30px, 5vw, 58px) / 1.05 var(--title-font);
+      font: 700 clamp(28px, 4.2vw, 52px) / 1.05 var(--title-font);
+      text-shadow: 0 0 24px #ffffff66;
     }
     b {
       display: inline-flex;
       gap: 6px;
-      margin-block: 4px 6px;
+      margin-block: 3px;
       padding: 4px 16px;
       border-radius: 999px;
-      background: var(--deep);
       font-size: 15px;
-      font-weight: 600;
       line-height: 1.4;
+      color: var(--deep);
     }
     b[data-rating='favourable'] {
-      color: #9ddcae;
+      background: #8fd6a2;
     }
     b[data-rating='unfavourable'] {
-      color: var(--bad);
+      background: var(--bad);
+      color: var(--on-bad);
     }
     b[data-rating='ambivalent'] {
-      color: #9fcdf5;
+      background: var(--mixed);
     }
     i {
       font-style: normal;
@@ -257,114 +161,25 @@ function angleOf(date: Date): number {
     }
     .number {
       font-size: 13px;
-      font-weight: 400;
+      color: var(--soft);
     }
     :host-context(html[lang^='fuf']) strong {
-      font-size: clamp(19px, 2.6vw, 32px);
+      font-size: clamp(18px, 2.4vw, 30px);
     }
     @media (max-width: 640px) {
       :host {
-        max-width: 420px;
-      }
-      text {
-        font-size: 24px;
+        max-width: 440px;
       }
       strong {
-        font-size: 30px;
+        font-size: 26px;
       }
       b {
         margin-block: 0;
-        padding: 1px 12px;
-        font-size: 13px;
-      }
-      span {
+        padding: 0 10px;
         font-size: 12px;
       }
-    }
-    svg[data-rating='ambivalent'] .segment.selected path:first-child {
-      stroke: url(#ring-mixed);
-    }
-    b[data-rating='ambivalent'] {
-      background: var(--mixed);
-      color: var(--deep);
-      box-shadow: 0 0 0 2px var(--deep);
-    }
-    svg[data-rating='unfavourable'] + .center {
-      color: var(--on-bad);
-    }
-    b[data-rating='unfavourable'] {
-      color: var(--on-bad);
-    }
-    .orbit,
-    .inner-line {
-      animation: turn 90s linear infinite;
-    }
-    .inner-line {
-      animation-direction: reverse;
-      stroke: #ffffff40;
-    }
-    .comet {
-      animation: turn 24s linear infinite;
-      pointer-events: none;
-    }
-    .comet path {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-dasharray: 40 6 30 8 20 10 10 200;
-      opacity: 0.5;
-    }
-    .comet circle {
-      fill: var(--ink);
-      filter: drop-shadow(0 0 8px var(--accent));
-    }
-    .segment {
-      animation: appear 0.6s ease-out both;
-    }
-    .moon {
-      stroke: #ffffff4d;
-      stroke-width: 2;
-      filter: drop-shadow(0 0 30px var(--rating)) drop-shadow(0 0 8px #ffffff33);
-    }
-    .halo {
-      fill: none;
-      stroke: #f6f0e1;
-      stroke-width: 1.5;
-      opacity: 0;
-      pointer-events: none;
-      animation: pulse 4s ease-out infinite;
-    }
-    .halo.late {
-      animation-delay: 2s;
-    }
-    @keyframes turn {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-    @keyframes appear {
-      from {
-        opacity: 0;
-      }
-    }
-    @keyframes pulse {
-      from {
-        opacity: 0.45;
-        transform: scale(0.95);
-      }
-      to {
-        opacity: 0;
-        transform: scale(1.08);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .orbit,
-      .inner-line,
-      .comet,
-      .segment,
-      .halo {
-        animation: none;
+      span {
+        font-size: 11px;
       }
     }
   `,
@@ -377,18 +192,15 @@ export class PeriodRing {
   protected readonly rating = computed(() => PERIOD_RATINGS[this.color()]);
   protected readonly sign = computed(() => RATING_SIGNS[this.rating()]);
 
-  protected readonly segments = computed(() =>
+  protected readonly moons = computed(() =>
     STAR_PERIODS.map((period, index) => {
-      const selected = index === this.timeService.selectedPeriod();
-      const outer = selected ? 294 : 274;
-      const from = index * STEP + GAP;
-      const to = (index + 1) * STEP - GAP;
+      const angle = (index + 0.5) * STEP;
       return {
         index,
-        selected,
         color: period.color,
-        path: segmentPath(outer, 208, from, to),
-        halfPath: segmentPath(outer - (selected ? 4 : 1), 209, from + 0.01, (from + to) / 2),
+        rating: PERIOD_RATINGS[period.color],
+        selected: index === this.timeService.selectedPeriod(),
+        place: `translate(${point(258, angle)})`,
       };
     }),
   );
@@ -398,15 +210,20 @@ export class PeriodRing {
       const angle = angleOf(new Date(2026, month, 1));
       return {
         name: this.languageService.shortMonthName(month),
-        tick: `M${point(295, angle)}L${point(305, angle)}`,
-        x: (322 * Math.sin(angle)).toFixed(1),
-        y: (-322 * Math.cos(angle)).toFixed(1),
+        tick: `M${point(299, angle)}L${point(307, angle)}`,
+        x: (324 * Math.sin(angle)).toFixed(1),
+        y: (-324 * Math.cos(angle)).toFixed(1),
       };
     }),
   );
 
+  /** The part of the year up to today, as an arc that ends in a shining point. */
   protected readonly today = computed(() => {
     const angle = angleOf(this.timeService.now());
-    return { x: 300 * Math.sin(angle), y: -300 * Math.cos(angle) };
+    return {
+      x: 298 * Math.sin(angle),
+      y: -298 * Math.cos(angle),
+      arc: `M${point(298, 0)}A298 298 0 ${angle > Math.PI ? 1 : 0} 1 ${point(298, angle)}`,
+    };
   });
 }

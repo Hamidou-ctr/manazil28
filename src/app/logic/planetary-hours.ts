@@ -17,14 +17,13 @@ export const PLANET_RATINGS: Record<Planet, Rating> = {
   moon: 'favourable',
 };
 
-/** Path of the picture of a planet, in public/planets. */
+/** Path of the detailed picture of a planet, in public/planets/hd. */
 export function planetImage(planet: Planet): string {
-  return `planets/${planet}.svg`;
+  return `planets/hd/${planet}.svg`;
 }
 
-/** The detailed pictures, used in the table. */
 export const PLANET_IMAGES = Object.fromEntries(
-  (Object.keys(PLANET_RATINGS) as Planet[]).map((planet) => [planet, `planets/hd/${planet}.svg`]),
+  (Object.keys(PLANET_RATINGS) as Planet[]).map((planet) => [planet, planetImage(planet)]),
 ) as Record<Planet, string>;
 
 export const RATING_SIGNS: Record<Rating, string> = {

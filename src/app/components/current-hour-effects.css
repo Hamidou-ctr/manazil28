@@ -61,6 +61,11 @@ strong {
   animation: run 1.2s linear infinite;
 }
 
+/* The bar is white on red, so its stripes are red. */
+.content .card[data-rating='unfavourable'] .bar span {
+  background-image: repeating-linear-gradient(115deg, transparent 0 10px, #b90c0c59 10px 20px);
+}
+
 @keyframes drift {
   to {
     background-position: 100% 100%;

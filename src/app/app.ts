@@ -11,6 +11,18 @@ import { findPeriodIndex } from './logic/star-calendar';
 import { LanguageService } from './services/language.service';
 import { TimeService } from './services/time.service';
 
+/** 28 moons on an arch, from new moon over full moon and back. */
+const FOOTER_MOONS = Array.from({ length: 28 }, (_, i) => {
+  const width = Math.cos((i / 28) * 2 * Math.PI);
+  const x = 16 + (i * 568) / 27;
+  const y = 110 - 96 * Math.sin((Math.PI * i) / 27);
+  return {
+    // The waning half is the waxing one, mirrored.
+    place: `translate(${x} ${y}) scale(${i > 14 ? -1 : 1} 1)`,
+    light: `M0-8A8 8 0 0 1 0 8A${Math.abs(width) * 8} 8 0 0 ${width > 0 ? 0 : 1} 0-8Z`,
+  };
+});
+
 @Component({
   imports: [LanguageSwitcher, PeriodRing, CurrentHour, SolarSystem, HoursTable, PeriodList],
   selector: 'app-root',
@@ -21,6 +33,7 @@ import { TimeService } from './services/time.service';
 export class App {
   private readonly languageService = inject(LanguageService);
   protected readonly texts = this.languageService.texts;
+  protected readonly moons = FOOTER_MOONS;
   protected readonly timeService = inject(TimeService);
   /** In the order of the days of the week, Sunday first. */
 

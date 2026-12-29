@@ -1,61 +1,125 @@
-/* One tile per language: a round sign with the name below it. */
+/* A bar of glass; each language is a small planet of its own colour with a ring around it. */
 :host {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 36px;
+  background:
+    linear-gradient(#0d1a33, #0a1428) padding-box,
+    linear-gradient(110deg, #48bed1, #b7a4f766, #f6c56b66, #48bed1) border-box;
+  box-shadow: 0 14px 36px -18px var(--accent);
 }
 button {
+  --planet: #48bed1;
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 4px;
-  min-inline-size: 62px;
-  padding: 6px 4px;
+  gap: 6px;
+  min-inline-size: 66px;
+  padding: 8px 4px 6px;
   border: 1px solid transparent;
-  border-radius: 20px;
+  border-radius: 26px;
   background: transparent;
-  transition: translate 0.2s;
+  transition:
+    translate 0.2s,
+    background-color 0.2s;
 }
 button:hover {
   translate: 0 -4px;
+  background: #ffffff14;
 }
+button:nth-of-type(2) {
+  --planet: #5b8cff;
+}
+button:nth-of-type(3) {
+  --planet: #f2b544;
+}
+button:nth-of-type(4) {
+  --planet: #8f7bf0;
+}
+button:nth-of-type(5) {
+  --planet: #f0734a;
+}
+button:nth-of-type(6) {
+  --planet: #3fbf7f;
+}
+button:nth-of-type(7) {
+  --planet: #e0566f;
+}
+button:nth-of-type(8) {
+  --planet: #c9a26b;
+}
+button:nth-of-type(9) {
+  --planet: #c06ad8;
+}
+
 .sign {
+  position: relative;
   display: grid;
   place-items: center;
-  inline-size: 44px;
+  inline-size: 42px;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 2px solid transparent;
-  background:
-    radial-gradient(circle at 32% 28%, #2c3f7a, #0a1128 75%) padding-box,
-    conic-gradient(var(--accent), #b7a4f7, #f6c56b, #ff7aa8, var(--accent)) border-box;
-  box-shadow: 0 0 16px -4px var(--accent);
-  color: var(--ink);
-  font: 700 18px/1 var(--title-font);
+  background: radial-gradient(
+    circle at 32% 28%,
+    color-mix(in srgb, var(--planet) 55%, #fff),
+    var(--planet) 35%,
+    color-mix(in srgb, var(--planet) 30%, #050816) 80%
+  );
+  box-shadow: 0 0 14px -3px var(--planet);
+  color: #fff;
+  font: 700 17px/1 var(--title-font);
+  text-shadow: 0 1px 3px #000c;
 }
-button:hover .sign {
-  rotate: 12deg;
-  box-shadow: 0 0 22px 0 var(--accent);
+/* The ring of the planet. */
+.sign::after {
+  content: '';
+  position: absolute;
+  inline-size: 135%;
+  block-size: 36%;
+  border: 2px solid color-mix(in srgb, var(--planet) 60%, #fff);
+  border-block-start-color: transparent;
+  border-radius: 50%;
+  rotate: -18deg;
+  translate: 0 18%;
+  opacity: 0.75;
+  transition: rotate 0.4s;
+}
+button:hover .sign::after {
+  rotate: 18deg;
 }
 button[lang='ar'] .sign {
-  font-size: 28px;
+  font-size: 27px;
+  padding-block-end: 9px;
 }
 .name {
   font-size: 12px;
   line-height: 1.2;
 }
+
 /* The chosen language; its background follows the current hour (see styles.css). */
 button[aria-pressed='true'] {
   background: var(--accent);
   color: var(--on-accent);
 }
-/* Phone: five tiles in a row. */
+button[aria-pressed='true'] .sign {
+  scale: 1.1;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 18px 2px var(--planet);
+}
+
+/* Phone: five planets in a row. */
 @media (max-width: 640px) {
   :host {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     inline-size: 100%;
+    padding: 8px 4px;
+    border-radius: 30px;
   }
   button {
     min-inline-size: 0;

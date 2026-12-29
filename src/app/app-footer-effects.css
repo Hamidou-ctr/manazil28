@@ -1,4 +1,4 @@
-/* The end of the page. */
+/* The end of the page: an arch of moons over the name, above the horizon of a planet. */
 footer {
   position: relative;
   overflow: hidden;
@@ -13,18 +13,58 @@ footer {
     radial-gradient(ellipse 35% 45% at 12% 80%, #6a2fb055, transparent 70%),
     radial-gradient(ellipse 35% 45% at 90% 75%, #b0307a40, transparent 70%),
     linear-gradient(transparent, #050816 60%);
+  padding-block-end: 90px;
   color: var(--soft);
   font-size: 14px;
   text-align: center;
 }
+/* The horizon. */
+footer::after {
+  content: '';
+  position: absolute;
+  inset-block-end: -340px;
+  inset-inline: -30%;
+  block-size: 400px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0, #14486b, #071a30 30%, #030510 60%);
+  box-shadow:
+    0 -2px 0 #9fe8f2,
+    0 -10px 40px 4px #48bed1a6,
+    0 -30px 90px 10px #6a2fb080;
+  pointer-events: none;
+}
 footer .content {
+  position: relative;
+  z-index: 1;
   display: grid;
   justify-items: center;
-  gap: 18px;
+  gap: 14px;
 }
 
+.arch {
+  inline-size: min(100%, 760px);
+  overflow: visible;
+  /* The moons always run from left to right, also in Arabic. */
+  direction: ltr;
+}
+.arch circle {
+  fill: #1b2547;
+  stroke: #9fcdf566;
+}
+.arch path {
+  fill: #fdf3d0;
+}
+/* A glow wanders from moon to moon. */
+.arch g {
+  animation: shine 7s linear infinite;
+  animation-delay: calc(var(--i) * 0.25s);
+}
+
+/* The name stands inside the arch. */
 footer .logo {
-  font-size: calc(clamp(32px, 7vw, 48px) * var(--script-scale));
+  margin-block-start: max(-60px, 14px - 7vw);
+  font-size: calc(clamp(32px, 8vw, 64px) * var(--script-scale));
+  line-height: 1.2;
   background: linear-gradient(100deg, var(--ink), var(--accent), #b7a4f7, #f6c56b, var(--ink));
   background-size: 250% 100%;
   background-clip: text;
@@ -35,33 +75,35 @@ footer .logo {
 
 .up {
   inline-size: 56px;
-  block-size: 84px;
+  aspect-ratio: 1;
   padding: 0;
   border: 1px solid var(--accent);
-  border-radius: 50% 50% 16px 16px;
-  background: linear-gradient(#48bed140, transparent);
+  border-radius: 50%;
+  background: #071a30cc;
+  box-shadow: 0 0 24px -4px var(--accent);
   color: var(--ink);
-  font-size: 26px;
+  font: 26px system-ui, sans-serif;
   transition:
     translate 0.3s,
     box-shadow 0.3s;
 }
 .up:hover {
-  translate: 0 -10px;
-  box-shadow: 0 18px 30px -8px #f6c56b;
-}
-.up span {
-  display: block;
-  animation: lift 1.4s ease-in-out infinite;
+  translate: 0 -6px;
+  box-shadow: 0 0 34px 0 var(--accent);
 }
 
+@keyframes shine {
+  0%,
+  12%,
+  100% {
+    filter: none;
+  }
+  5% {
+    filter: drop-shadow(0 0 8px #fdf3d0) brightness(1.3);
+  }
+}
 @keyframes wander {
   to {
     background-position: -250% 0;
-  }
-}
-@keyframes lift {
-  50% {
-    translate: 0 -8px;
   }
 }

@@ -84,6 +84,15 @@
 
 <footer class="band">
   <div class="content">
+    <!-- The 28 stations of the moon form an arch over the name. -->
+    <svg class="arch" viewBox="0 0 600 124" aria-hidden="true">
+      @for (moon of moons; track $index) {
+        <g [attr.transform]="moon.place" [style.--i]="$index">
+          <circle r="8.5" />
+          <path [attr.d]="moon.light" />
+        </g>
+      }
+    </svg>
     <span class="logo">Manazil28</span>
     <p>{{ texts().footer }}</p>
     <button type="button" class="up" [attr.aria-label]="texts().title" (click)="scrollToTop()">

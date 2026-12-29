@@ -1,100 +1,179 @@
-/* More movement for the card. The colours still follow the rating. */
-
-/* The colours of the card drift slowly and the glow breathes. */
-.content .card[data-rating] {
-  background-size: 220% 220%;
-  animation:
-    drift 8s ease-in-out infinite alternate,
-    breathe 3.5s ease-in-out infinite;
+/* The card of the current hour. Its colour says whether the hour is favourable. */
+:host {
+  display: block;
+}
+.card {
+  --ink-on: var(--on-accent);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    'head head head'
+    'from gauge to'
+    'planet planet planet'
+    'next next next';
+  align-items: center;
+  justify-items: center;
+  gap: 14px clamp(8px, 3vw, 48px);
+  padding: clamp(18px, 3vw, 34px);
+  border-radius: clamp(36px, 8vw, 90px) clamp(36px, 8vw, 90px) 32px 32px;
+  text-align: center;
+  color: var(--ink-on);
+  background: var(--accent);
+  box-shadow: 0 0 70px -14px var(--glow, var(--accent));
+}
+p.card {
+  display: block;
+}
+.card[data-rating='favourable'] {
+  --glow: #8fd6a2;
+  background: radial-gradient(circle at 50% 30%, #d8f8e0, #8fd6a2 45%, #4fae6e);
+}
+.card[data-rating='unfavourable'] {
+  --glow: var(--bad);
+  --ink-on: var(--on-bad);
+  background: radial-gradient(circle at 50% 30%, var(--bad-light), var(--bad) 50%, #6e0606);
+}
+.card[data-rating='ambivalent'] {
+  --glow: var(--mixed-4);
+  background: var(--mixed);
 }
 
-/* Sparkling stars all over the card. */
-.content .card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle 3px at 21% 18%, #fff 90%, transparent),
-    radial-gradient(circle 2px at 34% 72%, #fff 90%, transparent),
-    radial-gradient(circle 4px at 47% 12%, #fff 90%, transparent),
-    radial-gradient(circle 2px at 58% 62%, #fff 90%, transparent),
-    radial-gradient(circle 3px at 70% 20%, #fff 90%, transparent),
-    radial-gradient(circle 2px at 80% 66%, #fff 90%, transparent),
-    radial-gradient(circle 4px at 95% 14%, #fff 90%, transparent),
-    radial-gradient(circle at 12% 40%, #ffffff66, transparent 28%);
-  pointer-events: none;
-  animation: sparkle 2.2s ease-in-out infinite alternate;
+.head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.head span {
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: #ffffff38;
+}
+.label {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.time {
+  font: 700 clamp(22px, 5vw, 56px) / 1.1 var(--title-font);
+  font-variant-numeric: tabular-nums;
+}
+.from {
+  grid-area: from;
+  justify-self: end;
+}
+.to {
+  grid-area: to;
+  justify-self: start;
+}
+small {
+  display: block;
+  font: 600 14px var(--body-font);
 }
 
-/* The planet floats in front of its orbit. */
-.symbol img {
+/* The ring around the planet fills with the hour. */
+.gauge {
+  grid-area: gauge;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(150px, 28vw, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--ink-on) calc(var(--passed) * 1%), #00000038 0);
+  box-shadow: 0 0 40px #ffffffa6;
+}
+.disc {
+  display: grid;
+  place-items: center;
+  inline-size: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1f3566, #060a18 75%);
+}
+.disc img {
+  inline-size: 96%;
   animation: float 3.5s ease-in-out infinite alternate;
-  filter: drop-shadow(0 0 14px #ffffffb3);
+}
+
+.planet {
+  grid-area: planet;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 14px;
 }
 strong {
-  text-shadow: 0 2px 18px #ffffff73;
+  inline-size: 100%;
+  font: 700 clamp(40px, 7vw, 80px) / 1.05 var(--title-font);
+  overflow-wrap: anywhere;
 }
-.card[data-rating='unfavourable'] strong {
-  text-shadow: 0 0 22px #ffffffa6;
+.rating,
+.left {
+  padding: 4px 18px;
+  border-radius: 999px;
+  background: var(--deep);
+  color: var(--ink);
+  font-weight: 600;
 }
-
-/* The time and the day on a pane of glass. */
-.when {
-  padding: 12px 20px;
-  border: 1px solid #ffffff66;
-  border-radius: 20px;
-  background: #ffffff29;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 8px 24px -14px #000a;
-}
-
-/* Stripes run through the passed part of the hour. */
-.content .bar {
-  block-size: 12px;
-  border-radius: 6px;
-}
-.content .bar span {
-  border-radius: 6px;
-  background-image: repeating-linear-gradient(115deg, transparent 0 10px, #ffffff47 10px 20px);
-  background-size: 44.14px 100%;
-  animation: run 1.2s linear infinite;
+i {
+  font-style: normal;
 }
 
-/* The bar is white on red, so its stripes are red. */
-.content .card[data-rating='unfavourable'] .bar span {
-  background-image: repeating-linear-gradient(115deg, transparent 0 10px, #b90c0c59 10px 20px);
+/* The next four hours. */
+.upcoming {
+  grid-area: next;
+  justify-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 1.5vw, 14px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 22px;
+  border-block-end: 5px solid var(--rating);
+  background: #071022d9;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+li img {
+  inline-size: clamp(36px, 6vw, 60px);
+}
+li[data-rating='favourable'] {
+  --rating: #8fd6a2;
+}
+li[data-rating='unfavourable'] {
+  --rating: #ff5a5a;
+}
+li[data-rating='ambivalent'] {
+  --rating: #d3a8ee;
+}
+li i {
+  color: var(--rating);
+}
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-@keyframes drift {
-  to {
-    background-position: 100% 100%;
-  }
-}
-@keyframes breathe {
-  50% {
-    box-shadow:
-      0 0 85px -8px var(--glow, var(--accent)),
-      inset 0 0 30px #ffffff80;
-  }
-}
-@keyframes sparkle {
-  from {
-    opacity: 0.2;
-  }
-}
 @keyframes float {
   from {
     translate: 0 4px;
-    scale: 0.96;
   }
   to {
     translate: 0 -4px;
-    scale: 1.04;
-  }
-}
-@keyframes run {
-  to {
-    background-position: 44.14px 0;
   }
 }

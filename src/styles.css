@@ -24,15 +24,26 @@
   --on-bad: #fff;
   --bad-shade: #aa0b0b;
   /* The colours for "mixed": change them here and the whole page follows. */
-  --mixed-1: #b7a4f7;
-  --mixed-2: #f4a6d7;
-  --mixed-3: #7fdcd3;
-  --mixed: linear-gradient(120deg, var(--mixed-1), var(--mixed-2) 50%, var(--mixed-3));
+  --mixed-1: #8fd6a2;
+  --mixed-2: #f6d977;
+  --mixed-3: #ff9a7a;
+  --mixed-4: #d3a8ee;
+  --mixed-5: #9fcdf5;
+  --mixed: linear-gradient(
+    120deg,
+    var(--mixed-1),
+    var(--mixed-2) 30%,
+    var(--mixed-3) 55%,
+    var(--mixed-4) 78%,
+    var(--mixed-5)
+  );
   --mixed-soft: linear-gradient(
     120deg,
     color-mix(in srgb, var(--mixed-1) 45%, transparent),
-    color-mix(in srgb, var(--mixed-2) 45%, transparent) 50%,
-    color-mix(in srgb, var(--mixed-3) 45%, transparent)
+    color-mix(in srgb, var(--mixed-2) 45%, transparent) 30%,
+    color-mix(in srgb, var(--mixed-3) 45%, transparent) 55%,
+    color-mix(in srgb, var(--mixed-4) 45%, transparent) 78%,
+    color-mix(in srgb, var(--mixed-5) 45%, transparent)
   );
   --body-font: 'Readex Pro', 'Noto Sans Adlam', system-ui, sans-serif;
   --title-font: 'Reem Kufi', 'Readex Pro', 'Noto Sans Adlam', sans-serif;

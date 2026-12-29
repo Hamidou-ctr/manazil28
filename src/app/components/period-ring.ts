@@ -46,8 +46,10 @@ function angleOf(date: Date): number {
         </radialGradient>
         <linearGradient id="ring-mixed" x1="0" y1="0" x2="1" y2="1">
           <stop class="mixed-1" offset="0" />
-          <stop class="mixed-2" offset="0.5" />
-          <stop class="mixed-3" offset="1" />
+          <stop class="mixed-2" offset="0.3" />
+          <stop class="mixed-3" offset="0.55" />
+          <stop class="mixed-4" offset="0.78" />
+          <stop class="mixed-5" offset="1" />
         </linearGradient>
       </defs>
 
@@ -144,6 +146,12 @@ function angleOf(date: Date): number {
     }
     .mixed-3 {
       stop-color: var(--mixed-3);
+    }
+    .mixed-4 {
+      stop-color: var(--mixed-4);
+    }
+    .mixed-5 {
+      stop-color: var(--mixed-5);
     }
     .light {
       stop-color: var(--light);

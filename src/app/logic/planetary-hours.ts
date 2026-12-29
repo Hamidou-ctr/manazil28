@@ -17,16 +17,14 @@ export const PLANET_RATINGS: Record<Planet, Rating> = {
   moon: 'favourable',
 };
 
-/** U+FE0E keeps phones from drawing the symbols as coloured emoji. */
-export const PLANET_SYMBOLS: Record<Planet, string> = {
-  saturn: '♄\uFE0E',
-  jupiter: '♃\uFE0E',
-  mars: '♂\uFE0E',
-  sun: '☉\uFE0E',
-  venus: '♀\uFE0E',
-  mercury: '☿\uFE0E',
-  moon: '☽\uFE0E',
-};
+/** Path of the picture of a planet, in public/planets. */
+export function planetImage(planet: Planet): string {
+  return `planets/${planet}.svg`;
+}
+
+export const PLANET_IMAGES = Object.fromEntries(
+  (Object.keys(PLANET_RATINGS) as Planet[]).map((planet) => [planet, planetImage(planet)]),
+) as Record<Planet, string>;
 
 export const RATING_SIGNS: Record<Rating, string> = {
   favourable: '+',

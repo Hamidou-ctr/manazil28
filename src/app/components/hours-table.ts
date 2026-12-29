@@ -3,7 +3,7 @@ import { Rating } from '../data/translations';
 import {
   HOURS,
   PLANET_RATINGS,
-  PLANET_SYMBOLS,
+  PLANET_IMAGES,
   RATING_SIGNS,
   WEEKDAYS,
   calendarDayHours,
@@ -114,7 +114,7 @@ import { TimeService } from '../services/time.service';
                       [attr.data-rating]="cell.rating"
                     >
                       <span class="cell">
-                        <span class="symbol" aria-hidden="true">{{ symbols[cell.planet] }}</span>
+                        <img class="symbol" [src]="images[cell.planet]" alt="" />
                         <span class="name">{{ texts().planets[cell.planet] }}</span>
                         <i aria-hidden="true">{{ signs[cell.rating] }}</i>
                         <span class="hidden">{{ texts().ratings[cell.rating] }}</span>
@@ -220,11 +220,8 @@ import { TimeService } from '../services/time.service';
       gap: 8px;
     }
     .symbol {
-      inline-size: 1.1em;
-      text-align: center;
-      font-size: 1.15em;
-      line-height: 1;
-      color: var(--rating);
+      inline-size: 1.6em;
+      block-size: 1.6em;
     }
     .cell i {
       margin-inline-start: auto;
@@ -273,7 +270,7 @@ import { TimeService } from '../services/time.service';
       font-weight: 600;
       box-shadow: 0 0 16px -2px var(--rating);
     }
-    td.current :is(.symbol, i) {
+    td.current i {
       color: inherit;
     }
     /* Phone: one weekday in large type, switched with the buttons. */
@@ -319,7 +316,7 @@ import { TimeService } from '../services/time.service';
       background: var(--mixed-soft);
     }
     /* White reads better than blue on the colourful background. */
-    td[data-rating='ambivalent']:not(.current) :is(.symbol, i) {
+    td[data-rating='ambivalent']:not(.current) i {
       color: var(--ink);
     }
     td.current[data-rating='ambivalent'] {
@@ -335,7 +332,7 @@ import { TimeService } from '../services/time.service';
     td.current[data-rating='unfavourable'] {
       color: var(--on-bad);
     }
-    td[data-rating='unfavourable'] :is(.symbol, i) {
+    td[data-rating='unfavourable'] i {
       color: var(--on-bad);
     }
     td[data-rating='unfavourable']:not(.current) {
@@ -357,7 +354,7 @@ export class HoursTable {
   protected readonly timeService = inject(TimeService);
   protected readonly texts = this.languageService.texts;
   protected readonly signs = RATING_SIGNS;
-  protected readonly symbols = PLANET_SYMBOLS;
+  protected readonly images = PLANET_IMAGES;
   protected readonly ratings: Rating[] = ['favourable', 'unfavourable', 'ambivalent'];
 
   protected readonly dayNames = computed(() =>

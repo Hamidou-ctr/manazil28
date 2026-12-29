@@ -13,7 +13,7 @@ td.today-column {
 }
 
 .cell .symbol {
-  text-shadow: 0 0 10px currentColor;
+  filter: drop-shadow(0 0 4px #f6f0e166);
 }
 
 /* The cell under the mouse lifts, its row is brightened. */

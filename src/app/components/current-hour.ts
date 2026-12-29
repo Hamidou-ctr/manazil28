@@ -3,8 +3,8 @@ import {
   PLANET_RATINGS,
   RATING_SIGNS,
   formatTime,
+  planetImage,
   planetOfHour,
-  PLANET_SYMBOLS,
 } from '../logic/planetary-hours';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
@@ -15,8 +15,8 @@ import { TimeService } from '../services/time.service';
     <div class="content">
       @if (details(); as details) {
         <div class="card" [attr.data-rating]="details.rating">
-          <span class="watermark" aria-hidden="true">{{ details.symbol }}</span>
-          <span class="symbol" aria-hidden="true">{{ details.symbol }}</span>
+          <img class="watermark" [src]="details.image" alt="" />
+          <span class="symbol"><img [src]="details.image" alt="" /></span>
 
           <div class="planet" aria-live="polite">
             <p class="label">{{ texts().currentHour }}</p>
@@ -42,7 +42,7 @@ import { TimeService } from '../services/time.service';
             </div>
             <p class="next">
               <bdi dir="ltr">{{ details.end }}</bdi>
-              <span aria-hidden="true">{{ details.nextSymbol }}</span>
+              <img class="mini" [src]="details.nextImage" alt="" />
               {{ details.nextName }}
             </p>
           </div>
@@ -88,10 +88,7 @@ import { TimeService } from '../services/time.service';
       inline-size: clamp(72px, 10vw, 112px);
       aspect-ratio: 1;
       border-radius: 50%;
-      background: var(--ink);
-      color: var(--background);
-      font-size: clamp(40px, 5.5vw, 62px);
-      line-height: 1;
+      background: radial-gradient(circle, #1b4d5c, var(--deep) 75%);
     }
     .planet {
       display: grid;
@@ -237,9 +234,8 @@ import { TimeService } from '../services/time.service';
       inset-inline-end: 24%;
       inset-block-start: 50%;
       translate: 0 -50%;
-      font-size: clamp(180px, 26vw, 320px);
-      line-height: 1;
-      opacity: 0.09;
+      inline-size: clamp(180px, 24vw, 300px);
+      opacity: 0.2;
       pointer-events: none;
     }
     .symbol {
@@ -270,7 +266,6 @@ import { TimeService } from '../services/time.service';
     }
     .bar span {
       position: relative;
-      box-shadow: 0 0 10px #0006;
     }
     .bar span::after {
       content: '';
@@ -313,6 +308,13 @@ import { TimeService } from '../services/time.service';
         box-shadow: 0 0 0 10px #ffffff00;
       }
     }
+    .symbol img {
+      inline-size: 80%;
+    }
+    .mini {
+      inline-size: 22px;
+      block-size: 22px;
+    }
   `,
   host: { class: 'band' },
 })
@@ -335,7 +337,7 @@ export class CurrentHour {
     const minute = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
     const elapsed = (minute - startMinute + 1440) % 1440;
     return {
-      symbol: PLANET_SYMBOLS[planet],
+      image: planetImage(planet),
       name: texts.planets[planet],
       rating,
       sign: RATING_SIGNS[rating],
@@ -345,7 +347,7 @@ export class CurrentHour {
       start: formatTime(startMinute),
       end: formatTime(endMinute),
       percent: Math.min(100, (elapsed / (endMinute - startMinute)) * 100),
-      nextSymbol: PLANET_SYMBOLS[next],
+      nextImage: planetImage(next),
       nextName: texts.planets[next],
     };
   });

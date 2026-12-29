@@ -62,7 +62,12 @@ import { TimeService } from '../services/time.service';
       align-items: center;
       padding: clamp(20px, 3vw, 36px);
       border-radius: 28px;
-      background: linear-gradient(135deg, #ff9a7b, var(--accent) 55%, #f56f55);
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--accent), white 22%),
+        var(--accent) 55%,
+        color-mix(in srgb, var(--accent), black 12%)
+      );
       color: var(--on-accent);
       box-shadow: 0 18px 40px -20px #000a;
     }
@@ -147,7 +152,7 @@ import { TimeService } from '../services/time.service';
     .bar {
       block-size: 8px;
       border-radius: 4px;
-      background: #2a0d0533;
+      background: #04222a33;
       overflow: hidden;
     }
     .bar span {

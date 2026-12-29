@@ -87,7 +87,7 @@ h1::after {
   font-weight: 600;
 }
 .now:hover {
-  background: #ff9a7b;
+  background: color-mix(in srgb, var(--accent), white 22%);
 }
 
 footer {

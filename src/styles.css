@@ -14,8 +14,8 @@
   --lift: #164350;
   --ink: #f6f0e1;
   --soft: #b9cdd0;
-  --accent: #ff8562;
-  --on-accent: #2a0d05;
+  --accent: #48bed1;
+  --on-accent: #04222a;
   /* "Mixed" shows many colours at once, so it is not mistaken for a colour of its own. */
   /* The colour for "unfavourable", with a lighter and a darker shade for gradients. */
   --bad: #4a0808;

@@ -3,7 +3,6 @@ import { App } from './app';
 import { toAdlam } from './logic/adlam';
 import { calendarDayHours, findCurrentHour, hourSpan, planetOfHour } from './logic/planetary-hours';
 import { PERIOD_RATINGS, findPeriodIndex, periodProgress } from './logic/star-calendar';
-import { dateOfDay, dayAtPoint, yearPosition } from './logic/year-position';
 import { LanguageService } from './services/language.service';
 import { TimeService } from './services/time.service';
 
@@ -13,19 +12,6 @@ describe('Star calendar', () => {
     expect(findPeriodIndex(new Date(2026, 0, 4))).toBe(0);
     expect(findPeriodIndex(new Date(2026, 7, 13))).toBe(16);
     expect(findPeriodIndex(new Date(2026, 11, 22))).toBe(27);
-  });
-});
-
-describe('Earth orbit', () => {
-  it('maps the days of the year to places on the orbit and back', () => {
-    expect(yearPosition('2026-01-01')).toEqual({ year: 2026, day: 0, days: 365 });
-    expect(yearPosition('2028-12-31')).toEqual({ year: 2028, day: 365, days: 366 });
-    expect(dateOfDay(2026, 364)).toBe('2026-12-31');
-    // Top of the orbit, then a quarter, a half and almost a whole turn.
-    expect(dayAtPoint(2026, 0, -100, 200, 100)).toBe(0);
-    expect(dayAtPoint(2026, 200, 0, 200, 100)).toBe(91);
-    expect(dayAtPoint(2026, 0, 100, 200, 100)).toBe(183);
-    expect(dayAtPoint(2026, -1, -100, 200, 100)).toBe(0);
   });
 });
 

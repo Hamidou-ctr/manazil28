@@ -15,81 +15,6 @@ header .content {
 section {
   padding-top: clamp(20px, 3vw, 40px);
 }
-/* A soft glow behind the ring. */
-.hero {
-  background-image: radial-gradient(60% 70% at 75% 50%, #1b4d5c66, transparent 70%);
-}
-.introduction {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: clamp(20px, 4vw, 64px);
-  align-items: center;
-}
-.text {
-  display: grid;
-  gap: 20px;
-}
-h1 {
-  font-size: clamp(34px, 4vw, 52px);
-}
-h1::after {
-  content: '';
-  display: block;
-  inline-size: 72px;
-  block-size: 5px;
-  margin-block-start: 18px;
-  border-radius: 3px;
-  background: var(--accent);
-}
-.lead {
-  font-size: 18px;
-  color: var(--soft);
-}
-.date-card {
-  display: grid;
-  gap: 2px;
-  padding: 20px;
-  border: 1px solid #5b808855;
-  border-radius: 24px;
-  background: #071b22b3;
-  box-shadow: 0 18px 40px -24px #000c;
-}
-.weekday {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--accent);
-}
-.day {
-  font: 700 clamp(26px, 3.2vw, 38px) / 1.2 var(--title-font);
-}
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-block-start: 14px;
-}
-.step {
-  inline-size: 44px;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 26px;
-  line-height: 1;
-}
-.controls input {
-  flex: 1 1 0;
-  min-width: 130px;
-}
-.now {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-}
-.now:hover {
-  background: color-mix(in srgb, var(--accent), white 22%);
-}
-
 footer {
   border-block-start: 1px solid #1d4450;
   background: radial-gradient(60% 100% at 50% 0%, #1b4d5c55, transparent 70%), #071b22a6;
@@ -131,29 +56,6 @@ footer .logo {
   color: var(--ink);
 }
 
-@media (max-width: 640px) {
-  .date-card {
-    padding: 16px;
-  }
-  .now {
-    flex: 1 1 100%;
-  }
-}
-
-.hero h1 {
-  background: linear-gradient(100deg, var(--ink) 35%, var(--accent) 70%, #b7a4f7);
-  background-clip: text;
-  color: transparent;
-  /* Keeps the lower parts of letters such as g and j inside the gradient. */
-  padding-block-end: 0.08em;
-}
-.hero .date-card {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(#08202ae6, #08202ae6) padding-box,
-    linear-gradient(135deg, var(--accent), #5b808833 40%, #b7a4f7) border-box;
-  box-shadow: 0 0 45px -18px var(--accent);
-}
 .hero {
   position: relative;
   overflow: hidden;
@@ -196,12 +98,5 @@ footer .logo {
   .hero::before,
   .hero::after {
     display: none;
-  }
-}
-
-/* Below this width the two columns get too narrow for the title and the date card. */
-@media (max-width: 860px) {
-  .introduction {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

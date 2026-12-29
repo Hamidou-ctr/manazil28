@@ -17,44 +17,64 @@
     <img class="deco earth" src="planets/hd/earth.svg" alt="" />
     <img class="deco mars" src="planets/hd/mars.svg" alt="" />
     <div class="content introduction">
-      <div class="text">
+      <div class="heading">
         <h1>{{ texts().title }}</h1>
         <p class="lead">{{ texts().introduction }}</p>
+      </div>
 
-        <div class="date-card">
-          <p class="weekday">{{ selected().weekday }}</p>
-          <p class="day" aria-live="polite">{{ selected().day }}</p>
+      <div class="date-card">
+        <p class="day" aria-live="polite">
+          <span class="weekday">{{ selected().weekday }}</span>
+          {{ selected().day }}
+        </p>
 
-          <div class="controls">
+        <!-- The chosen day with three days before and after it. -->
+        <div class="week">
+          @for (day of week(); track day.offset) {
             <button
               type="button"
-              class="step"
-              [attr.aria-label]="selected().previous"
-              (click)="timeService.shiftDate(-1)"
+              [attr.aria-pressed]="day.offset === 0"
+              [attr.aria-label]="day.label"
+              (click)="timeService.shiftDate(day.offset)"
             >
-              ‹
+              <span class="name">{{ day.weekday }}</span>
+              <strong>{{ day.number }}</strong>
+              <span class="name">{{ day.month }}</span>
+              <span class="dot" [class]="day.color"></span>
             </button>
-            <input
-              #dateInput
-              type="date"
-              [attr.aria-label]="texts().dateLabel"
-              [value]="timeService.selectedDate()"
-              (change)="timeService.selectDate(dateInput.value)"
-            />
-            <button
-              type="button"
-              class="step"
-              [attr.aria-label]="selected().next"
-              (click)="timeService.shiftDate(1)"
-            >
-              ›
-            </button>
-            <button type="button" class="now" (click)="timeService.selectToday()">
-              {{ texts().today }}
-            </button>
-          </div>
+          }
+        </div>
+
+        <div class="controls">
+          <button
+            type="button"
+            class="step"
+            [attr.aria-label]="selected().previous"
+            (click)="timeService.shiftDate(-1)"
+          >
+            ‹
+          </button>
+          <input
+            #dateInput
+            type="date"
+            [attr.aria-label]="texts().dateLabel"
+            [value]="timeService.selectedDate()"
+            (change)="timeService.selectDate(dateInput.value)"
+          />
+          <button
+            type="button"
+            class="step"
+            [attr.aria-label]="selected().next"
+            (click)="timeService.shiftDate(1)"
+          >
+            ›
+          </button>
+          <button type="button" class="now" (click)="timeService.selectToday()">
+            {{ texts().today }}
+          </button>
         </div>
       </div>
+
       <app-period-ring />
     </div>
   </section>

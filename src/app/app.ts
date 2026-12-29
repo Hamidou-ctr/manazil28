@@ -4,8 +4,10 @@ import { HoursTable } from './components/hours-table';
 import { LanguageSwitcher } from './components/language-switcher';
 import { PeriodList } from './components/period-list';
 import { PeriodRing } from './components/period-ring';
+import { STAR_PERIODS } from './data/star-periods';
 import { SolarSystem } from './components/solar-system';
 import { PLANET_RATINGS } from './logic/planetary-hours';
+import { findPeriodIndex } from './logic/star-calendar';
 import { LanguageService } from './services/language.service';
 import { TimeService } from './services/time.service';
 
@@ -45,5 +47,20 @@ export class App {
       previous: label(-1),
       next: label(1),
     };
+  });
+
+  protected readonly week = computed(() => {
+    const [year, month, day] = this.timeService.selectedDate().split('-').map(Number);
+    return [-3, -2, -1, 0, 1, 2, 3].map((offset) => {
+      const date = new Date(year, month - 1, day + offset);
+      return {
+        offset,
+        weekday: this.languageService.weekdayName(date.getDay(), 'short'),
+        number: date.getDate(),
+        month: this.languageService.shortMonthName(date.getMonth()),
+        label: this.languageService.formatDayAndMonth(date),
+        color: STAR_PERIODS[findPeriodIndex(date)].color,
+      };
+    });
   });
 }

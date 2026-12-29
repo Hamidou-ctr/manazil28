@@ -98,7 +98,7 @@ import { TimeService } from '../services/time.service';
                 }
               </tr>
               @for (row of section.rows; track $index) {
-                <tr>
+                <tr [style.animation-delay.ms]="$index * 25">
                   <th class="row-name" scope="row">
                     <bdi dir="ltr"
                       ><span>{{ row.start }}</span
@@ -109,6 +109,7 @@ import { TimeService } from '../services/time.service';
                   @for (cell of row.cells; track $index) {
                     <td
                       [class.current]="cell.isCurrent"
+                      [class.today-column]="$index === today()"
                       [class.other]="$index !== weekday()"
                       [attr.data-rating]="cell.rating"
                     >
@@ -348,6 +349,7 @@ import { TimeService } from '../services/time.service';
       background: var(--bad);
     }
   `,
+  styleUrl: './hours-table-effects.css',
   host: { class: 'band' },
 })
 export class HoursTable {

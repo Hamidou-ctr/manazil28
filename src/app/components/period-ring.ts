@@ -1,13 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { STAR_PERIODS } from '../data/star-periods';
 import { RATING_SIGNS } from '../logic/planetary-hours';
-import { PERIOD_RATINGS, findPeriodIndex, periodRange } from '../logic/star-calendar';
+import { PERIOD_RATINGS, findPeriodIndex, periodProgress } from '../logic/star-calendar';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
 const STEP = (2 * Math.PI) / STAR_PERIODS.length;
 const GAP = 0.014;
-const DAY = 24 * 60 * 60 * 1000;
 
 function point(radius: number, angle: number): string {
   return `${(radius * Math.sin(angle)).toFixed(1)} ${(-radius * Math.cos(angle)).toFixed(1)}`;
@@ -23,15 +22,7 @@ function segmentPath(outer: number, inner: number, from: number, to: number): st
 
 /** Where a date sits on the ring. Every period has the same width, whatever its length in days. */
 function angleOf(date: Date): number {
-  const day = new Date(2026, date.getMonth(), date.getDate());
-  const index = findPeriodIndex(day);
-  const { start, end } = periodRange(index);
-  // The last period runs past New Year.
-  const passed = (day.getTime() - start.getTime()) / DAY;
-  const length = (end.getTime() - start.getTime()) / DAY + 1;
-  const year = 365;
-  const fraction = ((passed + year) % year) / ((length + year) % year);
-  return (index + fraction) * STEP;
+  return (findPeriodIndex(date) + periodProgress(date)) * STEP;
 }
 
 @Component({

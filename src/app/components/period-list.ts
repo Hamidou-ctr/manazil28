@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { STAR_PERIODS } from '../data/star-periods';
 import { PeriodColor } from '../data/translations';
 import { RATING_SIGNS } from '../logic/planetary-hours';
-import { PERIOD_RATINGS, findPeriodIndex } from '../logic/star-calendar';
+import { PERIOD_RATINGS, findPeriodIndex, periodProgress } from '../logic/star-calendar';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
@@ -42,6 +42,7 @@ import { TimeService } from '../services/time.service';
             [class.today]="period.index === todayIndex()"
             [attr.data-rating]="period.rating"
             [attr.aria-pressed]="period.index === timeService.selectedPeriod()"
+            [style.animation-delay.ms]="$index * 30"
             (click)="timeService.selectPeriod(period.index)"
           >
             <span class="top">
@@ -52,6 +53,11 @@ import { TimeService } from '../services/time.service';
               }
             </span>
             <span class="dates">{{ languageService.formatPeriod(period.index) }}</span>
+            @if (period.index === todayIndex()) {
+              <span class="passed" aria-hidden="true">
+                <span [style.inline-size.%]="passed()"></span>
+              </span>
+            }
             <span class="bottom">
               <span>{{ texts().colors[period.color] }}</span>
               <span class="rating">
@@ -226,6 +232,7 @@ import { TimeService } from '../services/time.service';
       background: var(--deep);
     }
   `,
+  styleUrl: './period-list-effects.css',
   host: { class: 'band' },
 })
 export class PeriodList {
@@ -241,6 +248,7 @@ export class PeriodList {
   ) as Record<PeriodColor, number>;
   protected readonly colorFilter = signal<PeriodColor | null>(null);
   protected readonly todayIndex = computed(() => findPeriodIndex(this.timeService.now()));
+  protected readonly passed = computed(() => periodProgress(this.timeService.now()) * 100);
   protected readonly periods = computed(() => {
     const filter = this.colorFilter();
     return STAR_PERIODS.map(({ color }, index) => ({

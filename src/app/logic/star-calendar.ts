@@ -29,3 +29,14 @@ export function periodRange(index: number): { start: Date; end: Date } {
     end: new Date(2026, next.startMonth - 1, next.startDay - 1),
   };
 }
+
+/** How far into its period a date lies: 0 on the first day, just under 1 on the last. */
+export function periodProgress(date: Date): number {
+  const day = new Date(2026, date.getMonth(), date.getDate());
+  const { start, end } = periodRange(findPeriodIndex(day));
+  const days = (from: Date, to: Date) => Math.round((to.getTime() - from.getTime()) / 86_400_000);
+  // The last period runs past New Year, so negative differences wrap around the year.
+  const passed = (days(start, day) + 365) % 365;
+  const length = (days(start, end) + 365) % 365;
+  return passed / (length + 1);
+}

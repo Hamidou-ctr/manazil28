@@ -1,0 +1,72 @@
+/* Effects for the 28 period cards. --rating is the colour of the card's meaning. */
+.period {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: inset 0 0 38px -18px var(--rating);
+  animation: appear 0.5s ease-out both;
+}
+.period:hover {
+  box-shadow:
+    inset 0 0 38px -12px var(--rating),
+    0 12px 28px -12px var(--rating);
+}
+
+/* A large faint moon in the corner. */
+.period::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -26px;
+  inset-block-start: -26px;
+  inline-size: 104px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff1f, #ffffff08 70%);
+}
+.moon {
+  box-shadow: 0 0 10px #f6f0e166;
+}
+
+/* A streak of light crosses the chosen card. */
+.period[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset-block: -20%;
+  inset-inline-start: 0;
+  inline-size: 28%;
+  background: linear-gradient(90deg, transparent, #ffffff47, transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  animation: shine 5s ease-in-out infinite;
+}
+
+/* How much of today's period has passed. */
+.passed {
+  display: block;
+  block-size: 6px;
+  border-radius: 3px;
+  background: #ffffff40;
+  overflow: hidden;
+}
+.passed span {
+  display: block;
+  block-size: 100%;
+  background: var(--ink);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes shine {
+  0%,
+  55% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(520%) skewX(-18deg);
+  }
+}

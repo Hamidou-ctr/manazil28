@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { toAdlam } from './logic/adlam';
 import { calendarDayHours, findCurrentHour, hourSpan, planetOfHour } from './logic/planetary-hours';
-import { PERIOD_RATINGS, findPeriodIndex } from './logic/star-calendar';
+import { PERIOD_RATINGS, findPeriodIndex, periodProgress } from './logic/star-calendar';
 import { LanguageService } from './services/language.service';
 import { TimeService } from './services/time.service';
 
@@ -22,6 +22,14 @@ describe('Period colours', () => {
       black: 'unfavourable',
       mixed: 'ambivalent',
     });
+  });
+});
+
+describe('Period progress', () => {
+  it('runs from the first to the last day, also across New Year', () => {
+    expect(periodProgress(new Date(2026, 0, 4))).toBe(0);
+    expect(periodProgress(new Date(2026, 11, 22))).toBe(0);
+    expect(periodProgress(new Date(2027, 0, 3))).toBeCloseTo(12 / 13);
   });
 });
 

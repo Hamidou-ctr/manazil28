@@ -15,6 +15,7 @@ import { TimeService } from '../services/time.service';
     <div class="content">
       @if (details(); as details) {
         <div class="card" [attr.data-rating]="details.rating">
+          <span class="watermark" aria-hidden="true">{{ details.symbol }}</span>
           <span class="symbol" aria-hidden="true">{{ details.symbol }}</span>
 
           <div class="planet" aria-live="polite">
@@ -198,6 +199,119 @@ import { TimeService } from '../services/time.service';
     }
     .rating.unfavourable {
       color: var(--on-bad);
+    }
+    /* Effects: they use the text colour, so they fit every rating. */
+    .card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid #ffffff59;
+      box-shadow:
+        0 0 55px -14px var(--glow, var(--accent)),
+        inset 0 1px 0 #ffffff80;
+    }
+    .card[data-rating='favourable'] {
+      --glow: #8fd6a2;
+    }
+    .card[data-rating='unfavourable'] {
+      --glow: var(--bad);
+    }
+    .card[data-rating='ambivalent'] {
+      --glow: var(--mixed-4);
+    }
+    /* A streak of light that crosses the card now and then. */
+    .card::after {
+      content: '';
+      position: absolute;
+      inset-block: -20%;
+      inset-inline-start: 0;
+      inline-size: 22%;
+      background: linear-gradient(90deg, transparent, #ffffff52, transparent);
+      transform: translateX(-160%) skewX(-18deg);
+      pointer-events: none;
+      animation: shine 7s ease-in-out infinite;
+    }
+    .watermark {
+      position: absolute;
+      z-index: -1;
+      inset-inline-end: 24%;
+      inset-block-start: 50%;
+      translate: 0 -50%;
+      font-size: clamp(180px, 26vw, 320px);
+      line-height: 1;
+      opacity: 0.09;
+      pointer-events: none;
+    }
+    .symbol {
+      position: relative;
+      box-shadow: 0 0 30px #ffffffa6;
+    }
+    /* A dotted orbit with a small moon around the symbol. */
+    .symbol::before,
+    .symbol::after {
+      content: '';
+      position: absolute;
+      inset: -11px;
+      border-radius: 50%;
+      animation: turn 30s linear infinite;
+    }
+    .symbol::before {
+      border: 2px dashed currentColor;
+      color: var(--ink);
+      opacity: 0.85;
+    }
+    .symbol::after {
+      inset: -16px;
+      background: radial-gradient(circle 6px at 50% 6px, var(--deep) 95%, transparent);
+      animation-duration: 8s;
+    }
+    .bar {
+      overflow: visible;
+    }
+    .bar span {
+      position: relative;
+      box-shadow: 0 0 10px #0006;
+    }
+    .bar span::after {
+      content: '';
+      position: absolute;
+      inset-inline-end: -9px;
+      inset-block-start: 50%;
+      inline-size: 18px;
+      block-size: 18px;
+      margin-block-start: -9px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--deep);
+      animation: beat 2s ease-out infinite;
+    }
+    .next {
+      margin-block-start: 4px;
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #ffffff38;
+    }
+    @keyframes turn {
+      to {
+        rotate: 360deg;
+      }
+    }
+    @keyframes shine {
+      0%,
+      60% {
+        transform: translateX(-160%) skewX(-18deg);
+      }
+      100% {
+        transform: translateX(620%) skewX(-18deg);
+      }
+    }
+    @keyframes beat {
+      from {
+        box-shadow: 0 0 0 0 #ffffffcc;
+      }
+      to {
+        box-shadow: 0 0 0 10px #ffffff00;
+      }
     }
   `,
   host: { class: 'band' },

@@ -279,3 +279,13 @@ label input {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* No moving effects for people who turned motion off on their device. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

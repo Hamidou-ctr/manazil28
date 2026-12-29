@@ -26,7 +26,12 @@ const FOOTER_MOONS = Array.from({ length: 28 }, (_, i) => {
 @Component({
   imports: [LanguageSwitcher, PeriodRing, CurrentHour, SolarSystem, HoursTable, PeriodList],
   selector: 'app-root',
-  styleUrls: ['./app.css', './app-footer-effects.css', './app-hero-effects.css'],
+  styleUrls: [
+    './app.css',
+    './app-footer-effects.css',
+    './app-hero-effects.css',
+    './app-hero-card.css',
+  ],
   templateUrl: './app.html',
   host: { '[attr.data-hour]': 'hourRating()' },
 })

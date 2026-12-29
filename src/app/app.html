@@ -23,10 +23,17 @@
       </div>
 
       <div class="date-card">
-        <p class="day" aria-live="polite">
-          <span class="weekday">{{ selected().weekday }}</span>
-          {{ selected().day }}
-        </p>
+        <div class="today-head">
+          <!-- A leaf of a tear-off calendar. -->
+          <span class="leaf" aria-hidden="true">
+            <span>{{ week()[3].month }}</span>
+            <b>{{ week()[3].number }}</b>
+          </span>
+          <p class="day" aria-live="polite">
+            <span class="weekday">{{ selected().weekday }}</span>
+            {{ selected().day }}
+          </p>
+        </div>
 
         <!-- The chosen day with three days before and after it. -->
         <div class="week">

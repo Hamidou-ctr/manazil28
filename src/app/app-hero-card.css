@@ -1,0 +1,104 @@
+/* A small star between two lines closes the title. */
+.heading::after {
+  content: '✦';
+  justify-self: center;
+  inline-size: min(100%, 340px);
+  color: #f6c56b;
+  font-size: 24px;
+  text-shadow: 0 0 14px #f6c56b;
+  background:
+    linear-gradient(90deg, transparent, var(--accent)) left / 40% 2px no-repeat,
+    linear-gradient(90deg, var(--accent), transparent) right / 40% 2px no-repeat;
+}
+
+/* The date, the week and the buttons sit together on one pane of glass. */
+.introduction .date-card {
+  gap: 20px;
+  inline-size: min(100%, 780px);
+  padding: clamp(14px, 3vw, 30px);
+  border: 1px solid transparent;
+  border-radius: 40px;
+  background:
+    linear-gradient(160deg, #142250e6, #080e22f2) padding-box,
+    linear-gradient(130deg, var(--accent), #b7a4f766, #f6c56b88, var(--accent)) border-box;
+  box-shadow:
+    0 30px 70px -30px #000,
+    0 0 50px -16px var(--hour-glow, var(--accent));
+}
+.today-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 24px;
+}
+.leaf {
+  display: grid;
+  inline-size: 104px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--ink);
+  color: #0c1634;
+  box-shadow: 0 12px 26px -8px #000;
+  rotate: -4deg;
+}
+.leaf span {
+  padding: 2px;
+  background: var(--hour, var(--accent));
+  color: var(--on-hour, var(--on-accent));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.leaf b {
+  font: 900 56px/1.35 var(--title-font);
+}
+.today-head .weekday {
+  letter-spacing: 0.3em;
+}
+
+/* The week: rounded tiles instead of narrow pills. */
+.date-card .week button {
+  border-radius: 24px;
+}
+/* Not the chosen day: it takes the colour of the current hour. */
+.date-card .week button[aria-pressed='false'] {
+  background: #ffffff0f;
+}
+.date-card .week button[aria-pressed='true'] {
+  scale: 1.06;
+}
+
+/* Previous day, date and next day form one bar. */
+.date-card .controls {
+  align-items: center;
+}
+.date-card .step {
+  block-size: 48px;
+  inline-size: 48px;
+  background: #ffffff14;
+}
+.date-card .controls input {
+  inline-size: 210px;
+  min-height: 48px;
+  border-radius: 999px;
+  text-align: center;
+}
+.date-card .now {
+  min-height: 48px;
+}
+
+/* Phone: the arrows stay beside the date, the Today button goes below. */
+@media (max-width: 640px) {
+  .date-card .step {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+  .date-card .controls {
+    gap: 6px;
+  }
+  .date-card .controls input {
+    inline-size: calc(100% - 100px);
+    padding-inline: 10px;
+  }
+}

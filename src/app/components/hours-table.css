@@ -1,0 +1,143 @@
+/* A plain table: one field per hour, in the colour of its meaning. */
+:host {
+  display: block;
+}
+.content,
+.controls,
+.views,
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.content {
+  flex-direction: column;
+  gap: 20px;
+}
+.controls {
+  gap: 12px;
+  align-items: end;
+}
+.views button {
+  padding-inline: 20px;
+}
+
+[data-rating='favourable'] {
+  --rating: #8fd6a2;
+  --on-rating: var(--on-accent);
+}
+[data-rating='unfavourable'] {
+  --rating: var(--bad);
+  --on-rating: var(--on-bad);
+}
+[data-rating='ambivalent'] {
+  --rating: var(--mixed);
+  --on-rating: var(--on-accent);
+}
+.legend span {
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--rating);
+  color: var(--on-rating);
+  font-size: 17px;
+}
+i {
+  font-style: normal;
+  margin-inline-end: 6px;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+table {
+  table-layout: fixed;
+  inline-size: 100%;
+  min-inline-size: 900px;
+  border-spacing: 4px;
+}
+th {
+  padding: 8px 4px;
+  border-radius: 10px;
+}
+td {
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: var(--rating);
+  color: var(--on-rating);
+  text-align: center;
+}
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.when {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.symbol {
+  inline-size: 36px;
+  block-size: 36px;
+}
+.cell i {
+  display: none;
+}
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The current hour: a white frame, and its time in the colour of the hour. */
+td.current {
+  outline: 3px solid #fff;
+  font-weight: 700;
+}
+td.current .when {
+  padding-inline: 8px;
+  border-radius: 999px;
+  background: var(--hour, #fff);
+  color: var(--on-hour, #071022);
+  box-shadow: 0 0 0 2px #071022;
+}
+.picker {
+  display: none;
+}
+
+/* Phone: one weekday, switched with the buttons. */
+@media (max-width: 640px) {
+  .picker {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .picker button {
+    padding: 4px 0;
+  }
+  .picker button.today {
+    border: 2px solid var(--accent);
+  }
+  table {
+    min-inline-size: 0;
+  }
+  .cell {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+    padding-inline: 6px;
+  }
+  .name {
+    margin-inline-end: auto;
+  }
+  .when {
+    order: 1;
+    font-size: 18px;
+  }
+  .other {
+    display: none;
+  }
+}

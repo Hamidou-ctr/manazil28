@@ -84,9 +84,6 @@ import { TimeService } from '../services/time.service';
           @for (section of visibleSections(); track section.label) {
             <tbody>
               <tr class="section">
-                <th class="row-name" scope="row">
-                  {{ section.label }}
-                </th>
                 @for (name of section.names; track $index) {
                   <th
                     scope="col"
@@ -98,15 +95,7 @@ import { TimeService } from '../services/time.service';
                 }
               </tr>
               @for (row of section.rows; track $index) {
-                <tr [style.animation-delay.ms]="$index * 25">
-                  <th class="row-name" scope="row" [class.night]="row.isNight">
-                    <img class="daytime" [src]="row.isNight ? images.moon : images.sun" alt="" />
-                    <bdi dir="ltr"
-                      ><span>{{ row.start }}</span
-                      ><span class="dash"> – </span><span>{{ row.end }}</span></bdi
-                    >
-                    <span class="suffix">{{ texts().clockSuffix }}</span>
-                  </th>
+                <tr>
                   @for (cell of row.cells; track $index) {
                     <td
                       [class.current]="cell.isCurrent"
@@ -116,7 +105,6 @@ import { TimeService } from '../services/time.service';
                     >
                       <span class="cell">
                         <span class="when">
-                          <img [src]="row.isNight ? images.moon : images.sun" alt="" />
                           <bdi dir="ltr">{{ row.start }}–{{ row.end }}</bdi>
                         </span>
                         <img class="symbol" [src]="images[cell.planet]" alt="" />
@@ -134,224 +122,7 @@ import { TimeService } from '../services/time.service';
       </div>
     </div>
   `,
-  styles: `
-    :host {
-      display: block;
-      background: #071b22a6;
-    }
-    .content {
-      display: grid;
-      gap: 20px;
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: end;
-    }
-    .views {
-      display: flex;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
-      background: var(--background);
-    }
-    .views button {
-      min-height: 36px;
-      padding-inline: 20px;
-      border: 0;
-    }
-    .views button[aria-pressed='false']:hover {
-      background: var(--lift);
-    }
-    /* Same meaning as for the card of the current hour: green, red and blue. */
-    [data-rating='favourable'] {
-      --rating: #8fd6a2;
-    }
-    [data-rating='unfavourable'] {
-      --rating: var(--bad);
-    }
-    [data-rating='ambivalent'] {
-      --rating: #9fcdf5;
-    }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 20px;
-    }
-    .legend span {
-      display: inline-flex;
-      gap: 8px;
-      padding: 3px 14px;
-      border-radius: 999px;
-      background: color-mix(in srgb, var(--rating) 14%, transparent);
-    }
-    i {
-      font-style: normal;
-      font-weight: 600;
-      color: var(--rating, inherit);
-    }
-    .legend i {
-      color: var(--rating);
-    }
-    .scroll {
-      overflow-x: auto;
-      padding: 8px;
-      border: 1px solid #1d4450;
-      border-radius: 24px;
-      background: var(--background);
-    }
-    table {
-      border-collapse: separate;
-      border-spacing: 4px;
-      width: 100%;
-      min-width: 760px;
-      font-size: 21px;
-    }
-    th,
-    td {
-      padding: 6px;
-      text-align: start;
-      white-space: nowrap;
-      border-radius: 10px;
-    }
-    td {
-      background: color-mix(in srgb, var(--rating) 11%, transparent);
-    }
-    .cell {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .symbol {
-      inline-size: 2.2em;
-      block-size: 2.2em;
-    }
-    .cell i {
-      margin-inline-start: auto;
-    }
-    .hidden {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-    .row-name {
-      position: sticky;
-      inset-inline-start: 0;
-      z-index: 1;
-      background: var(--background);
-      width: 150px;
-    }
-    .suffix {
-      margin-inline-start: 0.3em;
-      font-size: 0.8em;
-      font-weight: 400;
-      color: var(--soft);
-    }
-    bdi {
-      font-variant-numeric: tabular-nums;
-    }
-    .section th {
-      font-weight: 600;
-      padding-block: 10px;
-      border-bottom: 2px solid #1d4450;
-      border-radius: 10px 10px 0 0;
-    }
-    .section th.today {
-      background: var(--ink);
-      color: var(--deep);
-      border-color: var(--ink);
-    }
-    .picker {
-      display: none;
-    }
-    td.current {
-      background: var(--rating);
-      color: var(--on-accent);
-      font-weight: 600;
-      box-shadow: 0 0 16px -2px var(--rating);
-    }
-    td.current i {
-      color: inherit;
-    }
-    /* Phone: one weekday in large type, switched with the buttons. */
-    @media (max-width: 640px) {
-      .picker {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
-      }
-      .picker button {
-        min-height: 52px;
-        padding: 4px 0;
-        border-radius: 14px;
-        font-size: 20px;
-        line-height: 1.3;
-      }
-      .picker button.today {
-        border: 2px solid var(--accent);
-      }
-      .scroll {
-        padding: 2px;
-        border-radius: 18px;
-      }
-      table {
-        min-width: 0;
-        font-size: 24px;
-      }
-      th,
-      td {
-        padding: 12px 8px;
-        white-space: normal;
-      }
-      .row-name {
-        position: static;
-        width: 1%;
-        white-space: nowrap;
-      }
-      .other {
-        display: none;
-      }
-    }
-    td[data-rating='ambivalent'] {
-      background: var(--mixed-soft);
-    }
-    /* White reads better than blue on the colourful background. */
-    td[data-rating='ambivalent']:not(.current) i {
-      color: var(--ink);
-    }
-    td.current[data-rating='ambivalent'] {
-      background: var(--mixed);
-    }
-    .legend span[data-rating='ambivalent'],
-    .legend span[data-rating='ambivalent'] i {
-      color: var(--deep);
-    }
-    .legend span[data-rating='ambivalent'] {
-      background: var(--mixed);
-    }
-    td.current[data-rating='unfavourable'] {
-      color: var(--on-bad);
-    }
-    td[data-rating='unfavourable'] i {
-      color: var(--on-bad);
-    }
-    td[data-rating='unfavourable']:not(.current) {
-      background: color-mix(in srgb, var(--bad) 45%, transparent);
-    }
-    .legend span[data-rating='unfavourable'],
-    .legend span[data-rating='unfavourable'] i {
-      color: var(--on-bad);
-    }
-    .legend span[data-rating='unfavourable'] {
-      background: var(--bad);
-    }
-  `,
-  styleUrls: ['./hours-table-effects.css', './hours-table-look.css'],
+  styleUrl: './hours-table.css',
   host: { class: 'band' },
 })
 export class HoursTable {

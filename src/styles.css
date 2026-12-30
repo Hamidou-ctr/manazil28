@@ -221,9 +221,7 @@ app-root[data-hour='ambivalent'] {
 app-root[data-hour] button[aria-pressed='true']:not(.period),
 app-root[data-hour] .date-card .controls button.now,
 /* Today's heading in the table of the planetary hours. */
-app-root[data-hour] app-hours-table .scroll tr.section th.today,
-/* The clock time of the current hour. */
-app-root[data-hour] app-hours-table .scroll tr:has(td.current) th.row-name {
+app-root[data-hour] app-hours-table .scroll tr.section th.today {
   border-color: transparent;
   background: var(--hour);
   color: var(--on-hour);

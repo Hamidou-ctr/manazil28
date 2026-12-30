@@ -65,7 +65,12 @@ import { TimeService } from '../services/time.service';
       }
     </div>
   `,
-  styleUrls: ['./current-hour-effects.css', './current-hour-look.css', './current-hour-tiles.css'],
+  styleUrls: [
+    './current-hour-effects.css',
+    './current-hour-look.css',
+    './current-hour-tiles.css',
+    './current-hour-phone.css',
+  ],
   host: { class: 'band' },
 })
 export class CurrentHour {

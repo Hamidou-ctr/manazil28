@@ -31,3 +31,10 @@ button[aria-pressed='true'] {
     padding-inline: 6px;
   }
 }
+
+@media (max-width: 640px) {
+  button {
+    min-height: 36px;
+    font-size: 15px;
+  }
+}

@@ -90,3 +90,12 @@ strong {
 app-period-ring {
   inline-size: min(100%, 680px);
 }
+
+@media (max-width: 640px) {
+  .introduction {
+    gap: 18px;
+  }
+  .lead {
+    font-size: 18px;
+  }
+}

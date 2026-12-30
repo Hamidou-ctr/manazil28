@@ -1,36 +1,26 @@
-/* The end of the page, kept simple: name and note on one side, the arrow on the other. */
+/* The end of the page: only the note and the way back up. */
 footer {
-  border-block-start: 1px solid #9fcdf533;
-  background: var(--deep);
   color: var(--soft);
+  text-align: center;
 }
 footer .content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 4px 16px;
-}
-footer .logo {
-  font-size: calc(30px * var(--script-scale));
-  line-height: 1.2;
-  color: var(--ink);
+  justify-items: center;
+  gap: 12px;
 }
 footer p {
-  grid-column: 1;
   font-size: 17px;
 }
 .up {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  inline-size: 52px;
+  inline-size: 44px;
   aspect-ratio: 1;
   padding: 0;
-  border: 1px solid var(--accent);
+  border: 1px solid #9fcdf544;
   border-radius: 50%;
   background: transparent;
   color: var(--ink);
-  font: 26px system-ui, sans-serif;
+  font: 22px system-ui, sans-serif;
 }
 .up:hover {
-  background: #48bed133;
+  background: var(--lift);
 }

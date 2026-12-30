@@ -13,9 +13,6 @@
   <app-hours-table />
 
   <section class="band hero">
-    <img class="deco saturn" src="planets/hd/saturn.svg" alt="" />
-    <img class="deco earth" src="planets/hd/earth.svg" alt="" />
-    <img class="deco mars" src="planets/hd/mars.svg" alt="" />
     <div class="content introduction">
       <div class="heading">
         <h1>{{ texts().title }}</h1>
@@ -23,17 +20,10 @@
       </div>
 
       <div class="date-card">
-        <div class="today-head">
-          <!-- A leaf of a tear-off calendar. -->
-          <span class="leaf" aria-hidden="true">
-            <span>{{ week()[3].month }}</span>
-            <b>{{ week()[3].number }}</b>
-          </span>
-          <p class="day" aria-live="polite">
-            <span class="weekday">{{ selected().weekday }}</span>
-            {{ selected().day }}
-          </p>
-        </div>
+        <p class="day" aria-live="polite">
+          <span class="weekday">{{ selected().weekday }}</span>
+          {{ selected().day }}
+        </p>
 
         <!-- The chosen day with three days before and after it. -->
         <div class="week">
@@ -47,10 +37,7 @@
               <span class="name">{{ day.weekday }}</span>
               <strong>{{ day.number }}</strong>
               <span class="name">{{ day.month }}</span>
-              <!-- The moon of the period of that day. -->
-              <span class="dot" [class]="day.color">
-                <img src="planets/hd/moon.svg" alt="" />
-              </span>
+              <span class="dot" [class]="day.color"></span>
             </button>
           }
         </div>
@@ -94,7 +81,6 @@
 
 <footer class="band">
   <div class="content">
-    <span class="logo">Manazil28</span>
     <p>{{ texts().footer }}</p>
     <button type="button" class="up" [attr.aria-label]="texts().title" (click)="scrollToTop()">
       <span aria-hidden="true">↑</span>

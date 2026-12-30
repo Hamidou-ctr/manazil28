@@ -14,13 +14,7 @@ import { TimeService } from './services/time.service';
 @Component({
   imports: [LanguageSwitcher, PeriodRing, CurrentHour, SolarSystem, HoursTable, PeriodList],
   selector: 'app-root',
-  styleUrls: [
-    './app.css',
-    './app-footer-effects.css',
-    './app-hero-effects.css',
-    './app-hero-card.css',
-    './app-hero-arch.css',
-  ],
+  styleUrls: ['./app.css', './app-footer-effects.css', './app-hero-effects.css'],
   templateUrl: './app.html',
   host: { '[attr.data-hour]': 'hourRating()' },
 })

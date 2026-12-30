@@ -1,16 +1,4 @@
-/* The top of the calendar: title, week strip and wheel, one below the other in deep space. */
-.hero {
-  padding-block: clamp(32px, 5vw, 64px) 32px;
-  background-image:
-    radial-gradient(circle 1.5px at 8% 12%, #fff 90%, transparent),
-    radial-gradient(circle 1px at 22% 58%, #fff 90%, transparent),
-    radial-gradient(circle 2px at 76% 8%, #fff 90%, transparent),
-    radial-gradient(circle 1.5px at 93% 40%, #fff 90%, transparent),
-    radial-gradient(circle 1px at 86% 78%, #fff 90%, transparent),
-    radial-gradient(ellipse 45% 30% at 15% 20%, #6a2fb055, transparent 70%),
-    radial-gradient(ellipse 60% 45% at 50% 70%, #1479b055, transparent 70%),
-    radial-gradient(ellipse 40% 30% at 88% 25%, #b0307a40, transparent 70%);
-}
+/* The top of the calendar, kept simple: title, date, week and wheel one below the other. */
 .introduction {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -20,70 +8,48 @@
 }
 .heading {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   max-inline-size: 760px;
 }
 h1 {
-  font-size: calc(clamp(43px, 6vw, 85px) * var(--script-scale));
-  padding-block-end: 0.08em;
-  background: linear-gradient(100deg, var(--ink), var(--accent), #b7a4f7, #f6c56b, var(--ink));
-  background-size: 250% 100%;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 22px #48bed166);
-  animation: flow 10s linear infinite;
+  font-size: calc(clamp(40px, 5vw, 62px) * var(--script-scale));
 }
 .lead {
   margin-inline: auto;
-  font-size: 25px;
   color: var(--soft);
 }
-
 .date-card {
   display: grid;
   gap: 16px;
   inline-size: min(100%, 720px);
 }
 .day {
-  font: 700 clamp(36px, 4vw, 52px) / 1.2 var(--title-font);
-  text-shadow: 0 0 22px #b7a4f780;
+  font: 700 clamp(34px, 4vw, 46px) / 1.2 var(--title-font);
 }
 .weekday {
   display: block;
-  font: 600 21px var(--body-font);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font: 600 20px var(--body-font);
   color: var(--accent);
 }
-
 .week {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: clamp(4px, 1vw, 10px);
-  align-items: center;
+  gap: clamp(4px, 1vw, 8px);
 }
 .week button {
   display: grid;
   justify-items: center;
   gap: 4px;
-  padding: 10px 0;
+  padding: 8px 0;
   border: 1px solid #9fcdf533;
-  border-radius: 999px;
-  background: #0c163499;
-  transition: translate 0.2s;
-}
-.week button:hover {
-  translate: 0 -5px;
-}
-.week button[aria-pressed='true'] {
-  padding-block: 20px;
+  border-radius: 16px;
+  background: transparent;
 }
 .name {
-  font-size: 17px;
-  opacity: 0.85;
+  font-size: 18px;
 }
 strong {
-  font: 700 clamp(28px, 3vw, 38px) / 1 var(--title-font);
+  font: 700 clamp(26px, 3vw, 32px) / 1 var(--title-font);
 }
 /* The colour of the period of that day. */
 .dot {
@@ -101,22 +67,21 @@ strong {
 .dot.mixed {
   background: linear-gradient(90deg, var(--ink) 50%, #040714 50%);
 }
-
 .controls {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
 }
-.step {
-  inline-size: 44px;
+/* Elsie draws these two arrows the wrong way round, so they use another font. */
+.date-card .step {
+  inline-size: 48px;
   padding: 0;
   border-radius: 50%;
-  font-size: 33px;
-  line-height: 1;
+  font: 32px / 1 system-ui, sans-serif;
 }
 .controls input {
-  inline-size: 180px;
+  inline-size: 210px;
 }
 .now {
   padding-inline: 26px;
@@ -124,50 +89,4 @@ strong {
 }
 app-period-ring {
   inline-size: min(100%, 680px);
-}
-
-/* Planets floating at the edges, only where there is room beside the content. */
-.deco {
-  display: none;
-  position: absolute;
-  pointer-events: none;
-  animation: float 7s ease-in-out infinite alternate;
-}
-@media (min-width: 1100px) {
-  .deco {
-    display: block;
-  }
-}
-.deco.saturn {
-  inline-size: 170px;
-  inset-block-start: 120px;
-  inset-inline-end: 3%;
-}
-.deco.mars {
-  inline-size: 74px;
-  inset-block-end: 12%;
-  inset-inline-start: 9%;
-  animation-delay: -3s;
-}
-.deco.earth {
-  inline-size: 110px;
-  inset-block-start: 190px;
-  inset-inline-start: 6%;
-  animation-delay: -5s;
-}
-
-@keyframes flow {
-  to {
-    background-position: -250% 0;
-  }
-}
-@keyframes float {
-  to {
-    translate: 0 -16px;
-  }
-}
-
-/* Elsie draws these two arrows the wrong way round. */
-.date-card .step {
-  font-family: system-ui, sans-serif;
 }

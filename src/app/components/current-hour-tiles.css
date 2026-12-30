@@ -90,3 +90,24 @@ strong {
     padding-inline: 4px;
   }
 }
+
+/* Phone: a smaller arrow, so it does not cover the times. */
+@media (max-width: 560px) {
+  div.card .time {
+    font-size: 28px;
+  }
+  .to {
+    padding-inline: 16px 4px;
+  }
+  .to small {
+    display: block;
+    margin: 0;
+  }
+  .to::before {
+    inset-block-start: calc(50% - 13px);
+    inset-inline-start: -13px;
+    inline-size: 26px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+}

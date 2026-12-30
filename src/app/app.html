@@ -47,7 +47,10 @@
               <span class="name">{{ day.weekday }}</span>
               <strong>{{ day.number }}</strong>
               <span class="name">{{ day.month }}</span>
-              <span class="dot" [class]="day.color"></span>
+              <!-- The moon of the period of that day. -->
+              <span class="dot" [class]="day.color">
+                <img src="planets/hd/moon.svg" alt="" />
+              </span>
             </button>
           }
         </div>
@@ -90,22 +93,7 @@
 </main>
 
 <footer class="band">
-  <!-- Dunes under the night sky, where travellers read the stations of the moon. -->
-  <svg class="dunes" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
-    <path class="far" d="M0 120C180 40 330 70 480 120S800 40 960 70s180 50 240 30V220H0Z" />
-    <path class="middle" d="M0 150C140 110 260 110 420 160S760 190 900 130s220-20 300 10v80H0Z" />
-    <path class="near" d="M0 185C200 140 380 200 600 195S980 140 1200 190v30H0Z" />
-  </svg>
   <div class="content">
-    <!-- The 28 stations of the moon form an arch over the name. -->
-    <svg class="arch" viewBox="0 0 600 124" aria-hidden="true">
-      @for (moon of moons; track $index) {
-        <g [attr.transform]="moon.place" [style.--i]="$index">
-          <circle r="8.5" />
-          <path [attr.d]="moon.light" />
-        </g>
-      }
-    </svg>
     <span class="logo">Manazil28</span>
     <p>{{ texts().footer }}</p>
     <button type="button" class="up" [attr.aria-label]="texts().title" (click)="scrollToTop()">

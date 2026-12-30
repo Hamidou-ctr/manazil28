@@ -1,0 +1,102 @@
+/* The date stands under a dome of stars, like a window into the night. */
+.introduction .date-card {
+  position: relative;
+  padding-block-start: clamp(34px, 6vw, 64px);
+  border-width: 3px;
+  border-radius: 50% 50% 44px 44px / 190px 190px 44px 44px;
+  background:
+    radial-gradient(circle 2px at 22% 14%, #fff 90%, transparent) padding-box,
+    radial-gradient(circle 1.5px at 76% 11%, #fff 90%, transparent) padding-box,
+    radial-gradient(circle 2px at 87% 24%, #fff 90%, transparent) padding-box,
+    radial-gradient(circle 1.5px at 12% 27%, #fff 90%, transparent) padding-box,
+    radial-gradient(circle 1px at 50% 5%, #fff 90%, transparent) padding-box,
+    radial-gradient(ellipse 70% 40% at 50% 0, #3b55b8aa, transparent) padding-box,
+    linear-gradient(#141f4ef2, #070b1cf7) padding-box,
+    linear-gradient(160deg, #f6c56b, #b7a4f7, var(--accent), #f6c56b) border-box;
+}
+
+/* Each day shows the moon of its period. */
+.date-card .week .dot {
+  position: relative;
+  inline-size: min(100% - 14px, 40px);
+  block-size: auto;
+  aspect-ratio: 1;
+  margin-block-start: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 0 12px -1px var(--shine);
+}
+.date-card .week .dot img {
+  display: block;
+  inline-size: 100%;
+}
+.date-card .week .dot::after {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+}
+.dot.white {
+  --shine: #8fd6a2;
+}
+.dot.black {
+  --shine: #ff4d4d;
+}
+.dot.mixed {
+  --shine: #d3a8ee;
+}
+.date-card .week .black::after {
+  background: #040714d0;
+}
+.date-card .week .mixed::after {
+  background: linear-gradient(90deg, transparent 50%, #040714e0 50%);
+}
+/* A ring in the colour of the meaning around the moon. */
+.date-card .week .dot {
+  outline: 3px solid var(--shine);
+  outline-offset: 1px;
+}
+.date-card .week button {
+  padding-block-end: 14px;
+}
+.date-card .week button[aria-pressed='true'] {
+  border: 3px solid #fff;
+}
+
+/* The buttons for the day lie together in one bar. */
+.date-card .controls {
+  justify-self: center;
+  padding: 8px;
+  border-radius: 999px;
+  background: #050816b3;
+}
+
+/* Two small stars beside the title. */
+.heading {
+  position: relative;
+}
+.heading::before {
+  content: '✧　　　✦';
+  justify-self: center;
+  color: #f6c56b;
+  font-size: 26px;
+  text-shadow: 0 0 14px #f6c56b;
+  animation: blink 3s ease-in-out infinite alternate;
+}
+
+@media (max-width: 640px) {
+  .introduction .date-card {
+    border-radius: 50% 50% 32px 32px / 90px 90px 32px 32px;
+    padding-inline: 8px;
+  }
+  .date-card .controls {
+    border-radius: 30px;
+  }
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.35;
+  }
+}

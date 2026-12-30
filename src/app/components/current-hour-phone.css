@@ -1,57 +1,23 @@
-/* Phone: planet and name side by side, the next hours as short rows. */
-@media (max-width: 560px) {
-  div.card {
-    grid-template-areas:
-      'head head'
-      'gauge planet'
-      'from to'
-      'next next';
-    row-gap: 12px;
-    padding: 14px 10px;
-    border-radius: 34px;
+/* Narrow screens: a smaller ring. */
+@media (max-width: 640px) {
+  .card {
+    padding: 18px 10px;
+    border-radius: 30px;
   }
-  .head {
-    gap: 6px;
-    font-size: 15px;
+  .ring {
+    inline-size: min(100%, 280px);
+    padding: 14px;
   }
-  .head span {
-    padding: 3px 12px;
-    letter-spacing: 0.04em;
+  .face img {
+    inline-size: 84px;
   }
-  div.card .gauge {
-    inline-size: 124px;
-    margin: 12px;
+  .count {
+    font-size: 70px;
   }
-  .planet {
-    flex-direction: column;
-    gap: 6px;
+  strong {
+    font-size: calc(42px * var(--script-scale));
   }
-  div.card strong {
-    font-size: calc(30px * var(--script-scale));
-    overflow-wrap: normal;
-  }
-  .rating,
-  .left {
-    padding: 4px 14px;
-    font-size: 18px;
-  }
-  .upcoming {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-    margin: 0;
-  }
-  .upcoming li[data-rating] {
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    align-items: center;
-    justify-items: start;
-    gap: 10px;
-    padding: 5px 14px 5px 6px;
-    border-width: 2px;
-    border-radius: 999px;
-    font-size: 19px;
-  }
-  .upcoming li img {
-    order: -1;
-    inline-size: 40px;
+  .time {
+    font-size: 26px;
   }
 }

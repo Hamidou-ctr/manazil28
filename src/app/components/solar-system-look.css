@@ -1,17 +1,17 @@
 /* A glowing frame around deep space. */
-.content svg {
+/* .content svg {
   border: 2px solid #b7a4f766;
   border-radius: 44px;
   box-shadow:
     0 0 70px -10px #6a5cff80,
     inset 0 0 90px #48bed133;
-}
+} */
 
 /* Every orbit has the colour of its planet. */
-.content .orbit {
+/* .content .orbit {
   stroke-width: 1.6px;
   stroke-opacity: 0.38;
-}
+} */
 
 .corona {
   fill: url(#corona);
@@ -54,7 +54,7 @@
   fill: #ffe7a8;
 }
 
-@keyframes breathe {
+/* @keyframes breathe {
   to {
     scale: 1.14;
   }
@@ -63,7 +63,7 @@
   to {
     rotate: 360deg;
   }
-}
+} */
 
 /* The stations of the moon: light, dark or half and half. */
 .station {

@@ -262,24 +262,24 @@ function media(query: string): boolean {
       display: block;
       inline-size: 100%;
       max-block-size: max(94vh, 480px);
-      border: 1px solid #1d4450;
+      /* border: 1px solid #1d4450; */
       border-radius: 28px;
     }
     .orbit {
       fill: none;
-      stroke: #9fcdf5;
+      /* stroke: #9fcdf5; */
       stroke-opacity: 0.22;
     }
     .day {
       font-size: 0.85em;
       font-weight: 700;
-      fill: #9fdcff;
+      /* fill: #9fdcff; */
     }
     .month {
       font-size: 0.65em;
       font-weight: 600;
       dominant-baseline: central;
-      fill: #9fdcff;
+      /* fill: #9fdcff; */
     }
     .small {
       font-size: 0.8em;
@@ -288,7 +288,7 @@ function media(query: string): boolean {
       fill: var(--ink);
       text-anchor: middle;
       paint-order: stroke;
-      stroke: #050816;
+     /*  stroke: #050816; */
       stroke-width: 4px;
     }
   `,

@@ -1,5 +1,5 @@
 /* Deep space: coloured clouds behind the orbits. */
-svg {
+/* svg {
   background:
     radial-gradient(ellipse 45% 35% at 18% 22%, #6a2fb055, transparent),
     radial-gradient(ellipse 50% 40% at 84% 78%, #1479b055, transparent),
@@ -8,7 +8,7 @@ svg {
   box-shadow:
     0 0 50px #48bed140,
     inset 0 0 60px #48bed126;
-}
+} */
 .star {
   fill: #fff;
   animation: twinkle 3s ease-in-out infinite alternate;
@@ -19,12 +19,12 @@ svg {
   }
 }
 
-.comet {
+/* .comet {
   stroke-linecap: round;
   stroke: #bfeaff;
   animation: fly 9s linear infinite;
   opacity: 0;
-}
+} */
 .comet.late {
   animation-delay: 4.5s;
 }
@@ -61,11 +61,11 @@ svg {
   stroke-dasharray: 0.1 5 0.1 13;
   animation-duration: 4s;
 }
-@keyframes drift {
+/* @keyframes drift {
   to {
     stroke-dashoffset: -105.6px;
   }
-}
+} */
 .belt.fine {
   animation-name: drift-fine;
 }

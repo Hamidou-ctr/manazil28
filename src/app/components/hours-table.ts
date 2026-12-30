@@ -245,7 +245,8 @@ export class HoursTable {
 
   /** For narrow screens. Four characters still tell the Pular days apart. */
   private shortDayName(weekday: number): string {
-    const name = this.languageService.weekdayName(weekday, 'short');
+    // Arabic has no short names; without the article they fit on a phone.
+    const name = this.languageService.weekdayName(weekday, 'short').replace(/^ال/, '');
     return this.texts().weekdays ? Array.from(name).slice(0, 4).join('') : name;
   }
 }

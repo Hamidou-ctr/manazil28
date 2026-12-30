@@ -54,7 +54,8 @@ export class App {
       const date = new Date(year, month - 1, day + offset);
       return {
         offset,
-        weekday: this.languageService.weekdayName(date.getDay(), 'short'),
+        // Arabic has no short names; without the article they fit on a phone.
+        weekday: this.languageService.weekdayName(date.getDay(), 'short').replace(/^ال/, ''),
         number: date.getDate(),
         month: this.languageService.shortMonthName(date.getMonth()),
         label: this.languageService.formatDayAndMonth(date),

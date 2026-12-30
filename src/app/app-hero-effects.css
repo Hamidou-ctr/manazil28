@@ -99,3 +99,10 @@ app-period-ring {
     font-size: 18px;
   }
 }
+
+/* Arabic day and month names are wide. */
+@media (max-width: 640px) {
+  :host-context([lang='ar']) .name {
+    font-size: 13px;
+  }
+}

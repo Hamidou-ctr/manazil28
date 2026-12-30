@@ -55,3 +55,10 @@
     font-size: 13px;
   }
 }
+
+/* Right to left, the arrow between the dates points the other way. */
+@media (max-width: 640px) {
+  :host-context([dir='rtl']) .dates i {
+    rotate: 90deg;
+  }
+}

@@ -88,3 +88,10 @@
     inset-block: 8px auto;
   }
 }
+
+/* Arabic day names are wide. */
+@media (max-width: 640px) {
+  :host-context([lang='ar']) .picker button {
+    font-size: 13px;
+  }
+}

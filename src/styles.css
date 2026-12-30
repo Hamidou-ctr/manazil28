@@ -238,9 +238,12 @@ body {
   margin: 0;
   color: var(--ink);
   font: 22px / 1.6 var(--body-font);
-  /* Elsie would join letters such as s and t into ornaments. */
-  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures no-historical-ligatures;
   overflow-x: clip;
+}
+/* Elsie would join letters such as s and t into ornaments. */
+body,
+body * {
+  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures no-historical-ligatures !important;
 }
 h1,
 h2 {

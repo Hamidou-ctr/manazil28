@@ -62,3 +62,15 @@
     rotate: 90deg;
   }
 }
+
+/* Pular words are long: colour, rating and dates stand below each other. */
+@media (max-width: 640px) {
+  :host-context([lang^='fuf']) .period {
+    grid-template-columns: 68px minmax(0, 1fr);
+    grid-template-areas:
+      'orbit color'
+      'orbit rating'
+      'orbit dates';
+    border-radius: 36px;
+  }
+}

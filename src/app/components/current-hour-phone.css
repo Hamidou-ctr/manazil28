@@ -27,7 +27,8 @@
     gap: 6px;
   }
   div.card strong {
-    font-size: calc(36px * var(--script-scale));
+    font-size: calc(30px * var(--script-scale));
+    overflow-wrap: normal;
   }
   .rating,
   .left {

@@ -142,7 +142,7 @@ export class HoursTable {
   protected readonly dayNames = computed(() =>
     WEEKDAYS.map((weekday) => ({
       long: this.languageService.weekdayName(weekday),
-      short: this.shortDayName(weekday),
+      short: this.languageService.shortWeekdayName(weekday),
     })),
   );
 
@@ -201,8 +201,8 @@ export class HoursTable {
             long: this.languageService.nightName(weekday),
             short:
               this.languageService.language() === 'ar'
-                ? this.shortDayName(weekday + 1)
-                : `${this.shortDayName(weekday)} ${this.shortDayName(weekday + 1)}`,
+                ? this.languageService.shortWeekdayName(weekday + 1)
+                : `${this.languageService.shortWeekdayName(weekday)} ${this.languageService.shortWeekdayName(weekday + 1)}`,
           }))
         : this.dayNames(),
       rows: HOURS.map((hour) => {
@@ -241,12 +241,5 @@ export class HoursTable {
         .querySelector('td.current')
         ?.scrollIntoView?.({ behavior: 'smooth', block: 'center', inline: 'center' }),
     );
-  }
-
-  /** For narrow screens. Four characters still tell the Pular days apart. */
-  private shortDayName(weekday: number): string {
-    // Arabic has no short names; without the article they fit on a phone.
-    const name = this.languageService.weekdayName(weekday, 'short').replace(/^ال/, '');
-    return this.texts().weekdays ? Array.from(name).slice(0, 4).join('') : name;
   }
 }

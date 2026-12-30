@@ -66,6 +66,12 @@ export class LanguageService {
     return `${this.formatDayAndMonth(start)} – ${this.formatDayAndMonth(end)}`;
   }
 
+  /** For narrow places. Arabic goes without the article; four letters still tell Pular days apart. */
+  shortWeekdayName(weekday: number): string {
+    const name = this.weekdayName(weekday, 'short').replace(/^ال/, '');
+    return this.texts().weekdays ? Array.from(name).slice(0, 4).join('') : name;
+  }
+
   weekdayName(weekday: number, width: 'long' | 'short' = 'long'): string {
     const weekdays = this.texts().weekdays;
     if (weekdays) {

@@ -48,6 +48,8 @@ i {
 
 .scroll {
   overflow-x: auto;
+  padding: 30px 14px 16px;
+  margin-inline: -14px;
 }
 table {
   table-layout: fixed;
@@ -92,17 +94,50 @@ td {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* The current hour: a white frame, and its time in the colour of the hour. */
+/* The current hour: larger than the others, with a golden frame that glows. */
 td.current {
-  outline: 3px solid #fff;
+  position: relative;
+  z-index: 1;
+  outline: 5px solid #ffd21f;
+  font-size: 1.1em;
   font-weight: 700;
+  scale: 1.1;
+  box-shadow:
+    0 0 0 9px #071022,
+    0 0 30px 14px #ffd21f;
+  animation: beat 1.4s ease-in-out infinite alternate;
+}
+td.current .symbol {
+  inline-size: 48px;
+  block-size: 48px;
+}
+/* A sign above it that says what it is. */
+td.current::before {
+  content: attr(data-now) ' ▼';
+  position: absolute;
+  inset-block-end: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: #ffd21f;
+  color: #071022;
+  font-size: 16px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px #000c;
 }
 td.current .when {
   padding-inline: 8px;
   border-radius: 999px;
-  background: var(--hour, #fff);
-  color: var(--on-hour, #071022);
-  box-shadow: 0 0 0 2px #071022;
+  background: #ffd21f;
+  color: #071022;
+}
+@keyframes beat {
+  to {
+    box-shadow:
+      0 0 0 9px #071022,
+      0 0 12px 9px #ffd21f;
+  }
 }
 .picker {
   display: none;
@@ -140,4 +175,28 @@ td.current .when {
   .other {
     display: none;
   }
+}
+
+/* Phone: the field is already wide, so it grows less. */
+@media (max-width: 640px) {
+  td.current {
+    scale: 1.02;
+  }
+}
+
+/* Spotlight: the rest steps back; its row and today's column stay a bit brighter. */
+table:has(td.current:not(.other)) td:not(.current) {
+  filter: brightness(0.45) saturate(0.8);
+}
+table:has(td.current:not(.other)) tr:has(td.current) td:not(.current),
+table:has(td.current:not(.other)) td.today-column:not(.current) {
+  filter: brightness(0.75);
+}
+table:has(td.current) td:not(.current):hover {
+  filter: none;
+}
+.jump {
+  align-self: start;
+  border: 2px solid #ffd21f;
+  font-weight: 700;
 }

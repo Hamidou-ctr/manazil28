@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { Rating } from '../data/translations';
 import {
   HOURS,
@@ -57,6 +57,10 @@ import { TimeService } from '../services/time.service';
         </div>
       </div>
 
+      <button type="button" class="jump" (click)="showCurrentHour()">
+        <span aria-hidden="true">◎</span> {{ texts().currentHour }}
+      </button>
+
       <div class="legend">
         @for (rating of ratings; track rating) {
           <span [attr.data-rating]="rating"
@@ -99,6 +103,7 @@ import { TimeService } from '../services/time.service';
                   @for (cell of row.cells; track $index) {
                     <td
                       [class.current]="cell.isCurrent"
+                      [attr.data-now]="cell.isCurrent ? texts().currentHour : null"
                       [class.today-column]="$index === today()"
                       [class.other]="$index !== weekday()"
                       [attr.data-rating]="cell.rating"
@@ -128,6 +133,7 @@ import { TimeService } from '../services/time.service';
 export class HoursTable {
   private readonly languageService = inject(LanguageService);
   protected readonly timeService = inject(TimeService);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly texts = this.languageService.texts;
   protected readonly signs = RATING_SIGNS;
   protected readonly images = PLANET_IMAGES;
@@ -224,6 +230,17 @@ export class HoursTable {
 
   private times(startMinute: number, endMinute: number) {
     return { start: formatTime(startMinute + 1440), end: formatTime(endMinute + 1440) };
+  }
+
+  /** Scrolls the table to the field of the current hour. */
+  protected showCurrentHour(): void {
+    // On a phone another weekday may be shown: go back to the current one first.
+    this.chosenWeekday.set(null);
+    setTimeout(() =>
+      this.element.nativeElement
+        .querySelector('td.current')
+        ?.scrollIntoView?.({ behavior: 'smooth', block: 'center', inline: 'center' }),
+    );
   }
 
   /** For narrow screens. Four characters still tell the Pular days apart. */

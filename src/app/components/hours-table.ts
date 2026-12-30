@@ -127,7 +127,7 @@ import { TimeService } from '../services/time.service';
       </div>
     </div>
   `,
-  styleUrl: './hours-table.css',
+  styleUrls: ['./hours-table.css', './hours-table-phone.css'],
   host: { class: 'band' },
 })
 export class HoursTable {

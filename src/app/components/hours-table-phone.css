@@ -1,0 +1,90 @@
+/* Phone: everything uses the full width, and the seven days fit in one row. */
+@media (max-width: 640px) {
+  .content {
+    gap: 14px;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .controls input {
+    inline-size: 100%;
+    border-radius: 14px;
+  }
+  .views {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--deep);
+  }
+  .views button {
+    border: 0;
+    padding-inline: 4px;
+  }
+  .jump {
+    align-self: stretch;
+    min-height: 48px;
+    border-radius: 999px;
+  }
+  .legend {
+    justify-content: center;
+    gap: 6px;
+  }
+  .legend span {
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+  .picker {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .picker button {
+    min-height: 56px;
+    padding: 4px 0;
+    border-radius: 999px;
+    font-size: 16px;
+  }
+  .scroll {
+    padding-inline: 10px;
+    margin-inline: -10px;
+  }
+  table {
+    border-spacing: 0 6px;
+  }
+  th {
+    font-size: 22px;
+  }
+  td {
+    padding: 8px 6px;
+    border-radius: 999px;
+  }
+  .symbol {
+    inline-size: 42px;
+    block-size: 42px;
+    padding: 2px;
+    border-radius: 50%;
+    background: #071022;
+  }
+  .when {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #071022d9;
+    color: #fff;
+    font-size: 17px;
+  }
+}
+
+/* The sign sits inside the current field, so it covers no other hour. */
+@media (max-width: 640px) {
+  td.current {
+    padding: 40px 10px 12px;
+    border-radius: 30px;
+  }
+  td.current::before {
+    inset-block: 8px auto;
+  }
+}

@@ -12,7 +12,7 @@
   max-inline-size: 760px;
 }
 h1 {
-  font-size: calc(clamp(40px, 5vw, 62px) * var(--script-scale));
+  font-size: clamp(40px, 5vw, 62px);
 }
 .lead {
   margin-inline: auto;
@@ -73,7 +73,7 @@ strong {
   justify-content: center;
   gap: 8px;
 }
-/* Elsie draws these two arrows the wrong way round, so they use another font. */
+/* The two arrows, large in their round buttons. */
 .date-card .step {
   inline-size: 48px;
   padding: 0;

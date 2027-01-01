@@ -39,24 +39,8 @@
     color-mix(in srgb, var(--mixed-4) 45%, transparent) 78%,
     color-mix(in srgb, var(--mixed-5) 45%, transparent)
   );
-  --body-font: 'Elsie', 'Readex Pro', 'Noto Sans Adlam', system-ui, serif;
-  --title-font: 'Elsie', 'Reem Kufi', 'Readex Pro', 'Noto Sans Adlam', serif;
-  /* For large headings. Tangerine is small, so its sizes are multiplied. */
-  --script-font: 'Tangerine', var(--title-font);
-  --script-scale: 1.65;
-}
-/* Tangerine lacks Arabic, Turkish and Adlam letters. */
-html:is([lang^='ar'], [lang^='tr'], [lang*='Adlm']) {
-  --script-font: var(--title-font);
-  --script-scale: 1;
-}
-
-/* This font has all Pular letters such as ɓ, ɗ and ƴ. */
-html[lang^='fuf'] {
-  --body-font: 'Noto Sans', 'Noto Sans Adlam', system-ui, sans-serif;
-  --title-font: var(--body-font);
-  --script-font: var(--body-font);
-  --script-scale: 1;
+  --body-font: 'Roboto', 'Noto Sans', 'Readex Pro', 'Noto Sans Adlam', system-ui, serif;
+  --title-font: 'Roboto', 'Noto Sans', 'Reem Kufi', 'Readex Pro', 'Noto Sans Adlam', serif;
 }
 
 * {
@@ -240,7 +224,7 @@ body {
   font: 22px / 1.6 var(--body-font);
   overflow-x: clip;
 }
-/* Elsie would join letters such as s and t into ornaments. */
+/* No ornamental joining of letters. */
 body,
 body * {
   font-variant-ligatures: no-common-ligatures no-discretionary-ligatures no-historical-ligatures !important;
@@ -248,16 +232,16 @@ body * {
 h1,
 h2 {
   margin: 0;
-  font-family: var(--script-font);
+  font-family: var(--title-font);
   font-weight: 700;
   line-height: 1.15;
   text-wrap: balance;
 }
 h1 {
-  font-size: calc(clamp(38px, 5vw, 62px) * var(--script-scale));
+  font-size: clamp(38px, 5vw, 62px);
 }
 h2 {
-  font-size: calc(clamp(36px, 4vw, 48px) * var(--script-scale));
+  font-size: clamp(36px, 4vw, 48px);
 }
 p {
   margin: 0;

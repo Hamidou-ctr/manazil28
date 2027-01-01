@@ -63,7 +63,7 @@ p.card {
 }
 
 strong {
-  font: 700 calc(52px * var(--script-scale)) / 1.1 var(--script-font);
+  font: 700 52px / 1.1 var(--title-font);
 }
 .meta {
   display: flex;

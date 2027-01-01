@@ -15,7 +15,7 @@
     font-size: 70px;
   }
   strong {
-    font-size: calc(42px * var(--script-scale));
+    font-size: 42px;
   }
   .time {
     font-size: 26px;

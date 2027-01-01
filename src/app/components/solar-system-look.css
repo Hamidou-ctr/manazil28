@@ -41,14 +41,11 @@
   letter-spacing: 0.02em;
   stroke-width: 5px;
 }
-/* The day of the year in a golden capsule under the earth. */
-.day-back {
+/* The date that travels with the moon, golden with a dark edge. */
+.content svg text.moon-date {
+  font-size: 0.85em;
   fill: #ffd36b;
-  filter: drop-shadow(0 0 6px #ffb13b);
-}
-.content svg text.day {
-  fill: #1a1204;
-  stroke: none;
+  stroke: #050816;
 }
 .content svg text.month {
   fill: #ffe7a8;

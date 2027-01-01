@@ -222,22 +222,10 @@ function media(query: string): boolean {
               }
               <g>
                 <image href="planets/hd/moon.svg" x="-14" y="-14" width="28" height="28" />
-                <text class="small" [attr.y]="14 + view().font * 0.7">
-                  {{ texts().planets.moon }}
-                </text>
+                <!-- The date of the place where the earth is right now. -->
+                <text class="moon-date" [attr.y]="14 + view().font * 0.75">{{ earthDate() }}</text>
                 <animateMotion dur="9s" repeatCount="indefinite" [attr.path]="moonPath" />
               </g>
-              <rect
-                class="day-back"
-                x="-28"
-                [attr.y]="body.size / 2 + view().font * 1.25"
-                width="56"
-                [attr.height]="view().font * 1.05"
-                [attr.rx]="view().font * 0.52"
-              />
-              <text class="day" [attr.y]="body.size / 2 + view().font * 2.05">
-                {{ earthDay() }}
-              </text>
             }
             <animateMotion
               [attr.dur]="body.seconds + 's'"
@@ -270,19 +258,11 @@ function media(query: string): boolean {
       /* stroke: #9fcdf5; */
       stroke-opacity: 0.22;
     }
-    .day {
-      font-size: 0.85em;
-      font-weight: 700;
-      /* fill: #9fdcff; */
-    }
     .month {
       font-size: 0.65em;
       font-weight: 600;
       dominant-baseline: central;
       /* fill: #9fdcff; */
-    }
-    .small {
-      font-size: 0.8em;
     }
     text {
       fill: var(--ink);
@@ -300,7 +280,8 @@ export class SolarSystem {
   private readonly languageService = inject(LanguageService);
   protected readonly current = computed(() => this.timeService.currentHour()?.planet);
   protected readonly name = nameOf;
-  protected readonly moonPath = 'M58 0A58 58 0 1 1 -58 0A58 58 0 1 1 58 0';
+  /** Wide enough that the date under the moon does not cover the earth. */
+  protected readonly moonPath = 'M80 0A80 80 0 1 1 -80 0A80 80 0 1 1 80 0';
   private readonly sky = viewChild.required<ElementRef<SVGSVGElement>>('sky');
   /** On narrow screens the orbits stand upright, so the planets stay large enough. */
   private readonly narrow = signal(media('(max-width: 640px)'));
@@ -333,7 +314,10 @@ export class SolarSystem {
 
   private readonly year = computed(() => this.timeService.now().getFullYear());
   /** The day that belongs to the place where the earth is right now. */
-  protected readonly earthDay = signal(1);
+  private readonly earthDay = signal(1);
+  protected readonly earthDate = computed(() =>
+    this.languageService.formatDayAndMonth(new Date(this.year(), 0, this.earthDay())),
+  );
 
   protected readonly months = computed(() => {
     const narrow = this.narrow();

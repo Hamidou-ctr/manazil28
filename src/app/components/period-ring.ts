@@ -1,7 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { STAR_PERIODS } from '../data/star-periods';
 import { RATING_SIGNS } from '../logic/planetary-hours';
-import { PERIOD_RATINGS, findPeriodIndex, periodProgress } from '../logic/star-calendar';
+import {
+  PERIOD_RATINGS,
+  findPeriodIndex,
+  periodProgress,
+  periodRange,
+} from '../logic/star-calendar';
 import { LanguageService } from '../services/language.service';
 import { TimeService } from '../services/time.service';
 
@@ -100,7 +105,10 @@ function angleOf(date: Date): number {
       <b [attr.data-rating]="rating()">
         <i aria-hidden="true">{{ sign() }}</i>{{ languageService.texts().ratings[rating()] }}
       </b>
-      <span>{{ languageService.formatPeriod(timeService.selectedPeriod()) }}</span>
+      <!-- Two lines, so that the dates do not reach the moons of the ring. -->
+      <span
+        ><bdi>{{ dates().start }} –</bdi><br /><bdi>{{ dates().end }}</bdi></span
+      >
     </div>
   `,
   styleUrl: './period-ring-effects.css',
@@ -171,15 +179,23 @@ function angleOf(date: Date): number {
         max-width: 440px;
       }
       strong {
-        font-size: 33px;
+        font-size: 28px;
       }
       b {
         margin-block: 0;
         padding: 0 10px;
-        font-size: 17px;
+        font-size: 15px;
+      }
+      .center {
+        inset-block-start: 49.5%;
+        gap: 0;
       }
       span {
-        font-size: 15px;
+        font-size: 14px;
+        line-height: 1.15;
+      }
+      .number {
+        font-size: 14px;
       }
     }
   `,
@@ -187,6 +203,14 @@ function angleOf(date: Date): number {
 export class PeriodRing {
   protected readonly languageService = inject(LanguageService);
   protected readonly timeService = inject(TimeService);
+
+  protected readonly dates = computed(() => {
+    const { start, end } = periodRange(this.timeService.selectedPeriod());
+    return {
+      start: this.languageService.formatDayAndMonth(start),
+      end: this.languageService.formatDayAndMonth(end),
+    };
+  });
 
   protected readonly color = computed(() => STAR_PERIODS[this.timeService.selectedPeriod()].color);
   protected readonly rating = computed(() => PERIOD_RATINGS[this.color()]);

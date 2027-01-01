@@ -289,22 +289,23 @@ export class SolarSystem {
   /** Wide enough that the date and the name of the moon do not cover the earth. */
   protected readonly moonPath = 'M92 0A92 106 0 1 1 -92 0A92 106 0 1 1 92 0';
   private readonly sky = viewChild.required<ElementRef<SVGSVGElement>>('sky');
-  /** On narrow screens the orbits stand upright, so the planets stay large enough. */
+  /** On narrow screens the same picture gets larger writing and larger planets. */
   private readonly narrow = signal(media('(max-width: 640px)'));
 
   protected readonly view = computed(() => {
     const narrow = this.narrow();
-    const [width, height, font] = narrow ? [680, 1224, 35] : [1120, 800, 25];
+    const [width, height] = [1120, 800];
+    const font = narrow ? 36 : 25;
     const [x, y] = [width / 2, height / 2];
     const orbits = BODIES.map((body) => {
       // Stretched a little, to make room for the large bodies.
-      const [rx, ry] = narrow ? [body.short, body.long * 1.07] : [body.long, body.short * 1.14];
+      const [rx, ry] = [body.long, body.short * 1.14];
       // The path begins where the body starts, which spreads the bodies around the sun.
       const angle = body.start * 2 * Math.PI;
       const [dx, dy] = [rx * Math.cos(angle), ry * Math.sin(angle)];
       const half = `A${rx} ${ry} 0 1 1`;
       const path = `M${x + dx} ${y + dy}${half} ${x - dx} ${y - dy}${half} ${x + dx} ${y + dy}`;
-      return { ...body, size: body.size * 1.4, path };
+      return { ...body, size: body.size * (narrow ? 1.7 : 1.4), path };
     });
     // Scattered evenly, but the same on every visit.
     const stars = Array.from({ length: 110 }, (_, i) => ({
@@ -314,7 +315,7 @@ export class SolarSystem {
       delay: -(i % 13) / 3,
     }));
     const comets = [`M${width * 0.04} ${height * 0.06}`, `M${width * 0.45} ${height * 0.62}`];
-    const belt = narrow ? [213, 351] : [328, 243];
+    const belt = [328, 243];
     return { box: `0 0 ${width} ${height}`, font, x, y, orbits, stars, comets, belt };
   });
 
@@ -326,10 +327,9 @@ export class SolarSystem {
   );
 
   protected readonly months = computed(() => {
-    const narrow = this.narrow();
     const { x, y, orbits } = this.view();
     const { long, short } = orbits.find((orbit) => orbit.id === 'earth')!;
-    const [rx, ry] = narrow ? [short, long * 1.07] : [long, short * 1.14];
+    const [rx, ry] = [long, short * 1.14];
     const year = this.year();
     return Array.from({ length: 12 }, (_, month) => {
       const point = pointOnOrbit(passedPartOfYear(new Date(year, month, 1)), rx, ry);
@@ -339,9 +339,8 @@ export class SolarSystem {
 
   /** Each station sits where the earth is when it begins. */
   protected readonly stations = computed(() => {
-    const narrow = this.narrow();
     const { x, y } = this.view();
-    const [rx, ry] = narrow ? [325, 590] : [546, 378];
+    const [rx, ry] = [546, 378];
     const today = findPeriodIndex(this.timeService.now());
     return STAR_PERIODS.map(({ color }, index) => {
       const point = pointOnOrbit(passedPartOfYear(periodRange(index).start), rx, ry);

@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { LanguageCode } from '../data/translations';
 import { LanguageService } from '../services/language.service';
 
 @Component({
@@ -9,7 +10,7 @@ import { LanguageService } from '../services/language.service';
         type="button"
         [lang]="entry.code"
         [attr.aria-pressed]="entry.code === languageService.language()"
-        (click)="languageService.select(entry.code)"
+        (click)="select(entry.code)"
       >
         {{ entry.name }}
       </button>
@@ -19,4 +20,12 @@ import { LanguageService } from '../services/language.service';
 })
 export class LanguageSwitcher {
   protected readonly languageService = inject(LanguageService);
+
+  /** Changes the language and loads the whole page again. */
+  protected select(code: LanguageCode): void {
+    // Without a saved choice a reload would bring back the old language.
+    if (this.languageService.select(code)) {
+      location.reload();
+    }
+  }
 }

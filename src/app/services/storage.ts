@@ -7,10 +7,13 @@ export function readStored(key: string): string | null {
   }
 }
 
-export function writeStored(key: string, value: string): void {
+/** Returns false if the value could not be saved. */
+export function writeStored(key: string, value: string): boolean {
   try {
     localStorage.setItem(key, value);
+    return true;
   } catch {
-    // Intentionally empty: remembering is only a convenience.
+    // Remembering is only a convenience.
+    return false;
   }
 }

@@ -30,8 +30,12 @@ export class App {
     return current ? PLANET_RATINGS[current.planet] : null;
   });
 
-  protected scrollToTop(): void {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  /** Goes to the top and loads the whole page again. */
+  protected reloadAtTop(): void {
+    // Otherwise the browser jumps back to the old position after the reload.
+    history.scrollRestoration = 'manual';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    location.reload();
   }
 
   /** The chosen date written out. The arrow buttons are labelled with the day they lead to. */

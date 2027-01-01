@@ -38,9 +38,10 @@ export class LanguageService {
     });
   }
 
-  select(language: LanguageCode): void {
+  /** Returns false if the choice could not be saved for the next visit. */
+  select(language: LanguageCode): boolean {
     this.language.set(language);
-    writeStored(STORAGE_KEY, language);
+    return writeStored(STORAGE_KEY, language);
   }
 
   formatDayAndMonth(date: Date): string {

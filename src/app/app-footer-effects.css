@@ -1,26 +1,60 @@
-/* The end of the page: only the note and the way back up. */
+/* The end of the page: a glowing horizon in the colour of the current hour. */
 footer {
-  color: var(--soft);
+  position: relative;
+  overflow: clip;
+  margin-block-start: 0;
+  padding-block: 40px 26px;
   text-align: center;
 }
+/* The horizon: the top of a very large round world. */
+footer::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 84px;
+  inset-inline: -30%;
+  block-size: 600px;
+  border-radius: 50%;
+  border-block-start: 3px solid var(--hour-glow);
+  background: radial-gradient(ellipse 50% 35% at 50% 0, #24346a, #0a1128 70%, transparent);
+  box-shadow: 0 -14px 50px -12px var(--hour-glow);
+}
 footer .content {
+  position: relative;
   display: grid;
   justify-items: center;
-  gap: 12px;
-}
-footer p {
-  font-size: 17px;
+  gap: 18px;
 }
 .up {
-  inline-size: 44px;
+  inline-size: 88px;
   aspect-ratio: 1;
   padding: 0;
-  border: 1px solid #9fcdf544;
+  border: 4px solid #0a1128;
   border-radius: 50%;
-  background: transparent;
-  color: var(--ink);
-  font: 22px system-ui, sans-serif;
+  background: var(--hour);
+  color: var(--on-hour);
+  font: 700 40px/1 system-ui, sans-serif;
+  box-shadow: 0 0 34px 2px var(--hour-glow);
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s;
 }
 .up:hover {
-  background: var(--lift);
+  translate: 0 -6px;
+  box-shadow: 0 0 52px 10px var(--hour-glow);
+}
+.up span {
+  display: block;
+  animation: lift 1.6s ease-in-out infinite;
+}
+@keyframes lift {
+  50% {
+    translate: 0 -6px;
+  }
+}
+.brand {
+  font: 700 clamp(44px, 11vw, 96px) / 1.1 var(--title-font);
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, var(--ink), #9fcdf533);
+  background-clip: text;
+  color: transparent;
 }

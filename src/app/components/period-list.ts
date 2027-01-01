@@ -113,7 +113,7 @@ import { TimeService } from '../services/time.service';
       opacity: 0.75;
     }
   `,
-  styleUrls: ['./period-list-effects.css', './period-list-phone.css'],
+  styleUrls: ['./period-list-effects.css', './period-list-phone.css', './period-list-today.css'],
   host: { class: 'band' },
 })
 export class PeriodList {

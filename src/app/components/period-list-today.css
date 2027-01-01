@@ -1,0 +1,64 @@
+/* Today's period catches the eye: golden frame, pulsing light, the others step back. */
+.list:has(.today) .period:not(.today, [aria-pressed='true']) {
+  opacity: 0.55;
+}
+.list .period:hover {
+  opacity: 1;
+}
+.list .period.today {
+  z-index: 1;
+  scale: 1.07;
+  border: 6px solid #ffd54a;
+  animation: shine 2s ease-in-out infinite;
+}
+.today .badge {
+  inset-block-start: -22px;
+  padding: 3px 22px;
+  border: 3px solid #071022;
+  background: #ffd54a;
+  font-size: 23px;
+}
+.today .badge::after {
+  content: ' ▼';
+}
+.today .number {
+  background: #ffd54a;
+  color: #071022;
+}
+
+@keyframes shine {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 4px #071022,
+      0 0 22px 6px #ffd54a99;
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px #071022,
+      0 0 48px 18px #ffd54a;
+  }
+}
+/* Without motion the light stays on. */
+@media (prefers-reduced-motion: reduce) {
+  .list .period.today {
+    box-shadow:
+      0 0 0 4px #071022,
+      0 0 40px 12px #ffd54a;
+  }
+}
+
+/* Phone: the row already fills the width, so it grows only a little. */
+@media (max-width: 640px) {
+  .list .period.today {
+    scale: 1.02;
+    margin-block: 12px 6px;
+    border-width: 4px;
+    padding-block: 14px 10px;
+  }
+  .today .badge {
+    inset-block-start: -17px;
+    padding: 0 14px;
+    font-size: 16px;
+  }
+}

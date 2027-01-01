@@ -288,7 +288,7 @@ function media(query: string): boolean {
       fill: var(--ink);
       text-anchor: middle;
       paint-order: stroke;
-      /*  stroke: #050816; */
+     /*  stroke: #050816; */
       stroke-width: 4px;
     }
   `,

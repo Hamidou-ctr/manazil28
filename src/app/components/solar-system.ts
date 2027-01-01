@@ -223,7 +223,10 @@ function media(query: string): boolean {
               <g>
                 <image href="planets/hd/moon.svg" x="-14" y="-14" width="28" height="28" />
                 <!-- The date of the place where the earth is right now. -->
-                <text class="moon-date" [attr.y]="14 + view().font * 0.75">{{ earthDate() }}</text>
+                <text class="moon-date" [attr.y]="-14 - view().font * 0.35">{{ earthDate() }}</text>
+                <text class="moon-name" [attr.y]="14 + view().font * 0.75">
+                  {{ texts().planets.moon }}
+                </text>
                 <animateMotion dur="9s" repeatCount="indefinite" [attr.path]="moonPath" />
               </g>
             }
@@ -264,6 +267,9 @@ function media(query: string): boolean {
       dominant-baseline: central;
       /* fill: #9fdcff; */
     }
+    .moon-name {
+      font-size: 0.8em;
+    }
     text {
       fill: var(--ink);
       text-anchor: middle;
@@ -280,8 +286,8 @@ export class SolarSystem {
   private readonly languageService = inject(LanguageService);
   protected readonly current = computed(() => this.timeService.currentHour()?.planet);
   protected readonly name = nameOf;
-  /** Wide enough that the date under the moon does not cover the earth. */
-  protected readonly moonPath = 'M80 0A80 80 0 1 1 -80 0A80 80 0 1 1 80 0';
+  /** Wide enough that the date and the name of the moon do not cover the earth. */
+  protected readonly moonPath = 'M92 0A92 106 0 1 1 -92 0A92 106 0 1 1 92 0';
   private readonly sky = viewChild.required<ElementRef<SVGSVGElement>>('sky');
   /** On narrow screens the orbits stand upright, so the planets stay large enough. */
   private readonly narrow = signal(media('(max-width: 640px)'));

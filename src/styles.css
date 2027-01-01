@@ -308,3 +308,8 @@ label input {
     transition: none !important;
   }
 }
+
+/* The page never scrolls sideways, not even by a few pixels on very small phones. */
+main {
+  overflow-x: clip;
+}

@@ -8,6 +8,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
+  /* The time fields must not be wider than their half of the screen. */
+  .controls label {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .controls input {
     inline-size: 100%;
     border-radius: 14px;
